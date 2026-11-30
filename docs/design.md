@@ -35,14 +35,15 @@ The work has failed, even if it functions, when:
 Visitors would rather look than read, so the page leans on line art and two photos and keeps little text on screen at once. One plant ties it together: drifting leaves behind every section, sprouts in "how it works", a potted plant beside the video call, two stems joining at the end.
 
 - **Art:** SVG in `app/components/art/`, thin lines and the leaf from the logo, palette colors only, always `aria-hidden` with labels in real HTML text. No stock or AI-generated photos.
-- **Less reading:** the six ways she helps and the reviews are native swipe rows; the four values and five questions open with `details`. All of that text stays in the HTML.
-- **Where you are:** a stem with a leaf sits under the menu link of the section being read, and under none in a section outside the menu. Hovering or focusing a link grows the stem alone, so there is never a second line. This is also scroll-driven CSS.
+- **Less reading:** the six ways she helps and the reviews are native swipe rows; the five questions open with `details`. All of that text stays in the HTML. The four values are short, so they are always open around the plate.
+- **Where you are:** a stem with a leaf sits under the menu link of the section being read. A section outside the menu continues the entry before it (the values under "Como posso ajudar", online care under "Acompanhamento", the closing and footer under "Dúvidas"), so only the opening marks nothing. Hovering or focusing a link grows the stem alone, so there is never a second line. This is also scroll-driven CSS.
 - **Movement:** CSS scroll-driven animation only, in layers. The base styles are the finished drawing, so reduced motion and older browsers see it still. Decorated sections use `overflow: clip`; `hidden` would stop the movement.
 - **Blur:** one rule for every block (headings, text, photos, illustrations, cards): it sharpens while rising through the bottom third of the screen and stays sharp. The opening is already on screen, so its text and photo sharpen once on load. Keyboard focus is always sharp. Softening blocks again as they leave was tried and rejected: only the middle of the screen stayed readable.
 - **Drifting leaves** come in three depths: large soft ones close by, sharp ones, and small distant ones. As their section crosses the screen they rise, slide and turn in space, the near ones furthest; the opening's leaves fly past as the visitor scrolls away. Phones show fewer.
 - **Leaves stay behind text and buttons.** They are faint enough that text they pass behind keeps WCAG AA contrast, and art never causes sideways page scrolling. E2E tests check both.
 - **Scrolling cost:** Chrome draws the leaf movement off the main thread, but keeping each leaf's animation up to date still takes main-thread time. In a scroll benchmark on 2026-11-29 (Chrome 158, phone-sized screen, CPU slowed 4x, Apple M1 Pro), the main thread was busy 25 to 30% of the time with the earlier eight leaves and 35 to 40% with these, with almost no dropped frames. `will-change` is not used: it left the layer count unchanged and did not lower the cost. If real phones struggle, move fewer leaves.
 - **Booking is always in reach:** the header button from 48rem, the menu from 74rem (where it fits beside the compact logo), and below 48rem a button fixed at the bottom.
+- **One booking button at a time:** while a booking button in the page is on screen, the bottom button leaves and the header button turns into an outline, so two identical buttons never compete. This is scroll-driven CSS too (`app/styles/booking.css`).
 
 ## Decisions
 
@@ -105,6 +106,7 @@ It reports visits, referrers, countries, devices and Core Web Vitals. It has no 
 - Where the dots and arrows exist, an arrow loses keyboard focus when it reaches the end and becomes disabled, and they come before the cards in the keyboard order although they are drawn below. Both are the browser's behavior, and both are weak points against the WCAG 2.2 AA goal. They have not been tried with a screen reader.
 - An arrow moves most of a screen, not one card.
 - The menu's current-section mark needs scroll-driven animation, and assistive technology is not told about it.
+- Without scroll-driven animation both booking buttons always show.
 - The scroll movement has not been checked on a real iPhone (Safari 26 or later), where a feature tracker flags an issue.
 - Lighthouse performance measures 0.98 to 1 on a local machine, against a target of 100.
 - The `workers.dev` address also serves the site; its canonical link points to `daianefernandes.ntr.br`.

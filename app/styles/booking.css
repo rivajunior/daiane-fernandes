@@ -1,0 +1,83 @@
+/* One booking button at a time. While one in the page is on screen, the button that follows the
+   visitor steps back: the one at the bottom of a phone leaves, and the one in the header turns into
+   an outline. This is state rather than movement, so it applies with reduced motion too. Browsers
+   without scroll-driven animation always show both. */
+@supports (animation-timeline: view()) {
+  /* Lets the two buttons see timelines that belong to buttons elsewhere on the page. */
+  body {
+    timeline-scope: --book-hero, --book-process, --book-online, --book-closing;
+  }
+
+  /* A button counts as on screen between the header and the space the bottom button takes. */
+  .hero__copy .button {
+    view-timeline: --book-hero block;
+  }
+
+  .button[data-section='how-it-works'] {
+    view-timeline: --book-process block;
+  }
+
+  .button[data-section='online'] {
+    view-timeline: --book-online block;
+  }
+
+  .button[data-section='closing'] {
+    view-timeline: --book-closing block;
+  }
+
+  :is(
+    .hero__copy .button,
+    .button[data-section='how-it-works'],
+    .button[data-section='online'],
+    .button[data-section='closing']
+  ) {
+    view-timeline-inset: var(--header-height-stuck) 5.5rem;
+  }
+
+  /* The swap is instant: a transition would show the page opening with the second button fading
+     away. */
+  @keyframes step-back-bottom {
+    from,
+    to {
+      visibility: hidden;
+    }
+  }
+
+  @keyframes step-back-header {
+    from,
+    to {
+      background-color: transparent;
+      color: var(--color-green);
+    }
+  }
+
+  .mobile-cta {
+    animation:
+      step-back-bottom linear,
+      step-back-bottom linear,
+      step-back-bottom linear,
+      step-back-bottom linear;
+  }
+
+  .header-cta {
+    animation:
+      step-back-header linear,
+      step-back-header linear,
+      step-back-header linear,
+      step-back-header linear;
+  }
+
+  /* After the `animation` shorthands, which would otherwise reset these. */
+  .mobile-cta,
+  .header-cta {
+    animation-timeline: --book-hero, --book-process, --book-online, --book-closing;
+    animation-range: cover;
+  }
+
+  /* Whatever is being used stays as it is: focus keeps the bottom button in view, and hovering
+     fills the header button. */
+  .mobile-cta:focus-visible,
+  .header-cta:hover {
+    animation: none;
+  }
+}

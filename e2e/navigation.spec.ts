@@ -189,15 +189,53 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
   })
 }
 
-test('a section that is not in the menu marks nothing', async ({ page }) => {
+// Sections without a menu entry continue the one before them.
+const BETWEEN = [
+  ['section:has(#approach-title)', 'Como posso ajudar'],
+  ['section:has(#online-title)', 'Acompanhamento'],
+  ['#contato', 'Dúvidas'],
+  ['.footer', 'Dúvidas'],
+] as const
+
+test('a section that is not in the menu keeps the entry before it marked', async ({ page }) => {
   await open(page, 1280)
-  for (const selector of ['section:has(#approach-title)', '#contato']) {
-    await placeSection(page, '#processo', 100)
-    await expect.poll(async () => linksWithLeaf(page)).toEqual(['Acompanhamento'])
+  for (const [selector, name] of BETWEEN) {
     await placeSection(page, selector, 100)
-    await expect.poll(async () => linksWithLeaf(page)).toEqual([])
+    await expect.poll(async () => linksWithLeaf(page), selector).toEqual([name])
   }
 })
+
+const SETTLE = 'new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))'
+
+// Scrolls to the bottom in steps and returns the positions where nothing was marked.
+async function unmarkedPositions(page: Page) {
+  return page.evaluate<number[]>(`(async () => {
+    const unmarked = []
+    const links = Array.from(document.querySelectorAll('.site-nav a'))
+    const end = document.documentElement.scrollHeight - innerHeight
+    for (let y = scrollY; y < end + 50; y += 50) {
+      window.scrollTo({ top: y, behavior: 'instant' })
+      await ${SETTLE}
+      if (!links.some((link) => getComputedStyle(link, '::before').scale === '1')) {
+        unmarked.push(Math.round(scrollY))
+      }
+    }
+    return unmarked
+  })()`)
+}
+
+for (const height of [640, 800, 1400]) {
+  test(`at ${height}px tall something is marked all the way down from the first menu section`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await open(page, 1280, height)
+    await placeSection(page, '#sobre', 100)
+    await expect.poll(async () => linksWithLeaf(page)).toEqual(['Sobre mim'])
+
+    expect(await unmarkedPositions(page)).toEqual([])
+  })
+}
 
 test('without JavaScript a menu link marks its section', async ({ browser }) => {
   const context = await browser.newContext({

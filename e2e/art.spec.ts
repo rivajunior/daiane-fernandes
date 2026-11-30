@@ -161,20 +161,20 @@ test('phones show fewer leaves', async ({ page }) => {
   expect(await shown(1280)).toBeGreaterThan(await shown(412))
 })
 
-for (const width of [320, 412, 1280]) {
-  test(`at ${width}px an open answer never overlaps the plate and axe passes`, async ({ page }) => {
+for (const width of [320, 412, 768, 1280]) {
+  test(`at ${width}px the four values are open, clear of the plate, and axe passes`, async ({
+    page,
+  }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.setViewportSize({ width, height: HEIGHT })
     await gotoHome(page)
 
-    const questions = page.locator('details[name="approach"]')
-    await expect(questions).toHaveCount(4)
-    for (const question of await questions.all()) {
-      await question.locator('summary').click()
-      await expect(page.locator('details[name="approach"][open]')).toHaveCount(1)
-      const answer = (await question.locator('p').boundingBox())!
-      const plate = (await page.locator('.plate__art').boundingBox())!
-      expect(intersects(answer, plate, 0)).toBe(false)
+    const texts = page.locator('.plate__values p')
+    await expect(texts).toHaveCount(4)
+    const plate = (await page.locator('.plate__art').boundingBox())!
+    for (const text of await texts.all()) {
+      await expect(text).toBeVisible()
+      expect(intersects((await text.boundingBox())!, plate, 0)).toBe(false)
     }
 
     const results = await new AxeBuilder({ page }).analyze()

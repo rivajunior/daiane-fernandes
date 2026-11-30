@@ -180,9 +180,15 @@ h2 {
   padding: var(--space-2) var(--space-4);
   font-size: 0.9375rem;
   white-space: nowrap;
+  /* The edge of the outline booking.css turns it into. */
+  box-shadow: inset 0 0 0 1.5px var(--color-green);
+  /* No color transition, so it never fades as the page opens. */
+  transition: transform 300ms var(--ease-out);
 }
 
 .mobile-bar {
+  /* Only the button takes taps, so none are lost where it has left. */
+  pointer-events: none;
   position: fixed;
   right: var(--space-5);
   bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
@@ -194,6 +200,7 @@ h2 {
   justify-content: center;
   width: 100%;
   box-shadow: 0 8px 28px rgb(20 63 49 / 0.35);
+  pointer-events: auto;
 }
 
 /* Room so that a focused or final element is never underneath the button. */
@@ -392,11 +399,12 @@ html {
   color: color-mix(in srgb, var(--color-cream) 88%, var(--color-green));
 }
 
-/* Two questions, the plate, two questions: stacked on narrow screens, side by side on wide ones. */
+/* Two values, the plate, two values: stacked on narrow screens, side by side on wide ones. */
 .plate {
   display: grid;
   gap: var(--space-5);
-  align-items: start;
+  align-items: center;
+  margin-top: var(--space-6);
 }
 
 .plate__art svg.art {
@@ -405,20 +413,26 @@ html {
   stroke-width: 1.25;
 }
 
-.plate__questions {
+.plate__values {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-5);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.plate__questions li {
+.plate__values li {
+  padding-top: var(--space-4);
   border-top: 1px solid color-mix(in srgb, var(--color-cream) 28%, transparent);
 }
 
-/* The tap-to-open questions on the plate and in the FAQ. */
-:is(.plate__questions, .faq__list) summary {
+.plate__values h3 {
+  margin-bottom: var(--space-2);
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+}
+
+/* The tap-to-open questions of the FAQ. */
+.faq__list summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -431,12 +445,12 @@ html {
   cursor: pointer;
 }
 
-:is(.plate__questions, .faq__list) summary::-webkit-details-marker {
+.faq__list summary::-webkit-details-marker {
   display: none;
 }
 
 /* A drawn chevron, so screen readers hear only the question. */
-:is(.plate__questions, .faq__list) summary::after {
+.faq__list summary::after {
   content: '';
   flex: none;
   width: 0.5rem;
@@ -446,15 +460,11 @@ html {
   rotate: 45deg;
 }
 
-:is(.plate__questions, .faq__list) details[open] summary::after {
+.faq__list details[open] summary::after {
   rotate: 225deg;
 }
 
-.plate__questions summary:focus-visible {
-  outline-color: var(--color-cream);
-}
-
-:is(.plate__questions, .faq__list) details p {
+.faq__list details p {
   padding-bottom: var(--space-4);
 }
 
@@ -551,6 +561,11 @@ html {
   font-size: 0.875rem;
 }
 
+.footer__contact {
+  display: grid;
+  gap: var(--space-3);
+}
+
 .footer__links {
   display: flex;
   flex-wrap: wrap;
@@ -569,6 +584,14 @@ html {
 }
 
 .footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  /* Across the whole footer, so the line above it spans the page's content. */
+  justify-self: stretch;
+  padding-top: var(--space-5);
+  border-top: 1px solid color-mix(in srgb, var(--color-cream) 28%, transparent);
   font-size: 0.875rem;
 }
 
@@ -586,7 +609,24 @@ html {
   }
 
   .footer {
-    padding-bottom: var(--space-7);
+    padding-bottom: var(--space-6);
+  }
+
+  /* The name on the left, the ways to reach her on the right, and the small print underneath. */
+  .footer__inner {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    align-items: center;
+    row-gap: var(--space-6);
+  }
+
+  .footer__contact {
+    justify-self: end;
+    justify-items: end;
+  }
+
+  .footer__legal {
+    grid-column: 1 / -1;
   }
 
   .about {
@@ -601,7 +641,6 @@ html {
 
   .plate {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
-    margin-top: var(--space-6);
   }
 
   .hero__inner {

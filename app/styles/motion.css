@@ -95,7 +95,7 @@
       .online__copy > *,
       .faq__list > *,
       .plate__art,
-      .plate__questions li,
+      .plate__values li,
       .steps > li
     ) {
       animation: arrive linear backwards;

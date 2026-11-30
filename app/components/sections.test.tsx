@@ -48,9 +48,9 @@ test('about shows her new photo with a caption, three paragraphs and a link to t
   )
 })
 
-test('approach offers her four values, one open at a time', () => {
+test('approach shows her four values with their texts, nothing to open', () => {
   const { container } = renderSection(<Approach />)
-  const values = container.querySelectorAll('details[name="approach"]')
+  const values = container.querySelectorAll('.plate__values li')
 
   expect(content.approach.items.map((item) => item.label)).toEqual([
     'Individualidade',
@@ -60,9 +60,10 @@ test('approach offers her four values, one open at a time', () => {
   ])
   expect(values).toHaveLength(4)
   for (const [index, item] of content.approach.items.entries()) {
-    expect(values[index]!.querySelector('summary')).toHaveTextContent(item.label)
-    expect(values[index]).toHaveTextContent(item.text)
+    expect(values[index]!.querySelector('h3')).toHaveTextContent(item.label)
+    expect(values[index]!.querySelector('p')).toHaveTextContent(item.text)
   }
+  expect(container.querySelector('details, summary')).toBeNull()
 })
 
 test('each step keeps its text and shows a plant with one more leaf', () => {

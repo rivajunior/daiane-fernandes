@@ -24,8 +24,32 @@ function InstagramIcon(): React.ReactElement {
   )
 }
 
+/** The small print: her registration, then who built the site and with what help. */
+function Legal({ year }: FooterProps): React.ReactElement {
+  const { name, role, crn, footer } = content
+  return (
+    <div className="footer__legal">
+      <p>
+        © {year} {name} • {role} {crn}. {footer.rights}
+      </p>
+      <p>
+        {footer.developer.credit}{' '}
+        <a
+          href={footer.developer.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={footer.developer.label}
+        >
+          {footer.developer.name}
+        </a>{' '}
+        {footer.developer.aiNotice}
+      </p>
+    </div>
+  )
+}
+
 export function Footer({ year }: FooterProps): React.ReactElement {
-  const { name, role, crn, instagram, footer } = content
+  const { role, crn, instagram, footer } = content
   return (
     <footer className="footer">
       <div className="container footer__inner">
@@ -35,41 +59,29 @@ export function Footer({ year }: FooterProps): React.ReactElement {
             {role} • {crn}
           </p>
         </div>
-        <ul className="footer__links">
-          <li>
-            <WhatsappButton section="footer" className="footer__link">
-              {footer.whatsapp}
-            </WhatsappButton>
-          </li>
-          <li>
-            <a
-              className="footer__link"
-              href={instagram.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={instagram.label}
-            >
-              <InstagramIcon />
-              <span>{instagram.handle}</span>
-            </a>
-          </li>
-        </ul>
-        <p>{footer.service}</p>
-        <p className="footer__legal">
-          © {year} {name} • {role} {crn}. {footer.rights}
-        </p>
-        <p className="footer__legal">{footer.aiNotice}</p>
-        <p className="footer__legal">
-          {footer.developer.credit}{' '}
-          <a
-            href={footer.developer.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={footer.developer.label}
-          >
-            {footer.developer.name}
-          </a>
-        </p>
+        <div className="footer__contact">
+          <p>{footer.service}</p>
+          <ul className="footer__links">
+            <li>
+              <WhatsappButton section="footer" className="footer__link">
+                {footer.whatsapp}
+              </WhatsappButton>
+            </li>
+            <li>
+              <a
+                className="footer__link"
+                href={instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={instagram.label}
+              >
+                <InstagramIcon />
+                <span>{instagram.handle}</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <Legal year={year} />
       </div>
     </footer>
   )

@@ -120,13 +120,15 @@
   }
 }
 
-/* The menu marks the section crossing a line 40% down the screen, so a section outside the menu
-   marks nothing. This is state rather than movement, so it applies with reduced motion too. Each
-   menu link needs its section named in the three places below. */
+/* The menu marks the section crossing a line 40% down the screen. A section outside the menu
+   continues the entry before it, and the last entry stays marked to the end of the page, so only the
+   opening marks nothing. This is state rather than movement, so it applies with reduced motion too.
+   A new section needs its timeline named in the three places below. */
 @supports (animation-timeline: view()) {
   /* Lets the header see timelines that belong to the sections further down. */
   :root {
-    timeline-scope: --sobre, --atendimento, --processo, --avaliacoes, --duvidas;
+    timeline-scope:
+      --sobre, --atendimento, --abordagem, --processo, --online-care, --avaliacoes, --duvidas;
   }
 
   /* The insets leave a strip 1% of the screen tall for a section to cross. */
@@ -138,8 +140,16 @@
     view-timeline: --atendimento block 40% 59%;
   }
 
+  #abordagem {
+    view-timeline: --abordagem block 40% 59%;
+  }
+
   #processo {
     view-timeline: --processo block 40% 59%;
+  }
+
+  #online {
+    view-timeline: --online-care block 40% 59%;
   }
 
   #avaliacoes {
@@ -170,13 +180,20 @@
     animation-range: cover;
   }
 
+  /* One animation for each of the entry's two sections. */
+  .site-nav a:is([href='#atendimento'], [href='#processo']) {
+    animation:
+      nav-current linear,
+      nav-current linear;
+  }
+
   .site-nav a[href='#atendimento'] {
-    animation-timeline: --atendimento;
+    animation-timeline: --atendimento, --abordagem;
     animation-range: cover;
   }
 
   .site-nav a[href='#processo'] {
-    animation-timeline: --processo;
+    animation-timeline: --processo, --online-care;
     animation-range: cover;
   }
 
@@ -185,8 +202,10 @@
     animation-range: cover;
   }
 
+  /* The last entry: filling forwards keeps its mark once its section has gone by. */
   .site-nav a[href='#duvidas'] {
     animation-timeline: --duvidas;
     animation-range: cover;
+    animation-fill-mode: forwards;
   }
 }

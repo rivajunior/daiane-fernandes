@@ -9,7 +9,7 @@ const KINDS = [
   '.about__copy .button',
   '#atendimento .carousel',
   '.plate__art',
-  '.plate__questions li:first-child',
+  '.plate__values li:first-child',
   '.steps li:first-child',
   '.online__art',
   '#avaliacoes .carousel',

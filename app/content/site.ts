@@ -242,10 +242,11 @@ export const content = {
     whatsapp: 'WhatsApp',
     service: 'Atendimento nutricional online',
     rights: 'Todos os direitos reservados.',
-    aiNotice: 'Site produzido com apoio de inteligência artificial.',
+    // The ethics code asks the site to say it was made with AI support.
     developer: {
       credit: 'Site desenvolvido por',
       name: 'Riva Junior',
+      aiNotice: 'com apoio de inteligência artificial.',
       url: 'https://www.linkedin.com/in/rivajunior/',
       label: 'Riva Junior no LinkedIn (abre em nova aba)',
     },

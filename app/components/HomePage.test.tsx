@@ -74,7 +74,7 @@ test('the only contact text is the Instagram handle, and the old title is gone',
   expect(text).not.toMatch(/Comportamental/iu)
 })
 
-test('footer shows her registration, services, AI notice and the year from the loader', () => {
+test('footer shows her registration, services and the year from the loader', () => {
   render(<HomePage {...props} year={2031} />)
   const footer = within(screen.getByRole('contentinfo'))
 
@@ -85,9 +85,6 @@ test('footer shows her registration, services, AI notice and the year from the l
       '© 2031 Daiane Fernandes • Nutricionista CRN-11 20771. Todos os direitos reservados.',
     ),
   ).toBeInTheDocument()
-  expect(
-    footer.getByText('Site produzido com apoio de inteligência artificial.'),
-  ).toBeInTheDocument()
   expect(footer.getByRole('link', { name: 'WhatsApp' })).toHaveAttribute('href', whatsappUrl)
   const instagram = footer.getByRole('link', {
     name: 'Instagram @daianefernandes.nutri (abre em nova aba)',
@@ -97,13 +94,15 @@ test('footer shows her registration, services, AI notice and the year from the l
   expect(instagram).toHaveAttribute('rel', 'noopener noreferrer')
 })
 
-test('footer credits the developer with a link to their LinkedIn', () => {
+test('footer credits the developer, with a LinkedIn link, and says AI helped', () => {
   render(<HomePage {...props} />)
   const footer = within(screen.getByRole('contentinfo'))
 
   const linkedin = footer.getByRole('link', { name: 'Riva Junior no LinkedIn (abre em nova aba)' })
   expect(linkedin).toHaveTextContent('Riva Junior')
-  expect(linkedin.parentElement).toHaveTextContent('Site desenvolvido por Riva Junior')
+  expect(linkedin.parentElement?.textContent).toBe(
+    'Site desenvolvido por Riva Junior com apoio de inteligência artificial.',
+  )
   expect(linkedin).toHaveAttribute('href', 'https://www.linkedin.com/in/rivajunior/')
   expect(linkedin).toHaveAttribute('target', '_blank')
   expect(linkedin).toHaveAttribute('rel', 'noopener noreferrer')

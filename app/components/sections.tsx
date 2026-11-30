@@ -124,16 +124,13 @@ export function About(): React.ReactElement {
 
 type Value = (typeof content.approach.items)[number]
 
-// Sharing a `name` keeps one answer open at a time without any script.
 function Values({ items }: { items: readonly Value[] }): React.ReactElement {
   return (
-    <ul className="plate__questions">
+    <ul className="plate__values">
       {items.map((item) => (
         <li key={item.label}>
-          <details name="approach">
-            <summary>{item.label}</summary>
-            <p>{item.text}</p>
-          </details>
+          <h3>{item.label}</h3>
+          <p>{item.text}</p>
         </li>
       ))}
     </ul>
@@ -143,7 +140,11 @@ function Values({ items }: { items: readonly Value[] }): React.ReactElement {
 export function Approach(): React.ReactElement {
   const { approach } = content
   return (
-    <section className="band band--green has-leaves" aria-labelledby="approach-title">
+    <section
+      className="band band--green has-leaves"
+      id="abordagem"
+      aria-labelledby="approach-title"
+    >
       <Leaves scene="approach" />
       <div className="container">
         <p className="eyebrow">{approach.eyebrow}</p>
@@ -192,7 +193,11 @@ export function HowItWorks(): React.ReactElement {
 export function Online(): React.ReactElement {
   const { online } = content
   return (
-    <section className="section section--tight has-leaves" aria-labelledby="online-title">
+    <section
+      className="section section--tight has-leaves"
+      id="online"
+      aria-labelledby="online-title"
+    >
       <Leaves scene="online" />
       <div className="container online">
         <div className="online__copy">
