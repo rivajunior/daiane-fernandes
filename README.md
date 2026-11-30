@@ -75,7 +75,7 @@ The only Worker setting is `CF_WEB_ANALYTICS_TOKEN`, in `wrangler.jsonc` `vars`.
 
 ## Swapping assets
 
-- **Logo:** the artwork is in `public/logo-v2.svg` (green), `public/logo-light-v2.svg` (cream, for the footer) and `public/logo-parts-v2.svg` (the green artwork split into the pieces the header animates; keep it in step with `logo-v2.svg`). `public/favicon.svg`, `public/apple-touch-icon.png` and the social card `public/images/og-image-v3.jpg` (the About photo above the logo, both inside the center square because chat apps crop the thumbnail to it) derive from it. These files are cached for a year: rename them when they change.
+- **Logo:** the artwork is in `public/logo-v2.svg` (green), `public/logo-light-v2.svg` (cream, for the footer) and `public/logo-parts-v2.svg` (the green artwork split into the pieces the header animates; keep it in step with `logo-v2.svg`). `public/favicon-v2.svg`, `public/apple-touch-icon-v2.png` and the social card `public/images/og-image-v3.jpg` (the About photo above the logo, both inside the center square because chat apps crop the thumbnail to it) derive from it. These files are cached for a year: rename them when they change.
 - **Photos:** put the original in a scratch folder and regenerate `public/images/daiane-hero-*` or `daiane-about-*` with `node scripts/generate-photos.ts <hero|about> <original>` (cropped to the shape on the page, AVIF, WebP and JPEG at several widths, plus a tiny blur placeholder for the hero). Images are cached for a year, so change the preset's `basename` in the script when replacing a photo. The About photo comes from a 640px copy; when you have the original, add wider sizes.
 - **Fonts:** see [`public/fonts/LICENSES.md`](public/fonts/LICENSES.md) for how the fonts were subset.
 

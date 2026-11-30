@@ -59,11 +59,11 @@ export function buildHeadersFile(options: HeaderOptions): string {
     rule('/fonts/*', { 'Cache-Control': IMMUTABLE_CACHE }),
     rule('/assets/*', { 'Cache-Control': IMMUTABLE_CACHE }),
     rule('/images/*', { 'Cache-Control': LONG_CACHE }),
-    rule('/favicon.svg', { 'Cache-Control': LONG_CACHE }),
+    rule('/favicon-v2.svg', { 'Cache-Control': LONG_CACHE }),
     rule('/logo-v2.svg', { 'Cache-Control': LONG_CACHE }),
     rule('/logo-parts-v2.svg', { 'Cache-Control': LONG_CACHE }),
     rule('/logo-light-v2.svg', { 'Cache-Control': LONG_CACHE }),
-    rule('/apple-touch-icon.png', { 'Cache-Control': LONG_CACHE }),
+    rule('/apple-touch-icon-v2.png', { 'Cache-Control': LONG_CACHE }),
   ].join('\n')
 }
 
