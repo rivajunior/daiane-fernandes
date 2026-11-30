@@ -1,0 +1,478 @@
+/* Three depths of leaves behind each section's text and buttons: large soft ones close by, sharp
+   ones in focus, small ones far off. The soft ones are blurred inside their image, so nothing is
+   filtered again while it moves. These styles are the resting picture; motion.css moves it. */
+.leaves {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.leaves__leaf {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--size);
+  aspect-ratio: var(--shape);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  background: var(--image) center / contain no-repeat;
+  rotate: var(--tilt);
+
+  /* How motion.css turns it and which way it leaves the opening. */
+  --turn: 38deg;
+  --out: 9vw;
+}
+
+/* Close to the eye: large, soft and faint enough to pass behind text. */
+.leaves__leaf--near {
+  --size: 12rem;
+  --shape: 32 / 36;
+  --rise: 7rem;
+  --image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-24 -30 32 36'%3E%3Cfilter id='b' filterUnits='userSpaceOnUse' x='-24' y='-30' width='32' height='36'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' fill='%23698476' d='M0 0C-14-2-18-14-16-24-4-22 3-13 0 0z'/%3E%3C/svg%3E");
+
+  opacity: 0.2;
+}
+
+/* In focus. */
+.leaves__leaf--mid {
+  --size: 3.25rem;
+  --shape: 24 / 28;
+  --rise: 5rem;
+  --image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -26 24 28'%3E%3Cpath fill='%23698476' d='M0 0C-14-2-18-14-16-24-4-22 3-13 0 0z'/%3E%3Cpath fill='none' stroke='%23fff7f3' stroke-width='.35' stroke-linecap='round' opacity='.7' d='M-1-2C-6-8-10-14-13-20'/%3E%3C/svg%3E");
+
+  opacity: 0.4;
+}
+
+/* Distant. */
+.leaves__leaf--far {
+  --size: 2rem;
+  --shape: 32 / 36;
+  --rise: 1.75rem;
+  --image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-24 -30 32 36'%3E%3Cfilter id='b' filterUnits='userSpaceOnUse' x='-24' y='-30' width='32' height='36'%3E%3CfeGaussianBlur stdDeviation='1.5'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' fill='%23698476' d='M0 0C-14-2-18-14-16-24-4-22 3-13 0 0z'/%3E%3C/svg%3E");
+
+  opacity: 0.28;
+}
+
+.band--green .leaves__leaf--near {
+  --image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-24 -30 32 36'%3E%3Cfilter id='b' filterUnits='userSpaceOnUse' x='-24' y='-30' width='32' height='36'%3E%3CfeGaussianBlur stdDeviation='1.2'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' fill='%23e3ebe5' d='M0 0C-14-2-18-14-16-24-4-22 3-13 0 0z'/%3E%3C/svg%3E");
+
+  opacity: 0.11;
+}
+
+.band--green .leaves__leaf--mid {
+  --image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -26 24 28'%3E%3Cpath fill='%23e3ebe5' d='M0 0C-14-2-18-14-16-24-4-22 3-13 0 0z'/%3E%3Cpath fill='none' stroke='%23143f31' stroke-width='.35' stroke-linecap='round' opacity='.7' d='M-1-2C-6-8-10-14-13-20'/%3E%3C/svg%3E");
+
+  opacity: 0.16;
+}
+
+.band--green .leaves__leaf--far {
+  --image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-24 -30 32 36'%3E%3Cfilter id='b' filterUnits='userSpaceOnUse' x='-24' y='-30' width='32' height='36'%3E%3CfeGaussianBlur stdDeviation='1.5'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' fill='%23e3ebe5' d='M0 0C-14-2-18-14-16-24-4-22 3-13 0 0z'/%3E%3C/svg%3E");
+
+  opacity: 0.14;
+}
+
+.leaves--hero .leaves__leaf--1 {
+  --x: -2%;
+  --y: 30%;
+  --tilt: -35deg;
+  --dx: -3rem;
+  --turn: -38deg;
+  --out: -9vw;
+}
+
+.leaves--hero .leaves__leaf--2 {
+  --x: 101%;
+  --y: 62%;
+  --tilt: 40deg;
+  --dx: 4rem;
+}
+
+.leaves--hero .leaves__leaf--3 {
+  --x: 94%;
+  --y: 4%;
+  --tilt: 75deg;
+  --dx: 2rem;
+}
+
+.leaves--hero .leaves__leaf--4 {
+  --x: 6%;
+  --y: 8%;
+  --tilt: -20deg;
+  --dx: -2rem;
+  --turn: -38deg;
+  --out: -9vw;
+}
+
+.leaves--hero .leaves__leaf--5 {
+  --x: 52%;
+  --y: 90%;
+  --tilt: 25deg;
+  --dx: 1rem;
+}
+
+.leaves--hero .leaves__leaf--6 {
+  --x: 98%;
+  --y: 30%;
+  --tilt: 50deg;
+  --dx: 2rem;
+}
+
+.leaves--hero .leaves__leaf--7 {
+  --x: 44%;
+  --y: 6%;
+  --tilt: 15deg;
+  --dx: 1rem;
+  --turn: -38deg;
+  --out: -9vw;
+}
+
+.leaves--hero .leaves__leaf--8 {
+  --x: 58%;
+  --y: 52%;
+  --tilt: -50deg;
+  --dx: -1rem;
+}
+
+.leaves--hero .leaves__leaf--9 {
+  --x: 3%;
+  --y: 78%;
+  --tilt: 65deg;
+  --dx: -1rem;
+  --turn: -38deg;
+  --out: -9vw;
+}
+
+.leaves--hero .leaves__leaf--10 {
+  --x: 80%;
+  --y: 94%;
+  --tilt: -15deg;
+  --dx: 1rem;
+}
+
+.leaves--about .leaves__leaf--1 {
+  --x: 100%;
+  --y: 14%;
+  --tilt: 55deg;
+  --dx: 3rem;
+}
+
+.leaves--about .leaves__leaf--2 {
+  --x: 2%;
+  --y: 72%;
+  --tilt: -40deg;
+  --dx: -2rem;
+  --turn: -38deg;
+  --out: -9vw;
+}
+
+.leaves--about .leaves__leaf--3 {
+  --x: 93%;
+  --y: 82%;
+  --tilt: 20deg;
+  --dx: 2rem;
+}
+
+.leaves--about .leaves__leaf--4 {
+  --x: 48%;
+  --y: 10%;
+  --tilt: -25deg;
+  --dx: 1rem;
+  --turn: -38deg;
+  --out: -9vw;
+}
+
+.leaves--about .leaves__leaf--5 {
+  --x: 55%;
+  --y: 88%;
+  --tilt: 70deg;
+  --dx: -1rem;
+}
+
+.leaves--help .leaves__leaf--1 {
+  --x: 92%;
+  --y: 8%;
+  --tilt: 30deg;
+  --dx: 4rem;
+}
+
+.leaves--help .leaves__leaf--2 {
+  --x: 70%;
+  --y: 20%;
+  --tilt: -60deg;
+  --dx: 2rem;
+}
+
+.leaves--help .leaves__leaf--3 {
+  --x: 60%;
+  --y: 6%;
+  --tilt: 45deg;
+  --dx: -1rem;
+}
+
+.leaves--help .leaves__leaf--4 {
+  --x: 82%;
+  --y: 28%;
+  --tilt: -10deg;
+  --dx: 1rem;
+}
+
+.leaves--help .leaves__leaf--5 {
+  --x: 1%;
+  --y: 90%;
+  --tilt: -30deg;
+  --dx: -2rem;
+  --turn: -38deg;
+  --out: -9vw;
+}
+
+.leaves--approach .leaves__leaf--1 {
+  --x: -1%;
+  --y: 24%;
+  --tilt: -50deg;
+  --dx: -3rem;
+  --turn: -38deg;
+  --out: -9vw;
+}
+
+.leaves--approach .leaves__leaf--2 {
+  --x: 99%;
+  --y: 76%;
+  --tilt: 45deg;
+  --dx: 3rem;
+}
+
+.leaves--approach .leaves__leaf--3 {
+  --x: 88%;
+  --y: 12%;
+  --tilt: 25deg;
+  --dx: 2rem;
+}
+
+.leaves--approach .leaves__leaf--4 {
+  --x: 40%;
+  --y: 8%;
+  --tilt: -35deg;
+  --dx: 1rem;
+  --turn: -38deg;
+  --out: -9vw;
+}
+
+.leaves--approach .leaves__leaf--5 {
+  --x: 8%;
+  --y: 86%;
+  --tilt: 60deg;
+  --dx: -1rem;
+  --turn: -38deg;
+  --out: -9vw;
+}
+
+.leaves--approach .leaves__leaf--6 {
+  --x: 66%;
+  --y: 92%;
+  --tilt: -65deg;
+  --dx: 1rem;
+}
+
+.leaves--how .leaves__leaf--1 {
+  --x: 101%;
+  --y: 82%;
+  --tilt: 60deg;
+  --dx: 3rem;
+}
+
+.leaves--how .leaves__leaf--2 {
+  --x: 84%;
+  --y: 12%;
+  --tilt: -25deg;
+  --dx: 2rem;
+}
+
+.leaves--how .leaves__leaf--3 {
+  --x: 68%;
+  --y: 20%;
+  --tilt: 40deg;
+  --dx: 1rem;
+}
+
+.leaves--how .leaves__leaf--4 {
+  --x: 2%;
+  --y: 60%;
+  --tilt: -55deg;
+  --dx: -1rem;
+  --turn: -38deg;
+  --out: -9vw;
+}
+
+.leaves--online .leaves__leaf--1 {
+  --x: -2%;
+  --y: 78%;
+  --tilt: -45deg;
+  --dx: -3rem;
+  --turn: -38deg;
+  --out: -9vw;
+}
+
+.leaves--online .leaves__leaf--2 {
+  --x: 54%;
+  --y: 8%;
+  --tilt: 35deg;
+  --dx: 1rem;
+}
+
+.leaves--online .leaves__leaf--3 {
+  --x: 97%;
+  --y: 18%;
+  --tilt: -20deg;
+  --dx: 1rem;
+}
+
+.leaves--online .leaves__leaf--4 {
+  --x: 46%;
+  --y: 92%;
+  --tilt: 55deg;
+  --dx: -1rem;
+  --turn: -38deg;
+  --out: -9vw;
+}
+
+.leaves--reviews .leaves__leaf--1 {
+  --x: 96%;
+  --y: 10%;
+  --tilt: 40deg;
+  --dx: 3rem;
+}
+
+.leaves--reviews .leaves__leaf--2 {
+  --x: 74%;
+  --y: 16%;
+  --tilt: -30deg;
+  --dx: 2rem;
+}
+
+.leaves--reviews .leaves__leaf--3 {
+  --x: 58%;
+  --y: 7%;
+  --tilt: 20deg;
+  --dx: -1rem;
+}
+
+.leaves--reviews .leaves__leaf--4 {
+  --x: 0%;
+  --y: 92%;
+  --tilt: -55deg;
+  --dx: -2rem;
+  --turn: -38deg;
+  --out: -9vw;
+}
+
+.leaves--faq .leaves__leaf--1 {
+  --x: -1%;
+  --y: 66%;
+  --tilt: -30deg;
+  --dx: -3rem;
+  --turn: -38deg;
+  --out: -9vw;
+}
+
+.leaves--faq .leaves__leaf--2 {
+  --x: 100%;
+  --y: 30%;
+  --tilt: 35deg;
+  --dx: 4rem;
+}
+
+.leaves--faq .leaves__leaf--3 {
+  --x: 88%;
+  --y: 76%;
+  --tilt: 60deg;
+  --dx: 2rem;
+}
+
+.leaves--faq .leaves__leaf--4 {
+  --x: 80%;
+  --y: 10%;
+  --tilt: -45deg;
+  --dx: 1rem;
+}
+
+.leaves--faq .leaves__leaf--5 {
+  --x: 12%;
+  --y: 14%;
+  --tilt: 25deg;
+  --dx: -1rem;
+  --turn: -38deg;
+  --out: -9vw;
+}
+
+.leaves--closing .leaves__leaf--1 {
+  --x: 1%;
+  --y: 20%;
+  --tilt: -40deg;
+  --dx: -4rem;
+  --turn: -38deg;
+  --out: -9vw;
+}
+
+.leaves--closing .leaves__leaf--2 {
+  --x: 99%;
+  --y: 62%;
+  --tilt: 50deg;
+  --dx: 4rem;
+}
+
+.leaves--closing .leaves__leaf--3 {
+  --x: 14%;
+  --y: 82%;
+  --tilt: -15deg;
+  --dx: -2rem;
+  --turn: -38deg;
+  --out: -9vw;
+}
+
+.leaves--closing .leaves__leaf--4 {
+  --x: 86%;
+  --y: 14%;
+  --tilt: 30deg;
+  --dx: 2rem;
+}
+
+.leaves--closing .leaves__leaf--5 {
+  --x: 28%;
+  --y: 10%;
+  --tilt: 45deg;
+  --dx: 1rem;
+  --turn: -38deg;
+  --out: -9vw;
+}
+
+.leaves--closing .leaves__leaf--6 {
+  --x: 72%;
+  --y: 88%;
+  --tilt: -60deg;
+  --dx: -1rem;
+}
+
+@media (max-width: 47.99rem) {
+  .leaves__leaf--wide {
+    display: none;
+  }
+
+  .leaves__leaf--near {
+    --size: 8rem;
+    --rise: 5rem;
+
+    opacity: 0.16;
+  }
+
+  .leaves__leaf--mid {
+    --size: 2.25rem;
+    --rise: 3rem;
+
+    opacity: 0.32;
+  }
+
+  .leaves__leaf--far {
+    --size: 1.5rem;
+    --rise: 1.25rem;
+  }
+}

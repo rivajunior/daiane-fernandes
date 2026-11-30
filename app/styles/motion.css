@@ -113,36 +113,60 @@
       animation-range: exit 0% exit 90%;
     }
 
-    /* Parallax: each depth drifts a different distance while it crosses the screen. Zero offset is
-       the resting layout in art.css. */
+    /* Parallax: a section's leaves rise, slide and turn in space as it crosses the screen, near
+       ones the furthest. Halfway through is the resting layout in leaves.css. */
     @keyframes leaf-drift {
       from {
-        rotate: calc(var(--tilt) - 6deg);
-        translate: 0 var(--drift);
+        translate: calc(var(--dx) * -1) var(--rise);
+        rotate: calc(var(--tilt) - var(--turn));
+        transform: perspective(30rem) rotateX(50deg) rotateY(calc(var(--turn) * -1));
+      }
+
+      50% {
+        transform: perspective(30rem) rotateX(0deg) rotateY(0deg);
       }
 
       to {
-        rotate: calc(var(--tilt) + 6deg);
-        translate: 0 calc(-1 * var(--drift));
+        translate: var(--dx) calc(var(--rise) * -1);
+        rotate: calc(var(--tilt) + var(--turn));
+        transform: perspective(30rem) rotateX(-50deg) rotateY(var(--turn));
       }
     }
 
-    .leaves__leaf--near {
-      --drift: 4.5rem;
+    /* The opening: scrolling away from the top feels like moving through the leaves. */
+    @keyframes leaf-pass {
+      to {
+        translate: var(--out) -18vh;
+        rotate: calc(var(--tilt) + var(--turn) * 2);
+        scale: var(--grow);
+      }
     }
 
-    .leaves__leaf--mid {
-      --drift: 2.5rem;
-    }
-
-    .leaves__leaf--far {
-      --drift: 1rem;
-    }
-
+    /* No `will-change`: browsers already give each animated leaf its own layer. */
     .leaves__leaf {
       animation: leaf-drift linear both;
       animation-timeline: view();
       animation-range: cover;
+    }
+
+    .leaves--hero .leaves__leaf {
+      --grow: 1.4;
+
+      animation: leaf-pass linear both;
+      animation-timeline: scroll();
+      animation-range: 0 140vh;
+    }
+
+    .leaves--hero .leaves__leaf--near {
+      --grow: 2.2;
+
+      animation-range: 0 100vh;
+    }
+
+    .leaves--hero .leaves__leaf--mid {
+      --grow: 1.7;
+
+      animation-range: 0 120vh;
     }
 
     /* The plant grows: each stem draws itself in the first 60%, then its leaves unfold. */

@@ -227,7 +227,7 @@ html {
   font-size: 0.9375rem;
 }
 
-/* The photo and the leaves around it. */
+/* The photo. */
 .hero__stage {
   position: relative;
   width: min(100%, 27.5rem);

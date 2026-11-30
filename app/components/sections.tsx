@@ -44,6 +44,7 @@ export function Hero(): React.ReactElement {
   const { hero } = content
   return (
     <section className="hero has-leaves" id="inicio" aria-labelledby="hero-title">
+      <Leaves scene="hero" />
       <div className="container hero__inner">
         <div className="hero__copy">
           <p className="eyebrow">{hero.eyebrow}</p>
@@ -55,7 +56,6 @@ export function Hero(): React.ReactElement {
           <p className="hero__note">{hero.note}</p>
         </div>
         <div className="hero__stage">
-          <Leaves scene="hero" />
           <div className="hero__figure">
             <picture>
               <Sources photo={HERO_PHOTO} />
@@ -143,7 +143,8 @@ function Values({ items }: { items: readonly Value[] }): React.ReactElement {
 export function Approach(): React.ReactElement {
   const { approach } = content
   return (
-    <section className="band band--green" aria-labelledby="approach-title">
+    <section className="band band--green has-leaves" aria-labelledby="approach-title">
+      <Leaves scene="approach" />
       <div className="container">
         <p className="eyebrow">{approach.eyebrow}</p>
         <h2 id="approach-title">{approach.title}</h2>
@@ -165,7 +166,8 @@ const PLANT_STAGES: readonly PlantStage[] = [1, 2, 3]
 export function HowItWorks(): React.ReactElement {
   const { howItWorks } = content
   return (
-    <section className="section" id="processo" aria-labelledby="how-title">
+    <section className="section has-leaves" id="processo" aria-labelledby="how-title">
+      <Leaves scene="how" />
       <div className="container">
         <p className="eyebrow">{howItWorks.eyebrow}</p>
         <h2 id="how-title">{howItWorks.title}</h2>
@@ -190,7 +192,8 @@ export function HowItWorks(): React.ReactElement {
 export function Online(): React.ReactElement {
   const { online } = content
   return (
-    <section className="section section--tight" aria-labelledby="online-title">
+    <section className="section section--tight has-leaves" aria-labelledby="online-title">
+      <Leaves scene="online" />
       <div className="container online">
         <div className="online__copy">
           <p className="eyebrow">{online.eyebrow}</p>
@@ -233,7 +236,12 @@ export function Faq(): React.ReactElement {
 export function ClosingCta(): React.ReactElement {
   const { closing } = content
   return (
-    <section className="band band--mist closing" id="contato" aria-labelledby="closing-title">
+    <section
+      className="band band--mist closing has-leaves"
+      id="contato"
+      aria-labelledby="closing-title"
+    >
+      <Leaves scene="closing" />
       <div className="container">
         <p className="eyebrow">{closing.eyebrow}</p>
         <h2 id="closing-title">{closing.title}</h2>

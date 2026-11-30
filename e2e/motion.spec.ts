@@ -26,7 +26,7 @@ test('near leaves travel further than far ones as the page scrolls', async ({ pa
     return box.y + box.height / 2
   }
   const near = '.leaves--hero .leaves__leaf--1'
-  const far = '.leaves--hero .leaves__leaf--4'
+  const far = '.leaves--hero .leaves__leaf--7'
   const before = { near: await center(near), far: await center(far) }
 
   await scrollTo(page, '300')
@@ -36,6 +36,37 @@ test('near leaves travel further than far ones as the page scrolls', async ({ pa
 
   await expect.poll(async () => travelled(far, before.far)).toBeGreaterThan(2)
   expect(await travelled(near, before.near)).toBeGreaterThan(await travelled(far, before.far))
+})
+
+test('leaves below the opening rise and turn as their section crosses the screen', async ({
+  page,
+}) => {
+  await open(page, 800, 'no-preference')
+  const leaf = '.leaves--about .leaves__leaf--1'
+  // Where the leaf sits on the page, so that only its own movement counts.
+  const sample = async (screenTop: number) => {
+    await page.evaluate(
+      `(() => {
+        const section = document.querySelector('#sobre')
+        const top = section.getBoundingClientRect().top + scrollY - ${screenTop}
+        window.scrollTo({ top, behavior: 'instant' })
+      })()`,
+    )
+    await page.evaluate(
+      'new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))',
+    )
+    const [translate, rotate] = [
+      await styles(page, leaf, 'translate'),
+      await styles(page, leaf, 'rotate'),
+    ]
+    return { translate, rotate }
+  }
+
+  const entering = await sample(600)
+  const leaving = await sample(0)
+
+  expect(leaving.translate).not.toEqual(entering.translate)
+  expect(leaving.rotate).not.toEqual(entering.rotate)
 })
 
 test('stems start hidden and are drawn once in view', async ({ page }) => {

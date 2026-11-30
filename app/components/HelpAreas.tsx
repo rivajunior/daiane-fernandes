@@ -1,6 +1,7 @@
 import { content } from '~/content/site'
 
 import { AreaArt } from './art/AreaArt'
+import { Leaves } from './art/Leaves'
 import { CardRow } from './CardRow'
 
 const HELP_CARDS = content.help.cards.map((card) => ({
@@ -21,7 +22,8 @@ const HELP_CARDS = content.help.cards.map((card) => ({
 export function HelpAreas(): React.ReactElement {
   const { help } = content
   return (
-    <section className="section" id="atendimento" aria-labelledby="help-title">
+    <section className="section has-leaves" id="atendimento" aria-labelledby="help-title">
+      <Leaves scene="help" />
       <div className="container">
         <p className="eyebrow">{help.eyebrow}</p>
         <h2 id="help-title">{help.title}</h2>

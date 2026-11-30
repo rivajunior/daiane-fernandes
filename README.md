@@ -18,7 +18,7 @@ Daiane wrote the page's text. I made the product, design and technical decisions
 - **Works without JavaScript.** Swipe rows scroll natively, `details` elements open the answers, and [CSS draws the rows' dots and arrows](app/styles/carousel.css) in browsers that support it.
 - **Accessible.** Targets WCAG 2.2 AA. Playwright runs axe against the built page, and tests cover keyboard focus, reduced motion and narrow screens.
 - **Strict security headers.** A Content Security Policy with no `unsafe-inline`: the build [hashes the inline scripts and styles](scripts/generate-headers.ts).
-- **Motion without a library.** The line art is SVG in the repo, animated with CSS scroll-driven animation. Tests check that leaves never cover text.
+- **Motion without a library.** The line art is SVG in the repo, animated with CSS scroll-driven animation. Tests check that text passing over a leaf stays readable.
 - **Private by design.** No cookies and no cookie banner. The only third-party script is Cloudflare Web Analytics.
 - **Checked in CI.** Dependency audit, types, lint, format, unit tests, build, end-to-end tests and Lighthouse CI, which requires 100 in all four categories.
 

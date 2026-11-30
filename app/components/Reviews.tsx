@@ -1,5 +1,6 @@
 import { content } from '~/content/site'
 
+import { Leaves } from './art/Leaves'
 import { CardRow } from './CardRow'
 
 const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6-5.9-3.3-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z'
@@ -37,7 +38,8 @@ const REVIEW_CARDS = content.reviews.items.map((review) => ({
 export function Reviews(): React.ReactElement {
   const { reviews } = content
   return (
-    <section className="band band--mist" id="avaliacoes" aria-labelledby="reviews-title">
+    <section className="band band--mist has-leaves" id="avaliacoes" aria-labelledby="reviews-title">
+      <Leaves scene="reviews" />
       <div className="container">
         <p className="eyebrow">{reviews.eyebrow}</p>
         <h2 id="reviews-title">{reviews.title}</h2>
