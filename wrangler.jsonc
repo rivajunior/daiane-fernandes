@@ -3,6 +3,8 @@
   "name": "daiane-fernandes",
   "compatibility_date": "2026-10-06",
   "main": "./workers/app.ts",
+  // No public address for each uploaded version or alias; only deployed versions are reachable.
+  "preview_urls": false,
   "vars": {
     "CF_WEB_ANALYTICS_TOKEN": "59c1e70811094b1daab6017f7405e346",
   },

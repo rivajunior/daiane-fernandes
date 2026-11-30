@@ -19,6 +19,8 @@ vp run test
 vp run deploy   # build + generate CSP/_headers + wrangler deploy
 ```
 
+Preview URLs are off (`preview_urls` in `wrangler.jsonc`), so an uploaded version has no public address of its own. To share a preview, turn the setting on first; that also revives earlier preview addresses and aliases.
+
 `vp run build` writes `build/client/_headers` with a CSP that allow-lists the hash of the inline stylesheet (and of any inline script, though the page ships none) and, only when `CF_WEB_ANALYTICS_TOKEN` is set, the Cloudflare Web Analytics hosts.
 
 ## Analytics
