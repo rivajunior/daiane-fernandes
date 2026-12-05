@@ -2,12 +2,12 @@ import { HomePage } from '~/components/HomePage'
 import { content } from '~/content/site'
 import { readWebAnalyticsToken } from '~/lib/env.server'
 import { buildJsonLd, buildMeta } from '~/lib/seo'
-import { buildWhatsappUrl } from '~/lib/whatsapp'
+import type { WhatsappTarget } from '~/lib/whatsapp'
 
 import type { Route } from './+types/home'
 
 interface HomeLoaderData {
-  whatsappUrl: string
+  whatsapp: WhatsappTarget
   webAnalyticsToken: string
   year: number
   jsonLd: object
@@ -15,7 +15,7 @@ interface HomeLoaderData {
 
 export function loader(): HomeLoaderData {
   return {
-    whatsappUrl: buildWhatsappUrl(content.whatsappNumber, content.whatsappMessage),
+    whatsapp: { number: content.whatsappNumber, message: content.whatsappMessage },
     webAnalyticsToken: readWebAnalyticsToken(),
     year: new Date().getFullYear(),
     jsonLd: buildJsonLd(),

@@ -52,9 +52,10 @@ test('home renders in pt-BR with one h1, wa.me links, no unexpected third-party 
 test('the page runs no script of its own', async ({ page }) => {
   await gotoHome(page)
 
-  // Structured data is not executed, and analytics (its loader and beacon) is the one exception.
+  // Structured data is not executed. The exceptions are analytics (its loader and beacon) and the
+  // few lines that add a tagged link's source to the WhatsApp buttons.
   const scripts = page.locator(
-    'script:not([type="application/ld+json"]):not([data-analytics-loader]):not([src^="https://static.cloudflareinsights.com/"])',
+    'script:not([type="application/ld+json"]):not([data-analytics-loader]):not([data-campaign-tagger]):not([src^="https://static.cloudflareinsights.com/"])',
   )
   await expect(scripts).toHaveCount(0)
   await expect(page.locator('link[rel="modulepreload"]')).toHaveCount(0)

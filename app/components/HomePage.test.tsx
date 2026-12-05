@@ -6,8 +6,8 @@ import { content } from '~/content/site'
 
 import { HomePage } from './HomePage'
 
-const whatsappUrl = 'https://wa.me/5585900000000?text=Ol%C3%A1'
-const props = { whatsappUrl, year: 2026 }
+const whatsapp = { number: '5585900000000', message: 'Olá!' }
+const props = { whatsapp, year: 2026 }
 
 test('home page has one h1 and the sections in her order', () => {
   const { container } = render(<HomePage {...props} />)
@@ -85,7 +85,10 @@ test('footer shows her registration, services and the year from the loader', () 
       '© 2031 Daiane Fernandes • Nutricionista CRN-11 20771. Todos os direitos reservados.',
     ),
   ).toBeInTheDocument()
-  expect(footer.getByRole('link', { name: 'WhatsApp' })).toHaveAttribute('href', whatsappUrl)
+  expect(footer.getByRole('link', { name: 'WhatsApp' })).toHaveAttribute(
+    'href',
+    expect.stringContaining('https://wa.me/5585900000000?text='),
+  )
   const instagram = footer.getByRole('link', {
     name: 'Instagram @daianefernandes.nutri (abre em nova aba)',
   })

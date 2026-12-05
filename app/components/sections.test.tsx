@@ -5,13 +5,13 @@ import { expect, test } from 'vite-plus/test'
 import { content } from '~/content/site'
 
 import { About, Approach, ClosingCta, Faq, Hero, HowItWorks, Online } from './sections'
-import { WhatsappUrlContext } from './WhatsappButton'
+import { WhatsappContext } from './WhatsappButton'
+
+const whatsapp = { number: '5585900000000', message: 'Olá!' }
 
 // A link only has the link role with an address, which the page provides through context.
 function renderSection(section: React.ReactElement) {
-  return render(
-    <WhatsappUrlContext value="https://wa.me/5585900000000">{section}</WhatsappUrlContext>,
-  )
+  return render(<WhatsappContext value={whatsapp}>{section}</WhatsappContext>)
 }
 
 test('hero button scrolls to the closing section', () => {

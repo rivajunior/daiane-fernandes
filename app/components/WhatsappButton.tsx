@@ -1,6 +1,8 @@
 import { createContext, use, type ReactNode } from 'react'
 
-export const WhatsappUrlContext = createContext('')
+import { buildWhatsappUrl, type WhatsappTarget } from '~/lib/whatsapp'
+
+export const WhatsappContext = createContext<WhatsappTarget>({ number: '', message: '' })
 
 interface WhatsappButtonProps {
   section: string
@@ -13,7 +15,8 @@ export function WhatsappButton({
   className = 'button',
   children,
 }: WhatsappButtonProps): React.ReactElement {
-  const href = use(WhatsappUrlContext)
+  const { number, message } = use(WhatsappContext)
+  const href = buildWhatsappUrl(number, message, section)
 
   return (
     <a
@@ -22,6 +25,8 @@ export function WhatsappButton({
       target="_blank"
       rel="noopener noreferrer"
       data-section={section}
+      // The campaign tagger script may add the visitor's tagged link to it before React hydrates.
+      suppressHydrationWarning
     >
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
         <path

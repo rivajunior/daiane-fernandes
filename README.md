@@ -19,7 +19,7 @@ Daiane wrote the page's text. I made the product, design and technical decisions
 - **Accessible.** Targets WCAG 2.2 AA. Playwright runs axe against the built page, and tests cover keyboard focus, reduced motion and narrow screens.
 - **Strict security headers.** A Content Security Policy with no `unsafe-inline`: the build [hashes the inline scripts and styles](scripts/generate-headers.ts).
 - **Motion without a library.** The line art is SVG in the repo, animated with CSS scroll-driven animation. Tests check that text passing over a leaf stays readable.
-- **Private by design.** No cookies and no cookie banner. The only third-party script is Cloudflare Web Analytics.
+- **Private by design.** No cookies and no cookie banner. The only third-party script is Cloudflare Web Analytics, and the built page has no script of its own beyond a few lines that tag the WhatsApp buttons.
 - **Checked in CI.** Dependency audit, types, lint, format, unit tests, build, end-to-end tests and Lighthouse CI, which requires 100 in all four categories.
 
 [Design notes](docs/design.md) record the goals, the trade-offs and the rules the page must keep.
@@ -78,6 +78,18 @@ The only Worker setting is `CF_WEB_ANALYTICS_TOKEN`, in `wrangler.jsonc` `vars`.
 - **Logo:** the artwork is in `public/logo.svg` (green), `public/logo-light.svg` (cream, for the footer) and `public/logo-parts.svg` (the green artwork split into the pieces the header animates; keep it in step with `logo.svg`). These files and the icons are cached for a day, unlike photos. `public/favicon.svg`, `public/apple-touch-icon.png` and the social card `public/images/og-image-v3.jpg` (the About photo above the logo, both inside the center square because chat apps crop the thumbnail to it) derive from it. These files are cached for a year: rename them when they change.
 - **Photos:** put the original in a scratch folder and regenerate `public/images/daiane-hero-*` or `daiane-about-*` with `node scripts/generate-photos.ts <hero|about> <original>` (cropped to the shape on the page, AVIF, WebP and JPEG at several widths, plus a tiny blur placeholder for the hero). Images are cached for a year, so change the preset's `basename` in the script when replacing a photo. The About photo comes from a 640px copy; when you have the original, add wider sizes.
 - **Fonts:** see [`public/fonts/LICENSES.md`](public/fonts/LICENSES.md) for how the fonts were subset.
+
+## Knowing where clients come from
+
+Every WhatsApp button ends the pre-filled message with a line saying which button it was, such as `(ref: closing)`; the buttons are `header`, `mobile-bar`, `how-it-works`, `online`, `closing` and `footer`. When the visitor arrived through a link tagged with `utm_source` (and optionally `utm_medium` and `utm_campaign`), a small inline script in the page adds it: `(ref: closing · instagram/bio)`. Nothing is stored in the browser, so there is still no cookie banner. The tags are cut to 24 plain characters, so a crafted link cannot put its own wording in her chat.
+
+Put tagged links wherever she shares the site, for example:
+
+- Instagram bio: `https://daianefernandes.ntr.br/?utm_source=instagram&utm_medium=bio`
+- Google Business Profile: `https://daianefernandes.ntr.br/?utm_source=google&utm_medium=perfil`
+- A partner: `https://daianefernandes.ntr.br/?utm_source=parceiro&utm_medium=academia-x`
+
+The reference line is the record: the messages in WhatsApp Business (with labels) show which links and buttons bring clients. Cloudflare Web Analytics has no events, so it cannot count clicks on the buttons themselves.
 
 ## Rights
 
