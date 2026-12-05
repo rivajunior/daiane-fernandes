@@ -40,14 +40,19 @@
   white-space: nowrap;
 }
 
-/* The mark under a link is the plant from the drawings. Hovering or focusing grows the stem;
-   header.css also gives it a leaf while the link's section is being read. */
-.site-nav a {
+/* The mark under a link is the plant from the drawings. In the menu, hovering or focusing grows
+   the stem, and header.css also gives it a leaf while the link's section is being read. The footer's
+   links, which need an underline to look like links, keep the stem and sprout the leaf instead. */
+:is(.site-nav, .footer) a {
   --stem: 0;
   --leaf: 0;
   --stem-color: var(--color-sage);
+  --leaf-color: var(--color-sage);
 
   position: relative;
+}
+
+.site-nav a {
   display: block;
   padding-block: var(--space-1);
   text-decoration: none;
@@ -58,14 +63,32 @@
   --stem: 1;
 }
 
-.site-nav a::before,
-.site-nav a::after {
+/* A line of text still counts as an underlined link for readers and checkers; the stem is drawn
+   over it, so the line itself is left clear. */
+.footer a {
+  --stem: 1;
+  --stem-color: var(--color-mist);
+  --leaf-color: var(--color-mist);
+
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  /* So a link in a sentence never splits from its stem. */
+  white-space: nowrap;
+}
+
+.footer a:hover,
+.footer a:focus-visible {
+  --leaf: 1;
+}
+
+:is(.site-nav, .footer) a::before,
+:is(.site-nav, .footer) a::after {
   content: '';
   position: absolute;
   pointer-events: none;
 }
 
-.site-nav a::after {
+:is(.site-nav, .footer) a::after {
   right: 0;
   bottom: -0.25rem;
   left: 0;
@@ -78,12 +101,12 @@
 }
 
 /* The logo's leaf, mirrored, with its base on the end of the stem. */
-.site-nav a::before {
+:is(.site-nav, .footer) a::before {
   bottom: -0.125rem;
   left: calc(100% - 0.1875rem);
   width: 0.75rem;
   height: 0.875rem;
-  background: var(--color-sage);
+  background: var(--leaf-color);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -26 24 28'%3E%3Cpath transform='scale(-1 1)' d='M0 0C-14-2-18-14-16-24-4-22 3-13 0 0z'/%3E%3C/svg%3E")
     center / 100% 100% no-repeat;
   transform-origin: 17% 93%;
@@ -91,11 +114,21 @@
   transition: scale 350ms var(--ease-out);
 }
 
-/* Forced colors would otherwise paint the mark in the background color. */
+/* Forced colors would otherwise paint the mark in the background color. The footer's links fall
+   back to their ordinary underline. */
 @media (forced-colors: active) {
   .site-nav a::before,
   .site-nav a::after {
     background: LinkText;
+  }
+
+  .footer a {
+    text-decoration-color: currentColor;
+  }
+
+  .footer a::before,
+  .footer a::after {
+    display: none;
   }
 }
 
@@ -580,7 +613,6 @@ html {
   align-items: center;
   gap: var(--space-2);
   padding-block: var(--space-1);
-  text-underline-offset: 4px;
 }
 
 .footer__legal {
