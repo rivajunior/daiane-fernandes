@@ -108,15 +108,17 @@ test('footer credits the developer, with a LinkedIn link, and says AI helped', (
   expect(linkedin).toHaveAttribute('rel', 'noopener noreferrer')
 })
 
-test('the Cloudflare Web Analytics script is added only when there is a token', () => {
-  const selector = 'script[src="https://static.cloudflareinsights.com/beacon.min.js"]'
+test('Cloudflare Web Analytics is loaded only when there is a token', () => {
+  const selector = 'script[data-analytics-loader]'
   const without = render(<HomePage {...props} />)
   expect(without.container.querySelector(selector)).toBeNull()
   without.unmount()
 
   const { container } = render(<HomePage {...props} webAnalyticsToken="abc123" />)
-  const beacon = container.querySelector(selector)
-  expect(beacon).toHaveAttribute('type', 'module')
-  expect(beacon).toHaveAttribute('data-cf-beacon', '{"token":"abc123"}')
+  const loader = container.querySelector(selector)
+  expect(loader?.textContent).toContain('https://static.cloudflareinsights.com/beacon.min.js')
+  expect(loader?.textContent).toContain('abc123')
+  // The loader adds the beacon later, so the markup itself must not request it.
+  expect(container.querySelector('script[src]')).toBeNull()
   expect(screen.queryByRole('button', { name: /cookies/iu })).toBeNull()
 })

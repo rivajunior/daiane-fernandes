@@ -21,12 +21,12 @@ vp run deploy   # build + generate CSP/_headers + wrangler deploy
 
 Preview URLs are off (`preview_urls` in `wrangler.jsonc`), so an uploaded version has no public address of its own. To share a preview, turn the setting on first; that also revives earlier preview addresses and aliases.
 
-`vp run build` writes `build/client/_headers` with a CSP that allow-lists the hash of the inline stylesheet (and of any inline script, though the page ships none) and, only when `CF_WEB_ANALYTICS_TOKEN` is set, the Cloudflare Web Analytics hosts.
+`vp run build` writes `build/client/_headers` with a CSP that allow-lists the hashes of the inline stylesheet and of any inline script (the analytics loader, when there is a token) and, only when `CF_WEB_ANALYTICS_TOKEN` is set, the Cloudflare Web Analytics hosts.
 
 ## Analytics
 
 1. In the Cloudflare dashboard, open Web Analytics, choose "Add a site" and enter the site's hostname (today `daianefernandes.ntr.br`).
-2. Open "Manage site" and copy only the `token` value from the JS snippet. The page adds the script itself, so don't paste the snippet anywhere.
+2. Open "Manage site" and copy only the `token` value from the JS snippet. The page adds the script itself, after it has loaded and painted, so don't paste the snippet anywhere.
 3. Put the value in `CF_WEB_ANALYTICS_TOKEN` in `wrangler.jsonc` and redeploy. The token is public: it appears in the page HTML.
 
 The hostname must match the one visitors use, so update it in the dashboard when the custom domain goes live. If the domain is proxied through Cloudflare, keep automatic setup off so the script is not added twice.

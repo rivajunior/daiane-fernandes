@@ -12,7 +12,7 @@ Her text decides the words and the sections. The design decides the look: logo, 
 
 - Single page, 100% Brazilian Portuguese (`<html lang="pt-BR">`).
 - Prerendered React; semantic HTML, Open Graph, JSON-LD `Nutritionist` with `areaServed: BR`, sitemap, robots, canonical.
-- Lighthouse 100 in all four categories on mobile with analytics off, enforced in CI (`lighthouserc.json`; the test server keeps the analytics beacon from running). With analytics on, the target is at least 95.
+- Lighthouse 100 in all four categories. CI enforces it on mobile with analytics off (`lighthouserc.json`; the test server keeps the analytics loader from running).
 - WCAG 2.2 AA: keyboard, focus states, contrast, reduced motion, landmarks, skip link.
 - A complete page without animation or JavaScript.
 - Cheap to host, with good latency in Brazil.
@@ -72,7 +72,7 @@ The page has to respect the Brazilian nutritionists' ethics code: [CFN 599/2018]
 These are easy to break by accident; tests and CI guard most of them.
 
 - **The WhatsApp number stays out of the page text.** It appears only inside `wa.me` links. The Instagram handle is the only "@" on the page.
-- **No third-party scripts** except the Cloudflare Web Analytics beacon, only when `CF_WEB_ANALYTICS_TOKEN` is set, and never on the dev server. No cookies, reCAPTCHA or tag managers.
+- **No third-party scripts** except the Cloudflare Web Analytics beacon (and the inline script that loads it), only when `CF_WEB_ANALYTICS_TOKEN` is set, and never on the dev server. No cookies, reCAPTCHA or tag managers.
 - **No `style` attributes.** The Content Security Policy allows styles by hash only, so position and speed come from classes.
 - **No animation, carousel or icon libraries.**
 - **One `h1`**, with headings in order.
@@ -86,13 +86,15 @@ These are easy to break by accident; tests and CI guard most of them.
 
 Cloudflare Web Analytics, chosen over Google Analytics because the site already runs on Cloudflare and, according to Cloudflare, the beacon stores nothing in the browser. That removes the cookie banner. This is not legal advice on LGPD.
 
+The beacon is requested only after the page has loaded and painted: as a plain script tag it cost about half a second of simulated mobile paint time in Lighthouse. A visitor who leaves before then is not counted.
+
 It reports visits, referrers, countries, devices and Core Web Vitals. It has no custom events and ignores query strings, so WhatsApp clicks and campaign tags are not measured. The pre-filled WhatsApp message shows which chats started on the site, unless the visitor rewrites it. Revisit the choice if she starts running ads.
 
 ## Technical decisions
 
 - **Framework:** React Router v8 framework mode (Vite) on TypeScript. The home page, sitemap and robots are prerendered.
 - **Hosting:** Cloudflare Workers with static assets (the free tier is enough, with an edge in Brazil and free TLS). The Worker only handles requests that match no file and adds security headers to them; Cloudflare's Always Use HTTPS setting does the redirect.
-- **JS budget:** none of our own. The built page is static HTML and CSS, so it leaves out React Router's scripts (`app/root.tsx`); the dev server keeps them for live reload. The browser draws the swipe rows' dots and arrows from `app/styles/carousel.css`, which holds the dot count for each screen width. Adding or removing a card means updating those counts, and `e2e/rows.spec.ts` checks them.
+- **JS budget:** none for the page itself. The built page is static HTML and CSS, so it leaves out React Router's scripts (`app/root.tsx`); the dev server keeps them for live reload. The one inline script loads analytics (`app/lib/analytics.ts`). The browser draws the swipe rows' dots and arrows from `app/styles/carousel.css`, which holds the dot count for each screen width. Adding or removing a card means updating those counts, and `e2e/rows.spec.ts` checks them.
 - **CSS:** plain CSS with variables; no CSS-in-JS or UI framework.
 - **Images:** the two photos are served as AVIF, WebP and JPEG at several widths; the hero also has a tiny blur placeholder (see the README for regenerating them).
 - **Security headers:** CSP with inline script and style hashes, HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and long cache lifetimes for fonts and images. Generated into `build/client/_headers` by `scripts/generate-headers.ts`. The dev server sends no CSP, so check CSP changes against the production build.

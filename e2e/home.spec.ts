@@ -52,12 +52,44 @@ test('home renders in pt-BR with one h1, wa.me links, no unexpected third-party 
 test('the page runs no script of its own', async ({ page }) => {
   await gotoHome(page)
 
-  // Structured data is not executed, and the analytics beacon is the one allowed script.
+  // Structured data is not executed, and analytics (its loader and beacon) is the one exception.
   const scripts = page.locator(
-    'script:not([type="application/ld+json"]):not([src^="https://static.cloudflareinsights.com/"])',
+    'script:not([type="application/ld+json"]):not([data-analytics-loader]):not([src^="https://static.cloudflareinsights.com/"])',
   )
   await expect(scripts).toHaveCount(0)
   await expect(page.locator('link[rel="modulepreload"]')).toHaveCount(0)
+})
+
+// Run before the first paint, the beacon would delay it: it comes from another origin.
+test('the analytics beacon is requested only after the page has loaded and painted', async ({
+  page,
+}) => {
+  await page.route(BEACON, async (route) =>
+    route.fulfill({
+      contentType: 'text/javascript',
+      headers: { 'access-control-allow-origin': '*' },
+      body: '',
+    }),
+  )
+  const beaconRequest = page.waitForRequest(BEACON)
+
+  const response = await page.goto('/')
+  await beaconRequest
+
+  expect(await response!.text()).not.toContain(`src="${BEACON}"`)
+  await expect(page.locator(`script[src="${BEACON}"]`)).toHaveAttribute(
+    'data-cf-beacon',
+    /^\{"token":"\w+"\}$/u,
+  )
+  expect(
+    await page.evaluate(`(() => {
+      const start = performance.getEntriesByName('${BEACON}')[0].startTime
+      return {
+        afterLoad: start >= performance.getEntriesByType('navigation')[0].loadEventStart,
+        afterPaint: start >= performance.getEntriesByName('first-contentful-paint')[0].startTime,
+      }
+    })()`),
+  ).toEqual({ afterLoad: true, afterPaint: true })
 })
 
 test('the phone page stays short and every illustration is decorative', async ({ page }) => {
