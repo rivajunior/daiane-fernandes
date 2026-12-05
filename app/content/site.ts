@@ -1,12 +1,15 @@
+const role = 'Nutricionista'
+// The ethics code requires nutritionists to show their registration number.
+const crn = 'CRN-11 20771'
+
 export const content = {
   // The public address, with no trailing slash.
   siteUrl: 'https://daianefernandes.ntr.br',
   // Digits only, country code included.
   whatsappNumber: '5585999328397',
   name: 'Daiane Fernandes',
-  role: 'Nutricionista',
-  // The ethics code requires nutritionists to show their registration number.
-  crn: 'CRN-11 20771',
+  role,
+  crn,
   city: 'Fortaleza',
   state: 'CE',
   instagram: {
@@ -33,7 +36,7 @@ export const content = {
     cta: 'Agendar consulta',
   },
   hero: {
-    eyebrow: 'Nutrição online • cuidado individualizado',
+    eyebrow: `${role} • ${crn} • atendimento online`,
     title: 'Comer bem pode ser mais simples do que parece.',
     subtitle:
       'Acompanhamento nutricional para melhorar sua alimentação, cuidar da saúde e alcançar seus objetivos — com equilíbrio, flexibilidade e sem extremismos.',

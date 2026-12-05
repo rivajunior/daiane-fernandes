@@ -44,18 +44,17 @@ for (const width of [320, 360, 390, 1280]) {
   }) => {
     await open(page, width, 'no-preference')
     await scrollBy(page, 400)
-    const { header, monogram, daiane, fernandes, subtitle } = await logoParts(page)
+    const { header, monogram, daiane, fernandes } = await logoParts(page)
 
     expect(header.height).toBeLessThanOrEqual(57)
-    // One line, in reading order, with the role below the name.
+    // One line, in reading order, and the role has faded away.
     expect(Math.abs(fernandes.y - daiane.y)).toBeLessThan(2)
     expect(daiane.x).toBeGreaterThan(monogram.x + monogram.width)
     expect(fernandes.x).toBeGreaterThan(daiane.x + daiane.width)
-    expect(subtitle.y).toBeGreaterThan(daiane.y + daiane.height)
-    expect(subtitle.x + subtitle.width).toBeCloseTo(fernandes.x + fernandes.width, -1)
+    await expect(page.locator('.site-header .logo__subtitle')).toHaveCSS('opacity', '0')
     // Everything fits inside the header and the screen.
-    expect(subtitle.y + subtitle.height).toBeLessThanOrEqual(header.height)
     expect(monogram.y).toBeGreaterThanOrEqual(0)
+    expect(monogram.y + monogram.height).toBeLessThanOrEqual(header.height)
     expect(fernandes.x + fernandes.width).toBeLessThanOrEqual(width - 16)
   })
 }
@@ -67,13 +66,13 @@ for (const width of [320, 1280]) {
     await open(page, width, 'no-preference')
     for (let step = 0; step < 8; step += 1) {
       await scrollBy(page, 12)
-      const { header, daiane, fernandes, subtitle } = await logoParts(page)
+      const { header, monogram, daiane, fernandes } = await logoParts(page)
 
-      expect(subtitle.y + subtitle.height).toBeLessThanOrEqual(header.height)
+      expect(monogram.y + monogram.height).toBeLessThanOrEqual(header.height)
+      expect(daiane.y + daiane.height).toBeLessThanOrEqual(header.height)
       const sideBySide = fernandes.x >= daiane.x + daiane.width
       const stacked = fernandes.y >= daiane.y + daiane.height - 0.5
       expect(sideBySide || stacked).toBe(true)
-      expect(subtitle.y).toBeGreaterThanOrEqual(fernandes.y + fernandes.height)
     }
   })
 }

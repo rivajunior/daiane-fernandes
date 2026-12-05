@@ -8,8 +8,8 @@ import styles from './styles/main.css?inline'
 const inlineStyles = { __html: styles }
 
 export const links: Route.LinksFunction = () => [
-  { rel: 'icon', href: '/favicon-v2.svg', type: 'image/svg+xml' },
-  { rel: 'apple-touch-icon', href: '/apple-touch-icon-v2.png' },
+  { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+  { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
   ...['fraunces-latin-wght-normal', 'jost-latin-wght-normal'].map((file) => ({
     rel: 'preload',
     href: `/fonts/${file}.woff2`,

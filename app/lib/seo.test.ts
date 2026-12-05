@@ -3,21 +3,35 @@ import { expect, test } from 'vite-plus/test'
 import { buildJsonLd, buildMeta, buildRobots, buildSitemap } from './seo'
 
 test('buildJsonLd describes a nutritionist in Fortaleza serving all of Brazil with a registration number and no street or email', () => {
-  const jsonLd = buildJsonLd() as Record<string, unknown>
+  const jsonLd = buildJsonLd() as { '@graph': Array<Record<string, unknown>> }
+  const practice = jsonLd['@graph'].find((node) => node['@type'] === 'Nutritionist')!
 
-  expect(jsonLd['@type']).toBe('Nutritionist')
-  expect(jsonLd.name).toBe('Daiane Fernandes')
-  expect(jsonLd.url).toBe('https://daianefernandes.ntr.br')
-  expect(jsonLd.areaServed).toBe('BR')
-  expect(jsonLd.address).toEqual({
+  expect(practice.name).toBe('Daiane Fernandes')
+  expect(practice.url).toBe('https://daianefernandes.ntr.br')
+  expect(practice.areaServed).toBe('BR')
+  expect(practice.address).toEqual({
     '@type': 'PostalAddress',
     addressLocality: 'Fortaleza',
     addressRegion: 'CE',
     addressCountry: 'BR',
   })
   expect(JSON.stringify(jsonLd)).not.toMatch(/streetAddress|email|telephone/u)
-  expect(jsonLd.identifier).toBe('CRN-11 20771')
-  expect(jsonLd.sameAs).toEqual(['https://instagram.com/daianefernandes.nutri'])
+  expect(practice.identifier).toBe('CRN-11 20771')
+  expect(practice.sameAs).toEqual(['https://instagram.com/daianefernandes.nutri'])
+})
+
+test('buildJsonLd also names Daiane as a nutritionist with her licence, linked to the practice', () => {
+  const jsonLd = buildJsonLd() as { '@graph': Array<Record<string, unknown>> }
+  const practice = jsonLd['@graph'].find((node) => node['@type'] === 'Nutritionist')!
+  const person = jsonLd['@graph'].find((node) => node['@type'] === 'Person')!
+
+  expect(person.jobTitle).toBe('Nutricionista')
+  expect(person.worksFor).toEqual({ '@id': practice['@id'] })
+  expect(practice.employee).toEqual({ '@id': person['@id'] })
+  expect(person.hasCredential).toMatchObject({
+    credentialCategory: 'license',
+    identifier: 'CRN-11 20771',
+  })
 })
 
 test('buildMeta sets title, description, canonical and Open Graph for pt-BR', () => {

@@ -21,7 +21,7 @@ test('hero button scrolls to the closing section', () => {
     'href',
     '#contato',
   )
-  expect(screen.getByText('Nutrição online • cuidado individualizado')).toBeInTheDocument()
+  expect(screen.getByText('Nutricionista • CRN-11 20771 • atendimento online')).toBeInTheDocument()
   expect(
     screen.getByText('Orientações que respeitam sua rotina e suas escolhas.'),
   ).toBeInTheDocument()

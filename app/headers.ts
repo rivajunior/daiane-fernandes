@@ -11,6 +11,8 @@ const BEACON_SCRIPT = 'https://static.cloudflareinsights.com/beacon.min.js'
 const BEACON_CONNECT = 'https://cloudflareinsights.com'
 const IMMUTABLE_CACHE = 'public, max-age=31536000, immutable'
 const LONG_CACHE = 'public, max-age=31536000'
+// The logo and icons keep their names when replaced, so they cannot be cached for long.
+const SHORT_CACHE = 'public, max-age=86400'
 
 export function buildSecurityHeaders({
   scriptHashes,
@@ -59,11 +61,11 @@ export function buildHeadersFile(options: HeaderOptions): string {
     rule('/fonts/*', { 'Cache-Control': IMMUTABLE_CACHE }),
     rule('/assets/*', { 'Cache-Control': IMMUTABLE_CACHE }),
     rule('/images/*', { 'Cache-Control': LONG_CACHE }),
-    rule('/favicon-v2.svg', { 'Cache-Control': LONG_CACHE }),
-    rule('/logo-v2.svg', { 'Cache-Control': LONG_CACHE }),
-    rule('/logo-parts-v2.svg', { 'Cache-Control': LONG_CACHE }),
-    rule('/logo-light-v2.svg', { 'Cache-Control': LONG_CACHE }),
-    rule('/apple-touch-icon-v2.png', { 'Cache-Control': LONG_CACHE }),
+    rule('/favicon.svg', { 'Cache-Control': SHORT_CACHE }),
+    rule('/logo.svg', { 'Cache-Control': SHORT_CACHE }),
+    rule('/logo-parts.svg', { 'Cache-Control': SHORT_CACHE }),
+    rule('/logo-light.svg', { 'Cache-Control': SHORT_CACHE }),
+    rule('/apple-touch-icon.png', { 'Cache-Control': SHORT_CACHE }),
   ].join('\n')
 }
 
