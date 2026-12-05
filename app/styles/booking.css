@@ -51,18 +51,85 @@
     }
   }
 
-  /* The header button eases over the first and last stretch of the other's pass instead. */
-  @keyframes step-back-header {
+  /* The header button eases over the first and last stretch of the other's pass instead. Each
+     booking button drives a number of its own, 0 when the header button is filled and 1 when it is
+     an outline, and the header button takes the largest. Animations that set the colors directly
+     would undo one another where two buttons are on screen at once. */
+  @property --step-hero {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+  }
+
+  @property --step-process {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+  }
+
+  @property --step-online {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+  }
+
+  @property --step-closing {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+  }
+
+  @property --step {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+  }
+
+  @keyframes step-back-hero {
     0%,
     100% {
-      background-color: var(--color-green);
-      color: var(--color-cream);
+      --step-hero: 0;
     }
 
     15%,
     85% {
-      background-color: transparent;
-      color: var(--color-green);
+      --step-hero: 1;
+    }
+  }
+
+  @keyframes step-back-process {
+    0%,
+    100% {
+      --step-process: 0;
+    }
+
+    15%,
+    85% {
+      --step-process: 1;
+    }
+  }
+
+  @keyframes step-back-online {
+    0%,
+    100% {
+      --step-online: 0;
+    }
+
+    15%,
+    85% {
+      --step-online: 1;
+    }
+  }
+
+  @keyframes step-back-closing {
+    0%,
+    100% {
+      --step-closing: 0;
+    }
+
+    15%,
+    85% {
+      --step-closing: 1;
     }
   }
 
@@ -81,11 +148,15 @@
   }
 
   .header-cta {
+    --step: max(var(--step-hero), var(--step-process), var(--step-online), var(--step-closing));
+
+    background-color: color-mix(in srgb, transparent calc(var(--step) * 100%), var(--color-green));
+    color: color-mix(in srgb, var(--color-green) calc(var(--step) * 100%), var(--color-cream));
     animation:
-      step-back-header linear,
-      step-back-header linear,
-      step-back-header linear,
-      step-back-header linear;
+      step-back-hero linear,
+      step-back-process linear,
+      step-back-online linear,
+      step-back-closing linear;
   }
 
   /* After the `animation` shorthands, which would otherwise reset these. */
