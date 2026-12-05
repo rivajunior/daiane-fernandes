@@ -1,6 +1,6 @@
-/* Apple-style motion: blur resolving to sharp, frosted surfaces, one hero sequence.
-   Everything here is CSS-only and lives inside no-preference, so reduced-motion visitors and
-   browsers without the feature simply see the finished page. */
+/* Motion: the two photos resolve from blur to sharp, plus one hero sequence. Nothing else on the
+   page is blurred. Everything here is CSS-only and lives inside no-preference, so reduced-motion
+   visitors and browsers without the feature simply see the finished page. */
 
 .band--green {
   position: relative;
@@ -31,7 +31,6 @@
   @keyframes resolve {
     from {
       opacity: 0;
-      filter: blur(14px);
       transform: translateY(0.75rem) scale(0.985);
     }
   }
@@ -50,19 +49,11 @@
   }
 
   /* The opening is on screen from the start, so it arrives on load. Text and photo are never
-     hidden (that would delay first paint and LCP, which the Lighthouse gate measures): they sharpen
-     from a blur while the arch behind the photo rises. Only the button, which is not an LCP
+     hidden (that would delay first paint and LCP, which the Lighthouse gate measures): the photo
+     sharpens from a blur while the arch behind it rises. Only the button, which is not an LCP
      candidate, fades in. */
-  .hero h1,
-  .hero .lead,
-  .hero .eyebrow,
-  .hero__note,
   .hero__figure picture {
     animation: sharpen 800ms var(--ease-out) both;
-  }
-
-  .hero .lead {
-    animation-delay: 100ms;
   }
 
   .hero__copy .button {
@@ -75,39 +66,22 @@
   }
 
   @supports (animation-timeline: view()) {
-    /* One rule for the whole page: each block sharpens while it rises through the bottom third of
-       the screen, and stays sharp from there on. */
+    /* The photo further down sharpens while it rises through the bottom third of the screen, and
+       stays sharp from there on. Its caption is text, so it is never blurred. */
     @keyframes arrive {
       from {
-        /* Fully clear before it enters, so unseen text is hidden rather than merely faint. */
         opacity: 0;
         filter: blur(12px);
         transform: translateY(1rem);
       }
     }
 
-    /* `:where` keeps these easy to override, as the focus rule below does. */
-    :where(
-      :is(.section, .band)
-        .container
-        > :not(.about__copy, .online__copy, .plate, .steps, .faq__list),
-      .about__copy > *,
-      .online__copy > *,
-      .faq__list > *,
-      .plate__art,
-      .plate__values li,
-      .steps > li
-    ) {
+    .about__photo img {
       animation: arrive linear backwards;
       /* Measured from the real bottom of the screen. A plain view() would also subtract the page's
          scroll padding, which holds room for the fixed phone button. */
       animation-timeline: view(block auto 0px);
       animation-range: cover 0% cover 30svh;
-    }
-
-    /* Whatever holds keyboard focus is always sharp. */
-    :where(.section, .band) :focus-within {
-      animation: none;
     }
 
     /* Parallax: a section's leaves rise, slide and turn in space as it crosses the screen, near

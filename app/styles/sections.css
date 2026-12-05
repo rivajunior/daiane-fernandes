@@ -199,7 +199,7 @@ h2 {
 .mobile-cta {
   justify-content: center;
   width: 100%;
-  box-shadow: 0 8px 28px rgb(20 63 49 / 0.35);
+  box-shadow: var(--float-shadow);
   pointer-events: auto;
 }
 

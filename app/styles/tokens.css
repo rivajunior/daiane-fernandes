@@ -37,6 +37,14 @@
   --color-sage: #698476;
   --color-cream: #fff7f3;
   --color-mist: #e3ebe5;
+  /* What lifts a button off the page: a drop shadow, plus a soft sage glow and a thin light rim,
+     which still show on the dark green sections, where a shadow alone vanishes. */
+  --float-shadow:
+    0 8px 28px rgb(20 63 49 / 0.35), 0 0 22px rgb(105 132 118 / 0.5),
+    0 0 0 1px rgb(255 247 243 / 0.22);
+  --float-shadow-lifted:
+    0 20px 44px rgb(20 63 49 / 0.45), 0 0 34px rgb(105 132 118 / 0.6),
+    0 0 0 1px rgb(255 247 243 / 0.22);
   --color-white: #ffffff;
   --color-black: #000000;
 

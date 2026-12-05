@@ -2,10 +2,10 @@ import { expect, type Page, test } from '@playwright/test'
 
 import { gotoHome } from './support'
 
-// One of each kind of block: headings, text, photos, illustrations and cards.
-const KINDS = [
+// Everything else on the page: headings, text, buttons, illustrations and cards.
+const NOT_PHOTOS = [
   '#about-title',
-  '.about__photo',
+  '.about__photo figcaption',
   '.about__copy .button',
   '#atendimento .carousel',
   '.plate__art',
@@ -46,25 +46,35 @@ async function open(page: Page, width: number, height = 800) {
 }
 
 for (const width of [412, 1280]) {
-  test(`at ${width}px every kind of block sharpens as it rises and then stays sharp`, async ({
+  test(`at ${width}px the photo further down sharpens as it rises and then stays sharp`, async ({
     page,
   }) => {
     await open(page, width)
+    const photo = '.about__photo img'
 
-    for (const block of KINDS) {
-      await placeAt(page, block, 0.97)
-      expect(await blurOf(page, block), `${block} entering`).toBeGreaterThan(6)
-      await placeAt(page, block, 0.85)
-      expect(await blurOf(page, block), `${block} still arriving`).toBeGreaterThan(1)
-      await placeAt(page, block, 0.62)
-      expect(await blurOf(page, block), `${block} a third of the way up`).toBe(0)
-      await placeAt(page, block, 0)
-      expect(await blurOf(page, block), `${block} at the top`).toBe(0)
+    await placeAt(page, photo, 0.97)
+    expect(await blurOf(page, photo), 'entering').toBeGreaterThan(6)
+    await placeAt(page, photo, 0.85)
+    expect(await blurOf(page, photo), 'still arriving').toBeGreaterThan(1)
+    await placeAt(page, photo, 0.62)
+    expect(await blurOf(page, photo), 'a third of the way up').toBe(0)
+    await placeAt(page, photo, 0)
+    expect(await blurOf(page, photo), 'at the top').toBe(0)
+  })
+
+  test(`at ${width}px nothing but the photos is ever blurred`, async ({ page }) => {
+    await open(page, width)
+
+    for (const block of NOT_PHOTOS) {
+      for (const part of [0.97, 0.85, 0.5]) {
+        await placeAt(page, block, part)
+        expect(await blurOf(page, block), `${block} at ${part}`).toBe(0)
+      }
     }
   })
 }
 
-test('the opening photo sharpens on load like its text, and neither blurs on the way out', async ({
+test('the opening photo sharpens on load, its text does not blur, and nothing blurs on the way out', async ({
   page,
 }) => {
   await open(page, 1280)
@@ -74,45 +84,20 @@ test('the opening photo sharpens on load like its text, and neither blurs on the
       .filter((animation) => animation.animationName === 'sharpen')
       .map((animation) => animation.effect.target.closest('.hero__figure') ? 'photo' : 'text')
   `)
-  expect(new Set(sharpening as string[])).toEqual(new Set(['photo', 'text']))
+  expect(new Set(sharpening as string[])).toEqual(new Set(['photo']))
+  expect(await blurOf(page, '#hero-title')).toBe(0)
+  expect(await blurOf(page, '.hero__copy .button')).toBe(0)
 
   await page.evaluate("window.scrollTo({ top: 350, behavior: 'instant' })")
   await page.evaluate(settle)
   expect(await blurOf(page, '.hero__photo')).toBe(0)
-  expect(await blurOf(page, '#hero-title')).toBe(0)
-})
-
-for (const height of [640, 1600]) {
-  test(`at ${height}px tall the last blocks are sharp at the bottom of the page`, async ({
-    page,
-  }) => {
-    await open(page, 412, height)
-    await page.evaluate(
-      "window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' })",
-    )
-    await page.evaluate(settle)
-
-    expect(await blurOf(page, '.closing__line')).toBe(0)
-    expect(await blurOf(page, '#contato .button')).toBe(0)
-  })
-}
-
-test('a control with keyboard focus is sharp, even low on the screen', async ({ page }) => {
-  await open(page, 412)
-  const button = '.about__copy .button'
-  await placeAt(page, button, 0.9)
-  expect(await blurOf(page, button)).toBeGreaterThan(1)
-
-  await page.evaluate(`document.querySelector('${button}').focus({ preventScroll: true })`)
-
-  await expect.poll(async () => blurOf(page, button)).toBe(0)
 })
 
 test('with reduced motion nothing is ever blurred', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await gotoHome(page)
 
-  for (const block of KINDS) {
+  for (const block of ['.about__photo img', '.hero__photo', ...NOT_PHOTOS]) {
     await placeAt(page, block, 0.97)
     expect(await blurOf(page, block), block).toBe(0)
   }

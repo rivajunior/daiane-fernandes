@@ -34,26 +34,47 @@
     view-timeline-inset: var(--header-height-stuck) 5.5rem;
   }
 
-  /* The swap is instant: a transition would show the page opening with the second button fading
-     away. */
+  /* The swap follows the scroll, so it never snaps. A hidden button also stops taking taps, which
+     a mere fade would not. The bottom button is gone before the page's button reaches it from
+     below, and returns once that button has left at the top, so the two are never side by side
+     with one half faded. The range reaches past the button's own pass to allow for that. */
   @keyframes step-back-bottom {
-    from,
-    to {
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    5%,
+    96% {
+      opacity: 0;
       visibility: hidden;
     }
   }
 
+  /* The header button eases over the first and last stretch of the other's pass instead. */
   @keyframes step-back-header {
-    from,
-    to {
+    0%,
+    100% {
+      background-color: var(--color-green);
+      color: var(--color-cream);
+    }
+
+    15%,
+    85% {
       background-color: transparent;
       color: var(--color-green);
     }
   }
 
+  /* The two buttons in the middle of the page can be on screen together, and an element's later
+     animation would undo the earlier one. So the first fades the bar's container and the others
+     fade the button inside it: the two fades combine, and a hidden container hides its button. */
+  .mobile-bar {
+    animation: step-back-bottom linear;
+  }
+
   .mobile-cta {
     animation:
-      step-back-bottom linear,
       step-back-bottom linear,
       step-back-bottom linear,
       step-back-bottom linear;
@@ -68,9 +89,24 @@
   }
 
   /* After the `animation` shorthands, which would otherwise reset these. */
-  .mobile-cta,
+  .mobile-bar {
+    animation-timeline: --book-process;
+  }
+
+  .mobile-cta {
+    animation-timeline: --book-hero, --book-online, --book-closing;
+  }
+
   .header-cta {
     animation-timeline: --book-hero, --book-process, --book-online, --book-closing;
+  }
+
+  .mobile-bar,
+  .mobile-cta {
+    animation-range: cover -30% cover 105%;
+  }
+
+  .header-cta {
     animation-range: cover;
   }
 
@@ -79,5 +115,192 @@
   .mobile-cta:focus-visible,
   .header-cta:hover {
     animation: none;
+  }
+
+  /* Its own rule: a browser without `:has` would otherwise drop the two above as well. */
+  .mobile-bar:has(.mobile-cta:focus-visible) {
+    animation: none;
+  }
+}
+
+/* On a phone the floating button and the hero and closing buttons are the same size, so they can
+   become one another. Opening the page, the hero button is the one on show. Scrolling away, the
+   floating button fades in on top of it, peels off and settles at the bottom. Scrolling toward the
+   closing button, it rises to meet it and fades out into it. Backwards, the same. The page's own
+   buttons never move, so each keeps its own wording, and carry the same shadow so the floating
+   button's lift is the page's too. The closing button is the last one on the page, so the floating
+   button does not peel off it: once it has left at the top, the floating button fades back in at
+   the bottom, where it can never stop half-way over the footer. Below 23rem the hero text no longer
+   fits on one line, so the buttons would differ in height: those screens, and reduced motion, keep
+   the plain swap above. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 23rem) and (max-width: 47.99rem) {
+    :root {
+      --bar-height: 3.3rem;
+      /* From the bottom of the screen to the top of the floating button. */
+      --bar-lift: calc(var(--space-4) + env(safe-area-inset-bottom) + var(--bar-height));
+      /* How far the floating button travels up while it follows a button that started at its top. */
+      --dock-travel: calc(
+        100dvh - var(--space-4) - env(safe-area-inset-bottom) - var(--header-height-stuck)
+      );
+      /* The same for a button that starts at the bottom edge of the screen. */
+      --dock-reach: calc(100dvh - var(--header-height-stuck) + var(--bar-height));
+    }
+
+    body {
+      timeline-scope:
+        --book-hero, --book-process, --book-online, --book-closing, --dock-hero, --dock-closing;
+    }
+
+    .hero__copy .button,
+    .closing .button,
+    .mobile-cta {
+      min-height: var(--bar-height);
+      padding-inline: var(--space-4);
+    }
+
+    .hero__copy .button,
+    .closing .button {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      box-shadow: var(--float-shadow);
+    }
+
+    /* Hero: the pass starts when the button's top meets the floating button's top. */
+    .hero__copy .button {
+      view-timeline:
+        --book-hero block,
+        --dock-hero block;
+      view-timeline-inset:
+        var(--header-height-stuck) 5.5rem,
+        var(--header-height-stuck) var(--bar-lift);
+    }
+
+    /* Closing: the pass starts when the button's top meets the bottom edge of the screen. */
+    .closing .button[data-section='closing'] {
+      view-timeline:
+        --book-closing block,
+        --dock-closing block;
+      view-timeline-inset:
+        var(--header-height-stuck) 5.5rem,
+        var(--header-height-stuck) 0px;
+    }
+
+    .mobile-cta {
+      animation-name: step-back-bottom, dock-hero, dock-closing;
+      animation-timeline: --book-online, --dock-hero, --dock-closing;
+      animation-range:
+        cover -30% cover 105%,
+        cover,
+        cover 0% cover 103%;
+    }
+
+    @keyframes dock-hero {
+      0% {
+        translate: 0 0;
+        opacity: 1;
+        box-shadow: var(--float-shadow);
+      }
+
+      6% {
+        translate: 0 calc(var(--dock-travel) * -0.06);
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      55% {
+        translate: 0 calc(var(--dock-travel) * -0.55);
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      60.625% {
+        translate: 0 calc(var(--dock-travel) * -0.5694);
+      }
+
+      66.25% {
+        translate: 0 calc(var(--dock-travel) * -0.5273);
+      }
+
+      71.875% {
+        translate: 0 calc(var(--dock-travel) * -0.4419);
+        opacity: 1;
+      }
+
+      77.5% {
+        translate: 0 calc(var(--dock-travel) * -0.3313);
+        box-shadow: var(--float-shadow-lifted);
+      }
+
+      83.125% {
+        translate: 0 calc(var(--dock-travel) * -0.2136);
+      }
+
+      88.75% {
+        translate: 0 calc(var(--dock-travel) * -0.107);
+      }
+
+      94.375% {
+        translate: 0 calc(var(--dock-travel) * -0.0298);
+      }
+
+      100% {
+        translate: 0 0;
+        box-shadow: var(--float-shadow);
+      }
+    }
+
+    @keyframes dock-closing {
+      0% {
+        translate: 0 0;
+        opacity: 1;
+        box-shadow: var(--float-shadow);
+      }
+      3.6408% {
+        translate: 0 calc(var(--bar-lift) * 0.043 - var(--dock-reach) * 0.0088);
+      }
+      7.2815% {
+        translate: 0 calc(var(--bar-lift) * 0.1562 - var(--dock-reach) * 0.0328);
+      }
+      10.9224% {
+        translate: 0 calc(var(--bar-lift) * 0.3164 - var(--dock-reach) * 0.0686);
+      }
+      14.5631% {
+        translate: 0 calc(var(--bar-lift) * 0.5 - var(--dock-reach) * 0.1125);
+        box-shadow: var(--float-shadow-lifted);
+      }
+      18.2039% {
+        translate: 0 calc(var(--bar-lift) * 0.6836 - var(--dock-reach) * 0.1611);
+      }
+      21.8446% {
+        translate: 0 calc(var(--bar-lift) * 0.8438 - var(--dock-reach) * 0.2109);
+        opacity: 1;
+      }
+      25.4855% {
+        translate: 0 calc(var(--bar-lift) * 0.957 - var(--dock-reach) * 0.2584);
+      }
+      29.1262% {
+        translate: 0 calc(var(--bar-lift) * 1 - var(--dock-reach) * 0.3);
+        opacity: 0;
+        visibility: hidden;
+        box-shadow: var(--float-shadow);
+      }
+      94.1747% {
+        translate: 0 calc(var(--bar-lift) - var(--dock-reach) * 0.97);
+        opacity: 0;
+        visibility: hidden;
+      }
+      97.0874% {
+        translate: 0 0;
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      100% {
+        translate: 0 0;
+        opacity: 1;
+      }
+    }
   }
 }
