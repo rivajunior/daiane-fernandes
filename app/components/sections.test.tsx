@@ -127,7 +127,7 @@ test('closing shows two stems, the booking button and the line under it', () => 
 
   expect(container.querySelector('section')).toHaveAttribute('id', 'contato')
   expect(container.querySelectorAll('.stems .art__stem[pathLength="1"]')).toHaveLength(2)
-  expect(screen.getByRole('link', { name: 'Agendar pelo WhatsApp' })).toHaveAttribute(
+  expect(screen.getByRole('link', { name: 'Agendar consulta' })).toHaveAttribute(
     'data-section',
     'closing',
   )

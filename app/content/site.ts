@@ -235,7 +235,7 @@ export const content = {
     eyebrow: 'O primeiro passo',
     title: 'Vamos encontrar um jeito de comer melhor que faça sentido para você?',
     lead: 'Seus objetivos importam. Sua saúde, sua rotina e seu bem-estar também.',
-    cta: 'Agendar pelo WhatsApp',
+    cta: 'Agendar consulta',
     line: 'Atendimento online • Agendamento pelo WhatsApp',
   },
   footer: {
