@@ -228,6 +228,10 @@ export const content = {
           'A frequência é definida de forma individual, conforme suas necessidades. Nos retornos, avaliamos a evolução e ajustamos as orientações.',
       },
       {
+        question: 'Você atende por plano de saúde?',
+        answer: 'Não. O atendimento é particular e não é coberto por planos de saúde.',
+      },
+      {
         question: 'Como funciona o pagamento?',
         answer:
           'As formas de pagamento incluem PIX, cartão e transferência. Para reservar o horário, é necessário antecipar 50% do valor da consulta; o restante é pago antes do atendimento. Os honorários são informados individualmente.',

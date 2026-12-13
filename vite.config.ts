@@ -26,5 +26,6 @@ export default defineConfig({
     environment: 'node',
     include: ['app/**/*.test.{ts,tsx}'],
     setupFiles: ['./app/vitest.setup.ts'],
+    isolate: false,
   },
 })
