@@ -42,16 +42,16 @@ vp install
 vp run dev
 ```
 
-| Command            | Does                                                  |
-| ------------------ | ----------------------------------------------------- |
-| `vp run dev`       | Dev server                                            |
-| `vp run build`     | Production build                                      |
-| `vp check`         | Format, lint and type check                           |
-| `vp run typecheck` | Generate Worker and route types, then check them      |
-| `vp run test`      | Unit tests (Vitest)                                   |
-| `vp run test:e2e`  | Playwright and axe (run `vp run build` first)         |
-| `vp run lhci`      | Lighthouse CI (run `vp run build` first)              |
-| `vp run deploy`    | Build and `wrangler deploy` ([guide](docs/deploy.md)) |
+| Command            | Does                                             |
+| ------------------ | ------------------------------------------------ |
+| `vp run dev`       | Dev server                                       |
+| `vp run build`     | Production build                                 |
+| `vp check`         | Format, lint and type check                      |
+| `vp run typecheck` | Generate Worker and route types, then check them |
+| `vp run test`      | Unit tests (Vitest)                              |
+| `vp run test:e2e`  | Playwright and axe (run `vp run build` first)    |
+| `vp run lhci`      | Lighthouse CI (run `vp run build` first)         |
+| `vp run deploy`    | Build and `cf deploy` ([guide](docs/deploy.md))  |
 
 Before the first end-to-end run, install the browser with `vp exec playwright install chromium`.
 
@@ -71,7 +71,7 @@ Before the first end-to-end run, install the browser with `vp exec playwright in
 
 The site address (`siteUrl`), WhatsApp number (`whatsappNumber`) and professional registration (`crn`) are in `app/content/site.ts` with the rest of the page content.
 
-The only Worker setting is `CF_WEB_ANALYTICS_TOKEN`, in `wrangler.jsonc` `vars`. To override it for a local preview, set it in an optional `.dev.vars` file as `NAME=value`; the dev server ignores it. All of these values are public and appear in the page HTML. The site has no secrets.
+The only Worker setting is `CF_WEB_ANALYTICS_TOKEN`, in the `env` of `cloudflare.config.ts`. To override it for a local preview, set it in an optional `.dev.vars` file as `NAME=value`; the dev server ignores it. All of these values are public and appear in the page HTML. The site has no secrets.
 
 ## Swapping assets
 

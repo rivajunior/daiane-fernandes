@@ -113,7 +113,7 @@ export const lintConfig: LintConfig = {
   env: {
     builtin: true,
   },
-  ignorePatterns: ['build', '.react-router', '.wrangler', '.claude'],
+  ignorePatterns: ['build', '.react-router', '.cloudflare', '.claude'],
   plugins: [
     'typescript',
     'unicorn',

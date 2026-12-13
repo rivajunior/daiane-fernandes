@@ -1,11 +1,11 @@
-// Serves build/client with on-the-fly brotli and the generated _headers, approximating the
+// Serves the build's static assets with on-the-fly brotli and the generated _headers, approximating the
 // Cloudflare edge so Lighthouse CI measures what visitors get. Not used in production.
 import { readFileSync, existsSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { extname, join, normalize } from 'node:path'
 import { brotliCompressSync, constants } from 'node:zlib'
 
-const root = join(process.cwd(), 'build/client')
+const root = join(process.cwd(), '.cloudflare/output/v1/workers/default/assets')
 const port = Number(process.env.PORT ?? 4173)
 
 const types: Record<string, string> = {
@@ -87,5 +87,5 @@ createServer((request, response) => {
   }
   response.writeHead(200, headers).end(body)
 }).listen(port, () => {
-  console.log(`Serving build/client on http://localhost:${port}`)
+  console.log(`Serving static assets on http://localhost:${port}`)
 })

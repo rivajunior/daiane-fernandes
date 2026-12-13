@@ -17,9 +17,7 @@ export default defineConfig({
   lint: lintConfig,
   // The Cloudflare and React Router plugins are for dev/build only; they break the test runner.
   plugins: lazyPlugins(() =>
-    process.env.VITEST === undefined
-      ? [cloudflare({ viteEnvironment: { name: 'ssr' } }), reactRouter()]
-      : [],
+    process.env.VITEST === undefined ? [cloudflare(), reactRouter()] : [],
   ),
   resolve: {
     tsconfigPaths: true,

@@ -20,7 +20,7 @@ vp install
 vp exec playwright install chromium
 ```
 
-The only Worker setting, `CF_WEB_ANALYTICS_TOKEN`, comes from the `vars` in `wrangler.jsonc`; an optional
+The only Worker setting, `CF_WEB_ANALYTICS_TOKEN`, comes from the `env` in `cloudflare.config.ts`; an optional
 `.dev.vars` file (one `NAME=value` per line) overrides it. Never overwrite an existing one.
 
 `playwright install` also deletes browser builds that no installed project uses from the shared
