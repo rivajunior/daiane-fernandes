@@ -4,3 +4,28 @@
   height: var(--logo-height);
   overflow: visible;
 }
+
+/* The artwork's two greens. The pieces take them as currentColor, so they can be swapped here. */
+.logo__monogram {
+  color: #3f6453;
+}
+
+.logo__daiane,
+.logo__fernandes,
+.logo__subtitle {
+  color: #244236;
+}
+
+/* Forced colors repaints the background but not SVG artwork or images. */
+@media (forced-colors: active) {
+  .logo use {
+    color: CanvasText;
+  }
+}
+
+/* The footer's logo is a cream image, which a light theme would leave white on white. */
+@media (forced-colors: active) and (prefers-color-scheme: light) {
+  .footer .logo {
+    filter: brightness(0);
+  }
+}
