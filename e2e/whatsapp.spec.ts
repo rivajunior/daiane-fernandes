@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
+import { stubBeacon } from './support'
+
 const SECTIONS = ['header', 'how-it-works', 'online', 'closing', 'footer', 'mobile-bar']
 
 async function messages(page: Page): Promise<Record<string, string>> {
@@ -11,6 +13,9 @@ async function messages(page: Page): Promise<Record<string, string>> {
   )
   return Object.fromEntries(entries)
 }
+
+// Both tests expect a silent console.
+test.beforeEach(async ({ page }) => stubBeacon(page))
 
 test('each WhatsApp button says which button it is in the message it pre-fills', async ({
   page,

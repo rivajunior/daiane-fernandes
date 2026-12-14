@@ -1,21 +1,12 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-import { gotoHome } from './support'
-
-const BEACON = 'https://static.cloudflareinsights.com/beacon.min.js'
+import { BEACON, gotoHome, stubBeacon } from './support'
 
 test('home renders in pt-BR with one h1, wa.me links, no unexpected third-party requests and no a11y violations', async ({
   page,
 }) => {
-  // A build with an analytics token loads the beacon. Stand in for it, so tests send no data.
-  await page.route(BEACON, async (route) =>
-    route.fulfill({
-      contentType: 'text/javascript',
-      headers: { 'access-control-allow-origin': '*' },
-      body: '',
-    }),
-  )
+  await stubBeacon(page)
   const externalRequests: string[] = []
   const consoleProblems: string[] = []
   page.on('console', (message) => {
