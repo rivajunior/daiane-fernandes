@@ -1,3 +1,4 @@
+import sitemap from '@astrojs/sitemap'
 import { defineConfig, envField, fontProviders } from 'astro/config'
 
 // Public: it appears in the page's HTML. Set the variable to nothing to build without analytics.
@@ -5,9 +6,31 @@ const analyticsToken = (
   process.env.CF_WEB_ANALYTICS_TOKEN ?? '59c1e70811094b1daab6017f7405e346'
 ).trim()
 
+// Cloudflare Web Analytics: where its script comes from and where it reports to.
+const beacon = analyticsToken === '' ? [] : ['https://static.cloudflareinsights.com/beacon.min.js']
+const beaconReports = analyticsToken === '' ? '' : ' https://cloudflareinsights.com'
+
 // Typed loosely: the inferred type names Astro's internals, which a composite project cannot emit.
 const config: object = defineConfig({
   site: 'https://daianefernandes.ntr.br',
+  integrations: [sitemap()],
+  security: {
+    // Astro writes the policy into each page and hashes the styles and scripts it put there.
+    // What a meta tag cannot say is in public/_headers.
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data:",
+        "font-src 'self'",
+        `connect-src 'self'${beaconReports}`,
+        "object-src 'none'",
+        "base-uri 'none'",
+        "form-action 'self'",
+      ],
+      scriptDirective: { resources: ["'self'", ...beacon] },
+      styleDirective: { resources: ["'self'"] },
+    },
+  },
   // Keeps the scoping of component styles from adding specificity.
   scopedStyleStrategy: 'where',
   build: {
