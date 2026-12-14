@@ -1,0 +1,47 @@
+---
+import { content } from '../../content/site.ts'
+import Leaves from '../art/Leaves.astro'
+import OnlineCallArt from '../art/OnlineCallArt.astro'
+import WhatsappButton from '../WhatsappButton.astro'
+
+const { online } = content
+---
+
+<section class="section section--tight has-leaves" id="online" aria-labelledby="online-title">
+  <Leaves scene="online" />
+  <div class="container online">
+    <div class="online__copy">
+      <p class="eyebrow">{online.eyebrow}</p>
+      <h2 id="online-title">{online.title}</h2>
+      {online.paragraphs.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+      <WhatsappButton section="online">{online.cta}</WhatsappButton>
+    </div>
+    {/* The only place that knows what illustrates this section. */}
+    <div class="online__art">
+      <OnlineCallArt />
+    </div>
+  </div>
+</section>
+
+<style>
+  .online {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  .online__art :global(svg.art) {
+    width: min(100%, 32rem);
+    margin-inline: auto;
+    stroke-width: 1.25;
+  }
+
+  @media (min-width: 48rem) {
+    .online {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-7);
+    }
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+import { content } from '../content/site.ts'
+
+// What search engines and link previews read about the home page.
+const { siteUrl, name, meta } = content
+const image = `${siteUrl}/images/og-image-v3.jpg`
+---
+
+<meta name="description" content={meta.description} />
+<link rel="canonical" href={siteUrl} />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:site_name" content={name} />
+<meta property="og:title" content={meta.title} />
+<meta property="og:description" content={meta.socialDescription} />
+<meta property="og:url" content={siteUrl} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={meta.title} />
+<meta name="twitter:description" content={meta.socialDescription} />
+<meta name="twitter:image" content={image} />

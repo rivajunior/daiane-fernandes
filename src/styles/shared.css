@@ -1,0 +1,312 @@
+.container {
+  width: min(100% - 2 * var(--space-5), var(--content-width));
+  margin-inline: auto;
+}
+
+/* The mark under a link is the plant from the drawings. In the menu, hovering or focusing grows
+   the stem, and header.css also gives it a leaf while the link's section is being read. The footer's
+   links, which need an underline to look like links, keep the stem and sprout the leaf instead. */
+:is(.site-nav, .footer) a {
+  --stem: 0;
+  --leaf: 0;
+  --stem-color: var(--color-sage);
+  --leaf-color: var(--color-sage);
+
+  position: relative;
+}
+
+.site-nav a {
+  display: block;
+  padding-block: var(--space-1);
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  --stem: 1;
+}
+
+/* A line of text still counts as an underlined link for readers and checkers; the stem is drawn
+   over it, so the line itself is left clear. */
+.footer a {
+  --stem: 1;
+  --stem-color: var(--color-mist);
+  --leaf-color: var(--color-mist);
+
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  /* So a link in a sentence never splits from its stem. */
+  white-space: nowrap;
+}
+
+.footer a:hover,
+.footer a:focus-visible {
+  --leaf: 1;
+}
+
+:is(.site-nav, .footer) a::before,
+:is(.site-nav, .footer) a::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+:is(.site-nav, .footer) a::after {
+  right: 0;
+  bottom: -0.25rem;
+  left: 0;
+  height: 0.375rem;
+  background: var(--stem-color);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4C28 1 62 7 99 3' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  clip-path: inset(0 calc((1 - var(--stem)) * 100%) 0 0);
+}
+
+/* The logo's leaf, mirrored, with its base on the end of the stem. */
+:is(.site-nav, .footer) a::before {
+  bottom: -0.125rem;
+  left: calc(100% - 0.1875rem);
+  width: 0.75rem;
+  height: 0.875rem;
+  background: var(--leaf-color);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -26 24 28'%3E%3Cpath transform='scale(-1 1)' d='M0 0C-14-2-18-14-16-24-4-22 3-13 0 0z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  transform-origin: 17% 93%;
+  scale: var(--leaf);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.site-nav, .footer) a::after {
+    transition: clip-path 450ms var(--ease-out);
+  }
+
+  :is(.site-nav, .footer) a::before {
+    transition: scale 350ms var(--ease-out);
+  }
+}
+
+/* Forced colors would otherwise paint the mark in the background color. The footer's links fall
+   back to their ordinary underline. */
+@media (forced-colors: active) {
+  .site-nav a::before,
+  .site-nav a::after {
+    background: LinkText;
+  }
+
+  .footer a {
+    text-decoration-color: currentColor;
+  }
+
+  .footer a::before,
+  .footer a::after {
+    display: none;
+  }
+}
+
+.eyebrow {
+  margin-bottom: var(--space-3);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lead {
+  max-width: 36rem;
+  margin-block: var(--space-4) var(--space-5);
+}
+
+.section {
+  padding-block: var(--space-8);
+}
+
+.section--tight {
+  padding-block: var(--space-7);
+}
+
+.band {
+  padding-block: var(--space-8);
+}
+
+.band--mist {
+  background: var(--color-mist);
+}
+
+.band--green {
+  background: var(--color-green);
+  color: var(--color-cream);
+}
+
+h2 {
+  /* Smaller on the narrowest screens, where "acompanhamento" would not fit at 2rem. */
+  font-size: clamp(min(2rem, 8.5vw), 4.6vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  border-radius: 999px;
+  background: var(--color-green);
+  color: var(--color-cream);
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+}
+
+.button {
+  transition: background-color 200ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition:
+      background-color 200ms ease,
+      transform 300ms var(--ease-out);
+  }
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button:hover {
+  background: color-mix(in srgb, var(--color-green) 85%, var(--color-black));
+}
+
+.button:focus-visible {
+  outline-color: var(--color-green);
+  outline-offset: 4px;
+}
+
+/* Forced colors takes the fill and shadows away, which would leave a button looking like a link. */
+@media (forced-colors: active) {
+  .button {
+    border: 1px solid;
+  }
+}
+
+/* Booking is a button in the header, or fixed at the bottom of narrow screens. */
+.header-cta {
+  display: none;
+  align-self: center;
+  margin-left: auto;
+  padding: var(--space-2) var(--space-4);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  /* The edge of the outline booking.css turns it into. */
+  box-shadow: inset 0 0 0 1.5px var(--color-green);
+  /* No color transition, so it never fades as the page opens. */
+  transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .header-cta {
+    transition: transform 300ms var(--ease-out);
+  }
+}
+
+.mobile-bar {
+  /* Only the button takes taps, so none are lost where it has left. */
+  pointer-events: none;
+  position: fixed;
+  right: var(--space-5);
+  bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+  left: var(--space-5);
+  z-index: 12;
+}
+
+.mobile-cta {
+  justify-content: center;
+  width: 100%;
+  box-shadow: var(--float-shadow);
+  pointer-events: auto;
+}
+
+/* A green ring alone disappears on the dark green sections this button passes over. */
+.mobile-cta:focus-visible {
+  box-shadow:
+    0 0 0 4px var(--color-cream),
+    var(--float-shadow);
+}
+
+/* Room so that a focused or final element is never underneath the button. */
+html {
+  scroll-padding-bottom: 5.5rem;
+}
+
+.about__copy,
+.online__copy {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.about__copy .eyebrow,
+.online__copy .eyebrow {
+  margin: 0;
+}
+
+.card__label {
+  margin-bottom: var(--space-1);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.row-note {
+  max-width: 34rem;
+  margin-top: var(--space-5);
+  font-weight: 500;
+}
+
+.band--green .lead {
+  color: color-mix(in srgb, var(--color-cream) 88%, var(--color-green));
+}
+
+.footer__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block: var(--space-1);
+}
+
+@media (min-width: 48rem) {
+  html {
+    scroll-padding-bottom: 0;
+  }
+
+  .header-cta {
+    display: inline-flex;
+  }
+
+  .mobile-bar {
+    display: none;
+  }
+}
+
+@media (min-width: 74rem) {
+  .header-cta {
+    margin-left: 0;
+  }
+}
+
+.button--outline {
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.button--outline:hover {
+  background: color-mix(in srgb, var(--color-cream) 12%, transparent);
+}
+
+.footer a:focus-visible,
+.footer button:focus-visible {
+  outline-color: var(--color-cream);
+}

@@ -12,6 +12,14 @@ export async function render(
   const container = await AstroContainer.create()
   // Tests import `.astro` files, which `vp check` cannot type; the `typecheck` script can.
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-  const html = await container.renderToString(component as Component, { props })
+  const html = await container.renderToString(component as Component, { props, partial: true })
   return new JSDOM(`<!doctype html><body>${html}</body>`).window.document
+}
+
+/** Renders a whole page, head included. */
+export async function renderPage(page: unknown): Promise<Document> {
+  const container = await AstroContainer.create()
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+  const html = await container.renderToString(page as Component, { partial: false })
+  return new JSDOM(html).window.document
 }

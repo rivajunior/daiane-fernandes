@@ -1,0 +1,119 @@
+---
+import { Picture } from 'astro:assets'
+
+import photo from '../../assets/photos/hero.jpg'
+import { content } from '../../content/site.ts'
+import Leaves from '../art/Leaves.astro'
+
+const { hero } = content
+---
+
+<section class="hero has-leaves" id="inicio" aria-labelledby="hero-title">
+  <Leaves scene="hero" />
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow">{hero.eyebrow}</p>
+      <h1 id="hero-title">{hero.title}</h1>
+      <p class="lead">{hero.subtitle}</p>
+      <a class="button" href="#contato">
+        {hero.cta}
+      </a>
+      <p class="hero__note">{hero.note}</p>
+    </div>
+    <div class="hero__stage">
+      <div class="hero__figure">
+        <Picture
+          src={photo}
+          formats={['avif', 'webp']}
+          fallbackFormat="jpg"
+          widths={[400, 640, 880, 1200]}
+          sizes="(min-width: 48rem) 440px, 80vw"
+          width={880}
+          height={1100}
+          class="hero__photo"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          alt={hero.photoAlt}
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: var(--space-6) var(--space-8);
+  }
+
+  .hero__inner {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+
+  .hero h1 {
+    max-width: 15ch;
+    font-size: clamp(2.375rem, 7vw, 4.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+  }
+
+  .hero .lead {
+    margin-block: var(--space-5) var(--space-6);
+  }
+
+  .hero__note {
+    margin-top: var(--space-4);
+    font-size: 0.9375rem;
+  }
+
+  /* The photo. */
+  .hero__stage {
+    position: relative;
+    width: min(100%, 27.5rem);
+  }
+
+  .hero__figure {
+    position: relative;
+    margin-right: var(--space-4);
+    margin-bottom: var(--space-4);
+  }
+
+  .hero__figure::before {
+    content: '';
+    position: absolute;
+    inset: var(--space-4) calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) var(--space-4);
+    border-radius: 999px 999px var(--radius-card) var(--radius-card);
+    background: var(--color-sage);
+  }
+
+  .hero__figure :global(.hero__photo) {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 25%;
+    border-radius: 999px 999px var(--radius-card) var(--radius-card);
+  }
+
+  /* Blur-up: a 172-byte placeholder shows only while the sharp photo is still downloading. */
+  .hero__figure :global(picture) {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 5;
+    border-radius: 999px 999px var(--radius-card) var(--radius-card);
+    background: var(--color-sage) url('/images/daiane-hero-blur.webp') center / cover no-repeat;
+  }
+
+  @media (min-width: 48rem) {
+    .hero__inner {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+
+    .hero__stage {
+      justify-self: end;
+    }
+  }
+</style>

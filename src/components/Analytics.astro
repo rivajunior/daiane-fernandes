@@ -1,0 +1,12 @@
+---
+import BeaconLoader from './BeaconLoader.astro'
+
+interface Props {
+  token: string
+}
+
+// Cloudflare Web Analytics. It stores nothing in the browser, so no consent banner.
+const { token } = Astro.props
+---
+
+{token !== '' && <BeaconLoader token={token} />}

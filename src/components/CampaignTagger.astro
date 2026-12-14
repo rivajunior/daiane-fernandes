@@ -1,0 +1,6 @@
+<script>
+  // Adds the tagged link a visitor came through to what the WhatsApp buttons pre-fill.
+  import { tagCampaignLinks } from '../scripts/campaign.ts'
+
+  tagCampaignLinks(globalThis.location.search, document)
+</script>

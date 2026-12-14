@@ -16,3 +16,13 @@ test('WhatsappButton opens WhatsApp safely, marks its section and says it in the
   expect(link).toHaveAttribute('data-section', 'closing')
   expect(link).toHaveClass('button')
 })
+
+// A parent with scoped styles hands its scoping class down through `class`.
+test('WhatsappButton keeps its look when a parent adds a class of its own', async () => {
+  const plain = await render(WhatsappButton, { section: 'closing', class: 'astro-abc123' })
+  expect(plain.querySelector('a')).toHaveClass('button', 'astro-abc123')
+
+  const link = await render(WhatsappButton, { section: 'footer', classes: 'footer__link' })
+  expect(link.querySelector('a')).toHaveClass('footer__link')
+  expect(link.querySelector('a')).not.toHaveClass('button')
+})

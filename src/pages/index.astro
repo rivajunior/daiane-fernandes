@@ -1,5 +1,54 @@
 ---
-const n: number = 1
+import { getImage } from 'astro:assets'
+import { CF_WEB_ANALYTICS_TOKEN } from 'astro:env/server'
+
+import heroPhoto from '../assets/photos/hero.jpg'
+import Analytics from '../components/Analytics.astro'
+import CampaignTagger from '../components/CampaignTagger.astro'
+import Footer from '../components/Footer.astro'
+import Header from '../components/Header.astro'
+import MobileCta from '../components/MobileCta.astro'
+import About from '../components/sections/About.astro'
+import Approach from '../components/sections/Approach.astro'
+import ClosingCta from '../components/sections/ClosingCta.astro'
+import Faq from '../components/sections/Faq.astro'
+import HelpAreas from '../components/sections/HelpAreas.astro'
+import Hero from '../components/sections/Hero.astro'
+import HowItWorks from '../components/sections/HowItWorks.astro'
+import Online from '../components/sections/Online.astro'
+import Reviews from '../components/sections/Reviews.astro'
+import Seo from '../components/Seo.astro'
+import { content } from '../content/site.ts'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { buildJsonLd } from '../lib/seo.ts'
+
+// The dev server never reports visits.
+const token = import.meta.env.DEV ? '' : CF_WEB_ANALYTICS_TOKEN.trim()
+
+const photo = await getImage({ src: heroPhoto, width: 880, height: 1100, format: 'jpg' })
+const jsonLd = JSON.stringify(buildJsonLd(new URL(photo.src, content.siteUrl).href)).replaceAll(
+  '<',
+  '\\u003c',
+)
 ---
 
-<p>{n}</p>
+<BaseLayout title={content.meta.title}>
+  <Seo slot="head" />
+  <Header />
+  <main id="conteudo">
+    <Hero />
+    <About />
+    <HelpAreas />
+    <Approach />
+    <HowItWorks />
+    <Online />
+    <Reviews />
+    <Faq />
+    <ClosingCta />
+  </main>
+  <Footer year={new Date().getFullYear()} />
+  <MobileCta />
+  <CampaignTagger />
+  <Analytics token={token} />
+  <script type="application/ld+json" is:inline set:html={jsonLd} />
+</BaseLayout>

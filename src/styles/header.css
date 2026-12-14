@@ -1,0 +1,210 @@
+/* On scroll the sticky header shrinks and the logo rearranges itself, putting the whole name on
+   one line beside a slightly larger monogram, while the role underneath fades away. Positions are
+   in the units of the logo's viewBox. Browsers without scroll-driven animation keep the full
+   header. */
+:root {
+  /* Narrow screens scale the one-line logo down so it fits. */
+  --logo-compact-scale: 0.72;
+  /* The compact artwork is 113.1 of the logo's 190.1 units tall: the monogram, which stands taller
+     than the line of text beside it. */
+  --header-height-compact: calc(
+    var(--logo-height) * 114 / 190.1 * var(--logo-compact-scale) + 2 * var(--space-2)
+  );
+  --header-compact-range: 0px 6rem;
+}
+
+@media (min-width: 22.5rem) {
+  :root {
+    --logo-compact-scale: 0.83;
+  }
+}
+
+@media (min-width: 25rem) {
+  :root {
+    --logo-compact-scale: 0.94;
+  }
+}
+
+/* A range one pixel long switches between the two layouts without showing any movement. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --header-compact-range: 3rem calc(3rem + 1px);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  :root {
+    --header-height-stuck: var(--header-height-compact);
+  }
+
+  /* The margin grows as the height shrinks, so the page underneath never shifts. */
+  @keyframes header-compact {
+    to {
+      height: var(--header-height-compact);
+      margin-bottom: calc(var(--header-height) - var(--header-height-compact));
+      padding-block: var(--space-2);
+      box-shadow: 0 1px 0 color-mix(in srgb, var(--color-green) 14%, transparent);
+    }
+  }
+
+  @keyframes logo-lockup {
+    50%,
+    to {
+      transform: scale(var(--logo-compact-scale));
+    }
+  }
+
+  @keyframes logo-monogram {
+    to {
+      transform: translate(0, -14.2px) scale(0.7);
+    }
+  }
+
+  @keyframes logo-daiane {
+    to {
+      transform: translate(-57.6px, 17.6px);
+    }
+  }
+
+  /* "Fernandes" clears "Daiane" sideways first, then rises beside it. */
+  @keyframes logo-fernandes {
+    60% {
+      transform: translate(316.4px, 0);
+    }
+
+    to {
+      transform: translate(316.4px, -67.5px);
+    }
+  }
+
+  /* The role has no room beside the one-line name, so it fades out where it is. */
+  @keyframes logo-subtitle {
+    25%,
+    to {
+      opacity: 0;
+    }
+  }
+
+  .site-header {
+    animation: header-compact linear both;
+  }
+
+  .logo__lockup {
+    transform-origin: 42.6px 75.3px;
+    animation: logo-lockup linear both;
+  }
+
+  .logo__monogram {
+    transform-origin: 42.6px 89.5px;
+    animation: logo-monogram linear both;
+  }
+
+  .logo__daiane {
+    animation: logo-daiane linear both;
+  }
+
+  .logo__fernandes {
+    animation: logo-fernandes linear both;
+  }
+
+  .logo__subtitle {
+    animation: logo-subtitle linear both;
+  }
+
+  /* After the `animation` shorthands, which would otherwise reset these. */
+  .site-header,
+  .site-header [class^='logo__'] {
+    animation-timeline: scroll();
+    animation-range: var(--header-compact-range);
+  }
+}
+
+/* The menu marks the section crossing a line 40% down the screen. A section outside the menu
+   continues the entry before it, and the last entry stays marked to the end of the page, so only the
+   opening marks nothing. This is state rather than movement, so it applies with reduced motion too.
+   A new section needs its timeline named in the three places below. */
+@supports (animation-timeline: view()) {
+  /* Lets the header see timelines that belong to the sections further down. */
+  :root {
+    timeline-scope:
+      --sobre, --atendimento, --abordagem, --processo, --online-care, --avaliacoes, --duvidas;
+  }
+
+  /* The insets leave a strip 1% of the screen tall for a section to cross. */
+  #sobre {
+    view-timeline: --sobre block 40% 59%;
+  }
+
+  #atendimento {
+    view-timeline: --atendimento block 40% 59%;
+  }
+
+  #abordagem {
+    view-timeline: --abordagem block 40% 59%;
+  }
+
+  #processo {
+    view-timeline: --processo block 40% 59%;
+  }
+
+  #online {
+    view-timeline: --online-care block 40% 59%;
+  }
+
+  #avaliacoes {
+    view-timeline: --avaliacoes block 40% 59%;
+  }
+
+  #duvidas {
+    view-timeline: --duvidas block 40% 59%;
+  }
+
+  /* The stem darkens and sprouts its leaf; sections.css draws both. */
+  @keyframes nav-current {
+    from,
+    to {
+      --stem: 1;
+      --leaf: 1;
+      --stem-color: var(--color-green);
+    }
+  }
+
+  .site-nav a {
+    animation: nav-current linear;
+  }
+
+  /* After the `animation` shorthand, which would otherwise reset these. */
+  .site-nav a[href='#sobre'] {
+    animation-timeline: --sobre;
+    animation-range: cover;
+  }
+
+  /* One animation for each of the entry's two sections. */
+  .site-nav a:is([href='#atendimento'], [href='#processo']) {
+    animation:
+      nav-current linear,
+      nav-current linear;
+  }
+
+  .site-nav a[href='#atendimento'] {
+    animation-timeline: --atendimento, --abordagem;
+    animation-range: cover;
+  }
+
+  .site-nav a[href='#processo'] {
+    animation-timeline: --processo, --online-care;
+    animation-range: cover;
+  }
+
+  .site-nav a[href='#avaliacoes'] {
+    animation-timeline: --avaliacoes;
+    animation-range: cover;
+  }
+
+  /* The last entry: filling forwards keeps its mark once its section has gone by. */
+  .site-nav a[href='#duvidas'] {
+    animation-timeline: --duvidas;
+    animation-range: cover;
+    animation-fill-mode: forwards;
+  }
+}

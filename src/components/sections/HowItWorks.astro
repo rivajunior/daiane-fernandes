@@ -1,0 +1,120 @@
+---
+import { content } from '../../content/site.ts'
+import Leaves from '../art/Leaves.astro'
+import StepPlant from '../art/StepPlant.astro'
+import WhatsappButton from '../WhatsappButton.astro'
+
+const { howItWorks } = content
+
+// One plant per consultation step, in order.
+const PLANT_STAGES = [1, 2, 3] as const
+---
+
+<section class="section has-leaves" id="processo" aria-labelledby="how-title">
+  <Leaves scene="how" />
+  <div class="container">
+    <p class="eyebrow">{howItWorks.eyebrow}</p>
+    <h2 id="how-title">{howItWorks.title}</h2>
+    <p class="lead">{howItWorks.lead}</p>
+    {/* The role is for Safari, as in the values above. */}
+    <ol class="steps" role="list">
+      {howItWorks.steps.map((step, index) => (
+        <li>
+          <div class="step__plant">
+            <StepPlant stage={PLANT_STAGES[index]!} />
+          </div>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </li>
+      ))}
+    </ol>
+    <WhatsappButton section="how-it-works">{howItWorks.cta}</WhatsappButton>
+  </div>
+</section>
+
+<style>
+  .steps {
+    display: grid;
+    gap: var(--space-6);
+    margin: var(--space-7) 0 var(--space-6);
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .steps li {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--space-4);
+    counter-increment: step;
+  }
+
+  /* The plant and the path to the next step: down the side on narrow screens, along the ground on wide
+     ones. */
+  .step__plant {
+    display: flex;
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .step__plant :global(svg.art) {
+    width: 100%;
+  }
+
+  .steps li:not(:last-child) .step__plant::after {
+    content: '';
+    flex: 1;
+    width: 1px;
+    margin-bottom: calc(-1 * var(--space-6));
+    background: var(--color-green);
+  }
+
+  .steps li::before {
+    content: counter(step);
+    display: block;
+    margin-bottom: var(--space-3);
+    color: var(--color-sage);
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    line-height: 1;
+  }
+
+  .steps h3 {
+    margin-bottom: var(--space-3);
+    font-size: 1.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .steps {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-5);
+    }
+
+    .steps li {
+      display: block;
+    }
+
+    .step__plant {
+      position: relative;
+      align-items: flex-start;
+      margin-bottom: var(--space-4);
+      border-bottom: 1px solid var(--color-green);
+    }
+
+    .step__plant :global(svg.art) {
+      width: 7rem;
+    }
+
+    .steps li:not(:last-child) .step__plant::after {
+      position: absolute;
+      bottom: -1px;
+      left: 100%;
+      width: var(--space-5);
+      height: 1px;
+      margin: 0;
+    }
+  }
+</style>

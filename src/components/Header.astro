@@ -18,8 +18,54 @@ const { header } = content
         ))}
       </ul>
     </nav>
-    <WhatsappButton section="header" class="button header-cta">
+    <WhatsappButton section="header" classes="button header-cta">
       {header.cta}
     </WhatsappButton>
   </div>
 </header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    height: var(--header-height);
+    padding-block: var(--space-3);
+    background: color-mix(in srgb, var(--color-cream) 80%, transparent);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    box-shadow: 0 1px 0 transparent;
+  }
+
+  /* The logo keeps its full box while the header shrinks, so it stays at the top; the menu and button
+     center themselves in whatever height is left. */
+  .site-header__inner {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-5);
+    height: 100%;
+  }
+
+  .site-nav {
+    display: none;
+    align-self: center;
+    margin-left: auto;
+  }
+
+  .site-nav ul {
+    display: flex;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+
+  /* The menu needs the full content width to fit beside the compact logo. */
+  @media (min-width: 74rem) {
+    .site-nav {
+      display: block;
+    }
+  }
+</style>

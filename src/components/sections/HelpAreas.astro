@@ -1,0 +1,32 @@
+---
+import { content } from '../../content/site.ts'
+import AreaArt from '../art/AreaArt.astro'
+import Leaves from '../art/Leaves.astro'
+import CardRow from '../CardRow.astro'
+import RowCard from '../RowCard.astro'
+
+// The ways Daiane can help, as an illustrated row that scrolls sideways.
+const { help } = content
+---
+
+<section class="section has-leaves" id="atendimento" aria-labelledby="help-title">
+  <Leaves scene="help" />
+  <div class="container">
+    <p class="eyebrow">{help.eyebrow}</p>
+    <h2 id="help-title">{help.title}</h2>
+    <p class="lead">{help.lead}</p>
+    <CardRow id="help-row" labelledBy="help-title" labels={help.controls}>
+      {help.cards.map((card, index) => (
+        <RowCard index={index} goTo={help.controls.goTo}>
+          <div class="carousel__art">
+            <AreaArt name={card.art} />
+          </div>
+          <p class="card__label">{card.label}</p>
+          <h3>{card.title}</h3>
+          <p>{card.text}</p>
+        </RowCard>
+      ))}
+    </CardRow>
+    <p class="row-note">{help.note}</p>
+  </div>
+</section>

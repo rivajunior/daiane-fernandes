@@ -1,0 +1,40 @@
+---
+import { Font } from 'astro:assets'
+
+import SkipLink from '../components/SkipLink.astro'
+
+// What several components share. The order is the cascade's: later sheets refine earlier ones.
+// Each component keeps its own rules in its `<style>` block.
+import '../styles/tokens.css'
+import '../styles/base.css'
+import '../styles/shared.css'
+import '../styles/carousel.css'
+import '../styles/header.css'
+import '../styles/booking.css'
+import '../styles/art.css'
+import '../styles/motion.css'
+
+interface Props {
+  title: string
+}
+
+const { title } = Astro.props
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <slot name="head" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <Font cssVariable="--font-fraunces" preload />
+    <Font cssVariable="--font-jost" preload />
+  </head>
+  <body>
+    <SkipLink />
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,45 @@
+---
+import { content } from '../../content/site.ts'
+import Leaves from '../art/Leaves.astro'
+import PlateArt from '../art/PlateArt.astro'
+import Values from './Values.astro'
+
+const { approach } = content
+---
+
+<section class="band band--green has-leaves" id="abordagem" aria-labelledby="approach-title">
+  <Leaves scene="approach" />
+  <div class="container">
+    <p class="eyebrow">{approach.eyebrow}</p>
+    <h2 id="approach-title">{approach.title}</h2>
+    <div class="plate">
+      <Values items={approach.items.slice(0, 2)} />
+      <div class="plate__art">
+        <PlateArt />
+      </div>
+      <Values items={approach.items.slice(2)} />
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Two values, the plate, two values: stacked on narrow screens, side by side on wide ones. */
+  .plate {
+    display: grid;
+    gap: var(--space-5);
+    align-items: center;
+    margin-top: var(--space-6);
+  }
+
+  .plate__art :global(svg.art) {
+    width: min(100%, 18rem);
+    margin-inline: auto;
+    stroke-width: 1.25;
+  }
+
+  @media (min-width: 48rem) {
+    .plate {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+</style>

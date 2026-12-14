@@ -1,0 +1,18 @@
+---
+interface Props {
+  token: string
+}
+---
+
+{/* The script is the same for every build, so it reads the token from here. */}
+<span hidden data-analytics-token={Astro.props.token}></span>
+
+<script>
+  import { loadBeaconAfterPaint } from '../scripts/analytics.ts'
+
+  const token =
+    document.querySelector<HTMLElement>('[data-analytics-token]')?.dataset.analyticsToken
+  if (token !== undefined && token !== '') {
+    loadBeaconAfterPaint(token)
+  }
+</script>

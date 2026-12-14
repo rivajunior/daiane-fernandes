@@ -4,14 +4,22 @@ import { buildWhatsappUrl } from '../lib/whatsapp.ts'
 
 interface Props {
   section: string
+  /** How it looks. Not `class`, which a parent with scoped styles fills with its scoping class. */
+  classes?: string
   class?: string
 }
 
-const { section, class: className = 'button' } = Astro.props
+const { section, classes = 'button', class: scope } = Astro.props
 const href = buildWhatsappUrl(content.whatsappNumber, content.whatsappMessage, section)
 ---
 
-<a class={className} href={href} target="_blank" rel="noopener noreferrer" data-section={section}>
+<a
+  class:list={[classes, scope]}
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  data-section={section}
+>
   <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
     <path
       fill="currentColor"

@@ -1,0 +1,36 @@
+/* Line drawings. These styles are the finished picture; motion.css only moves it. */
+svg.art {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.art__leaf {
+  fill: var(--color-sage);
+  stroke: none;
+}
+
+.art__tile {
+  fill: var(--color-mist);
+  stroke: none;
+}
+
+.art__paper {
+  fill: var(--color-cream);
+}
+
+.art__dot {
+  fill: var(--color-sage);
+  stroke: none;
+}
+
+/* Sections with loose leaves (leaves.css). `clip`, not `hidden`: `hidden` would make the section a
+   scroller and the scroll-driven drift would stop. */
+.has-leaves {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}

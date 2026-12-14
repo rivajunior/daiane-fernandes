@@ -1,0 +1,39 @@
+---
+import type { content } from '../../content/site.ts'
+
+interface Props {
+  items: ReadonlyArray<(typeof content.approach.items)[number]>
+}
+
+const { items } = Astro.props
+---
+
+{/* Safari drops list semantics from a list drawn without markers unless the role is stated. */}
+<ul class="plate__values" role="list">
+  {items.map((item) => (
+    <li>
+      <h3>{item.label}</h3>
+      <p>{item.text}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .plate__values {
+    display: grid;
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .plate__values li {
+    padding-top: var(--space-4);
+    border-top: 1px solid color-mix(in srgb, var(--color-cream) 28%, transparent);
+  }
+
+  .plate__values h3 {
+    margin-bottom: var(--space-2);
+    font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  }
+</style>

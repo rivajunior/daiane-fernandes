@@ -1,0 +1,41 @@
+---
+import { content } from '../../content/site.ts'
+import Leaves from '../art/Leaves.astro'
+import StemsArt from '../art/StemsArt.astro'
+import WhatsappButton from '../WhatsappButton.astro'
+
+const { closing } = content
+---
+
+<section class="band band--mist closing has-leaves" id="contato" aria-labelledby="closing-title">
+  <Leaves scene="closing" />
+  <div class="container">
+    <p class="eyebrow">{closing.eyebrow}</p>
+    <h2 id="closing-title">{closing.title}</h2>
+    <p class="lead">{closing.lead}</p>
+    <div class="closing__art">
+      <StemsArt />
+    </div>
+    <WhatsappButton section="closing">{closing.cta}</WhatsappButton>
+    <p class="closing__line">{closing.line}</p>
+  </div>
+</section>
+
+<style>
+  .closing__art :global(svg.art) {
+    width: min(100%, 18rem);
+    margin-bottom: var(--space-5);
+    stroke-width: 1.25;
+  }
+
+  .closing h2 {
+    max-width: 20ch;
+    font-size: clamp(2.25rem, 5.5vw, 3.75rem);
+    line-height: 1.08;
+  }
+
+  .closing__line {
+    margin-top: var(--space-4);
+    font-size: 0.9375rem;
+  }
+</style>

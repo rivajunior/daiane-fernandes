@@ -129,8 +129,13 @@ export const lintConfig: LintConfig = {
       },
     },
     {
+      // A page or a test of one brings in every part of it.
+      files: ['**/*.astro', '**/*.test.ts'],
+      rules: { 'import/max-dependencies': 'off' },
+    },
+    {
       // Tests build fixtures and stubs where narrowing assertions and sequential awaits are fine.
-      files: ['**/*.test.{ts,tsx}', 'e2e/**', '**/*.spec.{ts,tsx}'],
+      files: ['**/*.test.ts', 'e2e/**', '**/*.spec.ts'],
       rules: {
         'typescript/no-unsafe-type-assertion': 'off',
         'no-await-in-loop': 'off',

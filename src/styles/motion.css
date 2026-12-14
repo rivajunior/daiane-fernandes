@@ -1,0 +1,210 @@
+/* Motion: the two photos resolve from blur to sharp, plus one hero sequence. Nothing else on the
+   page is blurred. Everything here is CSS-only and lives inside no-preference, so reduced-motion
+   visitors and browsers without the feature simply see the finished page. */
+
+.band--green {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+
+/* A large soft glow gives the dark band depth without an image. */
+.band--green::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -30%;
+  right: -15%;
+  width: min(60rem, 90vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-sage) 55%, transparent),
+    transparent
+  );
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes resolve {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem) scale(0.985);
+    }
+  }
+
+  @keyframes arch-rise {
+    from {
+      opacity: 0;
+      transform: translateY(2.5rem) scale(0.94);
+    }
+  }
+
+  @keyframes sharpen {
+    from {
+      filter: blur(10px);
+    }
+  }
+
+  /* The opening is on screen from the start, so it arrives on load. Text and photo are never
+     hidden (that would delay first paint and LCP, which the Lighthouse gate measures): the photo
+     sharpens from a blur while the arch behind it rises. Only the button, which is not an LCP
+     candidate, fades in. */
+  .hero__figure picture {
+    animation: sharpen 800ms var(--ease-out) both;
+  }
+
+  .hero__copy .button {
+    animation: resolve 900ms var(--ease-out) 220ms both;
+  }
+
+  .hero__figure::before {
+    transform-origin: bottom;
+    animation: arch-rise 1100ms var(--ease-out) 150ms both;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* The photo further down sharpens while it rises through the bottom third of the screen, and
+       stays sharp from there on. Its caption is text, so it is never blurred. */
+    @keyframes arrive {
+      from {
+        opacity: 0;
+        filter: blur(12px);
+        transform: translateY(1rem);
+      }
+    }
+
+    .about__photo img {
+      animation: arrive linear backwards;
+      /* Measured from the real bottom of the screen. A plain view() would also subtract the page's
+         scroll padding, which holds room for the fixed phone button. */
+      animation-timeline: view(block auto 0px);
+      animation-range: cover 0% cover 30svh;
+    }
+
+    /* Parallax: a section's leaves rise, slide and turn in space as it crosses the screen, near
+       ones the furthest. Halfway through is the resting layout in leaves.css. */
+    @keyframes leaf-drift {
+      from {
+        translate: calc(var(--dx) * -1) var(--rise);
+        rotate: calc(var(--tilt) - var(--turn));
+        transform: perspective(30rem) rotateX(50deg) rotateY(calc(var(--turn) * -1));
+      }
+
+      50% {
+        transform: perspective(30rem) rotateX(0deg) rotateY(0deg);
+      }
+
+      to {
+        translate: var(--dx) calc(var(--rise) * -1);
+        rotate: calc(var(--tilt) + var(--turn));
+        transform: perspective(30rem) rotateX(-50deg) rotateY(var(--turn));
+      }
+    }
+
+    /* The opening: scrolling away from the top feels like moving through the leaves. */
+    @keyframes leaf-pass {
+      to {
+        translate: var(--out) -18vh;
+        rotate: calc(var(--tilt) + var(--turn) * 2);
+        scale: var(--grow);
+      }
+    }
+
+    /* No `will-change`: browsers already give each animated leaf its own layer. */
+    .leaves__leaf {
+      animation: leaf-drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+
+    .leaves--hero .leaves__leaf {
+      --grow: 1.4;
+
+      animation: leaf-pass linear both;
+      animation-timeline: scroll();
+      animation-range: 0 140vh;
+    }
+
+    .leaves--hero .leaves__leaf--near {
+      --grow: 2.2;
+
+      animation-range: 0 100vh;
+    }
+
+    .leaves--hero .leaves__leaf--mid {
+      --grow: 1.7;
+
+      animation-range: 0 120vh;
+    }
+
+    /* The plant grows: each stem draws itself in the first 60%, then its leaves unfold. */
+    @keyframes stem-draw {
+      from {
+        stroke-dashoffset: 1;
+        /* A round cap would otherwise show as a dot before the stem starts. */
+        opacity: 0;
+      }
+
+      5% {
+        opacity: 1;
+      }
+
+      60%,
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes leaf-unfold {
+      from,
+      60% {
+        transform: scale(0);
+      }
+    }
+
+    .steps li {
+      view-timeline: --step block;
+    }
+
+    .online__art {
+      view-timeline: --online block;
+    }
+
+    .closing__art {
+      view-timeline: --closing block;
+    }
+
+    .step-plant .art__stem,
+    .online-call .art__stem,
+    .stems .art__stem {
+      stroke-dasharray: 1;
+      animation: stem-draw linear both;
+    }
+
+    .step-plant .art__leaf,
+    .online-call .art__leaf,
+    .stems .art__leaf {
+      animation: leaf-unfold linear both;
+    }
+
+    /* After the `animation` shorthands, which would otherwise reset these. Each drawing is complete
+       by the time its top reaches about the middle of the screen. */
+    .step-plant :is(.art__stem, .art__leaf) {
+      animation-timeline: --step;
+      animation-range: cover 0% cover 45svh;
+    }
+
+    .online-call :is(.art__stem, .art__leaf) {
+      animation-timeline: --online;
+      animation-range: cover 0% cover 45svh;
+    }
+
+    .stems :is(.art__stem, .art__leaf) {
+      animation-timeline: --closing;
+      animation-range: cover 0% cover 45svh;
+    }
+  }
+}
