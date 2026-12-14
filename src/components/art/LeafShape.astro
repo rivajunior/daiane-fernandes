@@ -1,0 +1,16 @@
+---
+// A leaf inside a larger drawing: the one from the logo monogram, with its base at 0,0. The
+// placement lives on the wrapper so CSS can animate the path.
+interface Props {
+  x: number
+  y: number
+  turn?: number
+  scale?: number
+}
+
+const { x, y, turn = 0, scale = 1 } = Astro.props
+---
+
+<g transform={`translate(${x} ${y}) rotate(${turn}) scale(${scale})`}>
+  <path class="art__leaf" d="M0 0C-14-2-18-14-16-24-4-22 3-13 0 0z"></path>
+</g>

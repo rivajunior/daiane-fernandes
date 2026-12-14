@@ -1,0 +1,75 @@
+---
+import { content } from '../content/site.ts'
+import Logo from './Logo.astro'
+import WhatsappButton from './WhatsappButton.astro'
+
+interface Props {
+  year: number
+}
+
+const { year } = Astro.props
+const { name, role, crn, instagram, footer } = content
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <Logo variant="light" />
+      <p class="footer__role">
+        {role} • {crn}
+      </p>
+    </div>
+    <div class="footer__contact">
+      <p>{footer.service}</p>
+      {/* Safari drops list semantics from a list drawn without markers unless stated. */}
+      <ul class="footer__links" role="list">
+        <li>
+          <WhatsappButton section="footer" class="footer__link">
+            {footer.whatsapp}
+          </WhatsappButton>
+        </li>
+        <li>
+          <a
+            class="footer__link"
+            href={instagram.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={instagram.label}
+          >
+            <svg
+              class="art"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M17.5 6.5h.01"></path>
+            </svg>
+            <span>{instagram.handle}</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    {/* The small print: her registration, then who built the site and with what help. */}
+    <div class="footer__legal">
+      <p>
+        © {year} {name} • {role} {crn}. {footer.rights}
+      </p>
+      <p>
+        {footer.developer.credit}{' '}
+        <a
+          href={footer.developer.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={footer.developer.label}
+        >
+          {footer.developer.name}
+        </a>{' '}
+        {footer.developer.aiNotice}
+      </p>
+    </div>
+  </div>
+</footer>

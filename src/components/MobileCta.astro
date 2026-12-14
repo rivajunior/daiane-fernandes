@@ -1,0 +1,13 @@
+---
+import { content } from '../content/site.ts'
+import WhatsappButton from './WhatsappButton.astro'
+
+// The booking button that stays at the bottom of narrow screens.
+const { cta } = content.header
+---
+
+<aside class="mobile-bar" aria-label={cta}>
+  <WhatsappButton section="mobile-bar" class="button mobile-cta">
+    {cta}
+  </WhatsappButton>
+</aside>

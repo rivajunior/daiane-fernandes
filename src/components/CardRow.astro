@@ -1,0 +1,27 @@
+---
+// A row of cards that scrolls sideways. The browser draws its dots and arrows from the styles,
+// which name them with the `data-` labels here. Browsers that cannot yet do that show the row alone.
+interface Props {
+  id: string
+  labelledBy: string
+  labels: { previous: string; next: string }
+}
+
+const { id, labelledBy, labels } = Astro.props
+---
+
+<div class="carousel">
+  {/* Safari drops list semantics from a list drawn without markers unless the role is stated, and
+  a scroll container needs focus so keyboard users can reach the later cards. */}
+  <ul
+    id={id}
+    class="carousel__track"
+    role="list"
+    tabindex="0"
+    aria-labelledby={labelledBy}
+    data-previous={labels.previous}
+    data-next={labels.next}
+  >
+    <slot />
+  </ul>
+</div>

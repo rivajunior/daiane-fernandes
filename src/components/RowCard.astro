@@ -1,0 +1,12 @@
+---
+interface Props {
+  index: number
+  goTo: string
+}
+
+const { index, goTo } = Astro.props
+---
+
+<li class="carousel__card" data-dot={`${goTo} ${index + 1}`}>
+  <slot />
+</li>

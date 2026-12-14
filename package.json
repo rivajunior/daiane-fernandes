@@ -25,6 +25,7 @@
     "@playwright/test": "^1.66.0",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^8.0.0",
+    "@types/jsdom": "^30.0.0",
     "@types/node": "^26.6.12",
     "cf": "^1.1.0",
     "eslint-plugin-playwright": "^2.12.2",

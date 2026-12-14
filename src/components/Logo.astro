@@ -1,0 +1,33 @@
+---
+import { content } from '../content/site.ts'
+
+interface Props {
+  variant?: 'dark' | 'light'
+}
+
+const { variant = 'dark' } = Astro.props
+
+// The pieces of the artwork the sticky header moves around.
+const PARTS = ['monogram', 'daiane', 'fernandes', 'subtitle'] as const
+
+const label = `${content.name}, ${content.role}`
+---
+
+{variant === 'light' ? (
+  <img class="logo" src="/logo-light.svg" width="259" height="68" loading="lazy" alt={label} />
+) : (
+  <svg
+    class="logo"
+    viewBox="42.6 75.3 721.4 190.1"
+    width="258"
+    height="68"
+    role="img"
+    aria-label={label}
+  >
+    <g class="logo__lockup">
+      {PARTS.map((part) => (
+        <use class={`logo__${part}`} href={`/logo-parts.svg#${part}`} />
+      ))}
+    </g>
+  </svg>
+)}

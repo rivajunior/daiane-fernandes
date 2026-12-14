@@ -1,0 +1,25 @@
+---
+import { content } from '../content/site.ts'
+import Logo from './Logo.astro'
+import WhatsappButton from './WhatsappButton.astro'
+
+const { header } = content
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <Logo />
+    <nav class="site-nav" aria-label={header.menuLabel}>
+      <ul>
+        {header.links.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <WhatsappButton section="header" class="button header-cta">
+      {header.cta}
+    </WhatsappButton>
+  </div>
+</header>
