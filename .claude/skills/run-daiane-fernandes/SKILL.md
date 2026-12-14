@@ -107,13 +107,13 @@ vp run test
 vp test run app/lib/seo.test.ts   # one file
 ```
 
-End-to-end needs a fresh build. It starts its own preview server on 4173:
+End-to-end builds first, then starts its own preview server on 4173, so stop yours before it:
 
 ```bash
 vp run test:e2e
 ```
 
-Lighthouse starts its own server on 4173, so stop the preview first: `vp run lhci`.
+Lighthouse also builds first and starts its own server on 4173: `vp run lhci`.
 
 ## Run (human path)
 
@@ -127,7 +127,8 @@ Lighthouse starts its own server on 4173, so stop the preview first: `vp run lhc
   scrolled into view. `ss-full` turns motion off for the capture; `ss` shows what a visitor sees.
 - `ss-full` can draw the sticky header slightly low, over the top of the hero. Judge those with `ss`.
 - The hero starts blurred. `ss` and `ss-full` wait for load animations; other screenshot tools may not.
-- `vp run test:e2e` reuses whatever already listens on 4173, including a stale build.
+- `vp run test:e2e` fails if anything already listens on 4173. Running `playwright test` directly
+  skips the build.
 
 ## Troubleshooting
 

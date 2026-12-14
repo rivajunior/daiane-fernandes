@@ -16,6 +16,7 @@ export default defineConfig({
   webServer: {
     command: 'vp preview --port 4173',
     url: 'http://localhost:4173',
-    reuseExistingServer: !isCI,
+    // A server already on the port may be serving an older build.
+    reuseExistingServer: false,
   },
 })

@@ -3,18 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "react-router build && node scripts/generate-headers.ts",
     "dev": "react-router dev",
     "typecheck": "react-router typegen && tsc -b",
-    "deploy": "vp run build && cf deploy",
     "preview": "vp run build && vp preview",
     "test": "vp test run",
     "test:all": "vpr test && vpr test:e2e",
     "test:watch": "vp test",
     "lint": "vp lint",
     "format": "vp fmt",
-    "test:e2e": "playwright test",
-    "lhci": "lhci autorun",
     "prepare": "vp config"
   },
   "dependencies": {

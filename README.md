@@ -49,8 +49,8 @@ vp run dev
 | `vp check`         | Format, lint and type check                      |
 | `vp run typecheck` | Generate Worker and route types, then check them |
 | `vp run test`      | Unit tests (Vitest)                              |
-| `vp run test:e2e`  | Playwright and axe (run `vp run build` first)    |
-| `vp run lhci`      | Lighthouse CI (run `vp run build` first)         |
+| `vp run test:e2e`  | Build, then Playwright and axe                   |
+| `vp run lhci`      | Build, then Lighthouse CI                        |
 | `vp run deploy`    | Build and `cf deploy` ([guide](docs/deploy.md))  |
 
 Before the first end-to-end run, install the browser with `vp exec playwright install chromium`.

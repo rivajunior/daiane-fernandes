@@ -26,7 +26,7 @@ jobs:
       - run: vp run typecheck
       - run: vp check
       - run: vp run test
-      - run: vp run build
       - run: vp exec playwright install --with-deps chromium
       - run: vp run test:e2e
-      - run: vp run lhci
+      # Reuses the build that test:e2e just made.
+      - run: vp run --ignore-depends-on lhci

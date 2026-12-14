@@ -187,7 +187,7 @@ test('questions open one at a time and pass axe', async ({ page }) => {
   await gotoHome(page)
 
   const questions = page.locator('details[name="faq"]')
-  await expect(questions).toHaveCount(5)
+  await expect(questions).toHaveCount(6)
   for (const question of await questions.all()) {
     await question.locator('summary').click()
     await expect(page.locator('details[name="faq"][open]')).toHaveCount(1)
