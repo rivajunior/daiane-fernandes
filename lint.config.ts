@@ -89,10 +89,6 @@ const rules: Rules = {
   'typescript/prefer-readonly': 'error',
   'typescript/prefer-string-starts-ends-with': 'error',
 
-  // React / a11y / tests / promises. Plugin defaults stay on; only the noisy ones are switched off.
-  // The automatic JSX runtime makes `React` in scope unnecessary.
-  'react/react-in-jsx-scope': 'off',
-
   // Picked from the `restriction` category (the whole category is too noisy).
   'no-console': 'error',
   'no-plusplus': 'error',
@@ -113,18 +109,8 @@ export const lintConfig: LintConfig = {
   env: {
     builtin: true,
   },
-  ignorePatterns: ['build', '.react-router', '.cloudflare', '.claude'],
-  plugins: [
-    'typescript',
-    'unicorn',
-    'oxc',
-    'import',
-    'react',
-    'react-perf',
-    'jsx-a11y',
-    'vitest',
-    'promise',
-  ],
+  ignorePatterns: ['dist', '.astro', '.cloudflare', '.claude'],
+  plugins: ['typescript', 'unicorn', 'oxc', 'import', 'jsx-a11y', 'vitest', 'promise'],
   categories: {
     correctness: 'error',
     suspicious: 'error',
@@ -136,16 +122,9 @@ export const lintConfig: LintConfig = {
   overrides: [
     {
       // Frameworks and tools load these files through their default export.
-      files: [
-        '*.config.ts',
-        'app/root.tsx',
-        'app/routes.ts',
-        'app/routes/*.{ts,tsx}',
-        'workers/app.ts',
-      ],
+      files: ['*.config.ts', '**/*.astro', 'src/env.d.ts'],
       rules: { 'no-restricted-exports': 'off' },
       env: {
-        worker: true,
         browser: true,
       },
     },

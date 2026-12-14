@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "typecheck": "astro sync && tsrs -b --runExternalCode",
+    "typecheck": "astro sync && tsrs -b && tsrs -p tsconfig.astro.json --runExternalCode",
     "preview": "vp run build && node scripts/serve-static.ts",
     "test": "vp test run",
     "test:all": "vpr test && vpr test:e2e",

@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.app.json",
+  "include": [".astro/types.d.ts", "src/**/*"],
+  // Lets TypeScript read `.astro` files. It is apart from `tsconfig.app.json` because `vp check`
+  // cannot opt in to running a content mapper, and fails on a config that names one.
+  "contentMappers": [{ "package": "@astrojs/ts-content-mapper", "extensions": [".astro"] }],
+  "compilerOptions": {
+    "composite": false,
+    "tsBuildInfoFile": "./node_modules/.cache/tsc/astro.tsbuildinfo"
+  }
+}
