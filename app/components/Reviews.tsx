@@ -5,6 +5,9 @@ import { CardRow } from './CardRow'
 
 const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6-5.9-3.3-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z'
 
+// Up to this many characters, a quote is set larger so that its card does not look empty.
+const SHORT_QUOTE = 80
+
 function Stars(): React.ReactElement {
   return (
     <svg className="review__icons" viewBox="0 0 120 24" aria-hidden="true" focusable="false">
@@ -18,7 +21,7 @@ function Stars(): React.ReactElement {
 const REVIEW_CARDS = content.reviews.items.map((review) => ({
   key: review.name,
   content: (
-    <figure className="review">
+    <figure className={review.quote.length <= SHORT_QUOTE ? 'review review--short' : 'review'}>
       <p className="review__stars">
         <Stars />
         <span className="visually-hidden">{content.reviews.starsLabel}</span>

@@ -11,7 +11,16 @@ export function Logo({ variant = 'dark' }: LogoProps): React.ReactElement {
   const label = `${content.name}, ${content.role}`
 
   if (variant === 'light') {
-    return <img className="logo" src="/logo-light.svg" width="259" height="68" alt={label} />
+    return (
+      <img
+        className="logo"
+        src="/logo-light.svg"
+        width="259"
+        height="68"
+        loading="lazy"
+        alt={label}
+      />
+    )
   }
 
   return (

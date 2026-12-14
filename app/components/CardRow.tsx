@@ -23,6 +23,9 @@ export function CardRow({ id, labelledBy, labels, cards }: CardRowProps): React.
       <ul
         id={id}
         className="carousel__track"
+        // Safari drops list semantics from a list drawn without markers unless the role is stated.
+        // oxlint-disable-next-line jsx-a11y/no-redundant-roles
+        role="list"
         // A scroll container needs focus so keyboard users can reach the later cards.
         // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         tabIndex={0}

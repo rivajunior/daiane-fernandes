@@ -35,7 +35,7 @@ export function buildSecurityHeaders({
     "font-src 'self'",
     `connect-src ${connectSources.join(' ')}`,
     "object-src 'none'",
-    "base-uri 'self'",
+    "base-uri 'none'",
     "form-action 'self'",
     "frame-ancestors 'none'",
   ].join('; ')
@@ -44,6 +44,10 @@ export function buildSecurityHeaders({
     ...(development ? {} : { 'Content-Security-Policy': policy }),
     'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload',
     'X-Content-Type-Options': 'nosniff',
+    // For what predates `frame-ancestors`.
+    'X-Frame-Options': 'DENY',
+    // A page that opens this one gets no handle on it.
+    'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
   }

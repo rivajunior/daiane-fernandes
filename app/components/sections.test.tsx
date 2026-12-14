@@ -103,11 +103,13 @@ test('online care is illustrated by a decorative video call with a growing plant
 
 test('all the questions start closed and keep their answers in the page', () => {
   const { container } = renderSection(<Faq />)
-  const questions = container.querySelectorAll<HTMLDetailsElement>('details[name="faq"]')
+  const questions = container.querySelectorAll<HTMLDetailsElement>('details')
 
   expect(questions).toHaveLength(6)
   for (const [index, item] of content.faq.items.entries()) {
     expect(questions[index]).not.toHaveAttribute('open')
+    // No group: opening one must not close another and move the page under the reader.
+    expect(questions[index]).not.toHaveAttribute('name')
     expect(questions[index]!.querySelector('summary')).toHaveTextContent(item.question)
     expect(questions[index]).toHaveTextContent(item.answer)
   }

@@ -46,3 +46,14 @@ test('the five reviews are quoted word for word with name, date and rating', () 
   ).toBeInTheDocument()
   expect(container.querySelectorAll('[style], svg text')).toHaveLength(0)
 })
+
+// Short quotes are set larger, so their cards don't look empty beside the long one.
+test('the short quotes are marked, the long one is not', () => {
+  const { container } = render(<Reviews />)
+
+  expect(
+    Array.from(container.querySelectorAll('.review'), (review) =>
+      review.classList.contains('review--short'),
+    ),
+  ).toEqual([true, true, false, true, true])
+})

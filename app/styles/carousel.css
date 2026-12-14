@@ -1,6 +1,19 @@
 /* A native sideways scroller: it works by touch, trackpad and keyboard everywhere. Where the browser
-   supports scroll markers and scroll buttons it also draws dots and arrows under the row; other
-   browsers skip those rules. The card widths leave part of the next card showing at every size. */
+   supports scroll markers and scroll buttons it also draws dots and arrows under the row, which then
+   stand in for the scrollbar; other browsers skip those rules and keep it. The card widths leave
+   part of the next card showing at every size, and the edge with more to show fades out. */
+@property --fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
 .carousel {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto auto minmax(0, 1fr);
@@ -19,6 +32,7 @@
   scroll-padding-inline: var(--space-1);
   scroll-snap-type: x mandatory;
   list-style: none;
+  scrollbar-color: var(--color-sage) transparent;
   scroll-marker-group: after;
   /* With tab semantics the dots are one tab stop, and the current one is announced. */
   scroll-marker-group: after tabs;
@@ -27,6 +41,42 @@
 @media (prefers-reduced-motion: no-preference) {
   .carousel__track {
     scroll-behavior: smooth;
+  }
+}
+
+@supports selector(::scroll-marker) {
+  .carousel__track {
+    scrollbar-width: none;
+  }
+}
+
+/* A card resting at the start of the row is never faded: the near edge only fades over the last
+   stretch, where the card there is cut off. The mask's layers spare the focus outline. */
+@supports (animation-timeline: scroll()) {
+  .carousel__track {
+    --fade-size: 3rem;
+
+    mask:
+      linear-gradient(black, black) no-clip subtract,
+      linear-gradient(to right, black, transparent) left / var(--fade-start) 100% no-repeat no-clip,
+      linear-gradient(to right, transparent, black) right / var(--fade-end) 100% no-repeat no-clip;
+    animation:
+      fade-start linear both,
+      fade-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: calc(100% - var(--fade-size)) 100%;
+  }
+
+  @keyframes fade-start {
+    to {
+      --fade-start: var(--fade-size);
+    }
+  }
+
+  @keyframes fade-end {
+    from {
+      --fade-end: var(--fade-size);
+    }
   }
 }
 
@@ -70,32 +120,59 @@
   align-items: center;
   gap: var(--space-1);
   /* The group does not take its size from the dots, so both sides are stated. */
-  width: calc(var(--dots) * 1.75rem + (var(--dots) - 1) * var(--space-1));
+  width: calc(var(--dots) * 1.5rem + 0.75rem + (var(--dots) - 1) * var(--space-1));
   height: 3rem;
   margin-top: var(--space-3);
 }
 
-/* A comfortable target around a small visible dot. */
+/* A comfortable target around a small visible dot. The current one stretches into a pill, so it is
+   told apart by shape as well as color. */
 .carousel__card::scroll-marker {
+  --dot: var(--color-sage);
+
   content: '' / attr(data-dot);
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    transparent 0.25rem,
-    var(--color-green) 0.25rem 0.3125rem,
-    transparent 0.34rem
-  );
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, var(--dot) 0.25rem, transparent 0.28rem);
   cursor: pointer;
 }
 
+.carousel__card::scroll-marker:hover {
+  --dot: var(--color-green);
+}
+
 .carousel__card::scroll-marker:target-current {
-  background: radial-gradient(circle, var(--color-green) 0.3125rem, transparent 0.34rem);
+  --dot: var(--color-green);
+  --cap: radial-gradient(circle closest-side, var(--dot) 92%, transparent);
+
+  width: 2.25rem;
+  background:
+    var(--cap) left 0.25rem center / 0.5rem 0.5rem no-repeat,
+    var(--cap) right 0.25rem center / 0.5rem 0.5rem no-repeat,
+    linear-gradient(var(--dot), var(--dot)) center / 1.25rem 0.5rem no-repeat;
 }
 
 .carousel__card::scroll-marker:focus-visible {
   outline: 3px solid var(--color-green);
+}
+
+/* Forced colors removes gradients, and with them the dots. These keep them, in the system's colors. */
+@media (forced-colors: active) {
+  .carousel__card::scroll-marker {
+    --dot: ButtonText;
+
+    forced-color-adjust: none;
+  }
+
+  .carousel__card::scroll-marker:hover,
+  .carousel__card::scroll-marker:target-current {
+    --dot: Highlight;
+  }
+
+  .carousel__card::scroll-marker:focus-visible {
+    outline-color: Highlight;
+  }
 }
 
 .carousel__track::scroll-button(*) {
@@ -106,14 +183,19 @@
   height: 2.75rem;
   margin-top: var(--space-3);
   padding: 0 0 0.2rem;
-  border: 1px solid var(--color-green);
+  /* Unseen, except where forced colors need it to show the button's edge. */
+  border: 1px solid transparent;
   border-radius: 999px;
-  background: transparent;
+  background: color-mix(in srgb, var(--color-green) 9%, transparent);
   color: var(--color-green);
   font-family: system-ui, sans-serif;
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
+}
+
+.carousel__track::scroll-button(*):hover:enabled {
+  background: color-mix(in srgb, var(--color-green) 18%, transparent);
 }
 
 .carousel__track::scroll-button(inline-start) {
@@ -137,6 +219,10 @@
 }
 
 @media (min-width: 48rem) {
+  .carousel__track {
+    --fade-size: 4rem;
+  }
+
   .carousel__card {
     flex-basis: 45%;
   }

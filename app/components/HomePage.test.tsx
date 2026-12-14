@@ -125,3 +125,20 @@ test('Cloudflare Web Analytics is loaded only when there is a token', () => {
   expect(container.querySelector('script[src]')).toBeNull()
   expect(screen.queryByRole('button', { name: /cookies/iu })).toBeNull()
 })
+
+// Safari drops list semantics from a styled-away list outside a <nav> unless the role is stated.
+test('lists drawn without markers still say they are lists', () => {
+  const { container } = render(<HomePage {...props} />)
+  const lists = container.querySelectorAll('main ul, main ol, footer ul')
+
+  expect(lists).toHaveLength(6)
+  for (const list of lists) {
+    expect(list).toHaveAttribute('role', 'list')
+  }
+})
+
+test('the footer logo waits until it is near the screen', () => {
+  const { container } = render(<HomePage {...props} />)
+
+  expect(container.querySelector('footer img')).toHaveAttribute('loading', 'lazy')
+})

@@ -105,6 +105,28 @@ for (const row of ROWS) {
       })
     }
 
+    test('the dots and arrows stand in for the scrollbar, and the edge with more fades', async ({
+      page,
+    }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await open(page, row, 1280)
+      const track = page.locator(`#${row.id}`)
+      const fade = async (side: 'start' | 'end') =>
+        Number(
+          await page.evaluate(
+            `parseFloat(getComputedStyle(document.querySelector("#${row.id}")).getPropertyValue("--fade-${side}"))`,
+          ),
+        )
+      await expect(track).toHaveCSS('scrollbar-width', 'none')
+
+      // At the start only the far edge has more; at the end, only the near one.
+      await expect.poll(async () => fade('start')).toBe(0)
+      await expect.poll(async () => fade('end')).toBeGreaterThan(0)
+      await page.evaluate(`document.querySelector("#${row.id}").scrollLeft = 100000`)
+      await expect.poll(async () => fade('start')).toBeGreaterThan(0)
+      await expect.poll(async () => fade('end')).toBe(0)
+    })
+
     test('phone: one dot per card, no arrows, and swiping moves the current dot', async ({
       page,
     }) => {

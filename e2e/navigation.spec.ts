@@ -106,7 +106,7 @@ test('at 320px nothing makes the page scroll sideways, even with every answer op
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await open(page, 320)
   await page.evaluate(
-    'document.querySelectorAll("details").forEach((item) => { item.removeAttribute("name"); item.open = true })',
+    'document.querySelectorAll("details").forEach((item) => { item.open = true })',
   )
   expect(await page.evaluate('document.documentElement.scrollWidth')).toBeLessThanOrEqual(320)
 

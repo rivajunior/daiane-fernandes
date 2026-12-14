@@ -61,7 +61,9 @@ export function Footer({ year }: FooterProps): React.ReactElement {
         </div>
         <div className="footer__contact">
           <p>{footer.service}</p>
-          <ul className="footer__links">
+          {/* Safari drops list semantics from a list drawn without markers unless stated. */}
+          {/* oxlint-disable-next-line jsx-a11y/no-redundant-roles */}
+          <ul className="footer__links" role="list">
             <li>
               <WhatsappButton section="footer" className="footer__link">
                 {footer.whatsapp}

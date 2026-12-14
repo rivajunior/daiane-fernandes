@@ -126,7 +126,9 @@ type Value = (typeof content.approach.items)[number]
 
 function Values({ items }: { items: readonly Value[] }): React.ReactElement {
   return (
-    <ul className="plate__values">
+    // Safari drops list semantics from a list drawn without markers unless the role is stated.
+    // oxlint-disable-next-line jsx-a11y/no-redundant-roles
+    <ul className="plate__values" role="list">
       {items.map((item) => (
         <li key={item.label}>
           <h3>{item.label}</h3>
@@ -173,7 +175,9 @@ export function HowItWorks(): React.ReactElement {
         <p className="eyebrow">{howItWorks.eyebrow}</p>
         <h2 id="how-title">{howItWorks.title}</h2>
         <p className="lead">{howItWorks.lead}</p>
-        <ol className="steps">
+        {/* The role is for Safari, as in the values above. */}
+        {/* oxlint-disable-next-line jsx-a11y/no-redundant-roles */}
+        <ol className="steps" role="list">
           {howItWorks.steps.map((step, index) => (
             <li key={step.title}>
               <div className="step__plant">
@@ -227,7 +231,7 @@ export function Faq(): React.ReactElement {
         <h2 id="faq-title">{faq.title}</h2>
         <div className="faq__list">
           {faq.items.map((item) => (
-            <details key={item.question} name="faq">
+            <details key={item.question}>
               <summary>{item.question}</summary>
               <p>{item.answer}</p>
             </details>

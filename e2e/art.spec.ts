@@ -182,15 +182,17 @@ for (const width of [320, 412, 768, 1280]) {
   })
 }
 
-test('questions open one at a time and pass axe', async ({ page }) => {
+test('an opened question stays open when another is opened, and the page passes axe', async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await gotoHome(page)
 
-  const questions = page.locator('details[name="faq"]')
+  const questions = page.locator('.faq__list details')
   await expect(questions).toHaveCount(6)
-  for (const question of await questions.all()) {
+  for (const [index, question] of (await questions.all()).entries()) {
     await question.locator('summary').click()
-    await expect(page.locator('details[name="faq"][open]')).toHaveCount(1)
+    await expect(page.locator('.faq__list details[open]')).toHaveCount(index + 1)
     await expect(question.locator('p')).toBeVisible()
   }
 
