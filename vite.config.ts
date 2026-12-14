@@ -9,7 +9,7 @@ export default defineConfig({
       build: { command: 'astro build', cache: false },
       'test:e2e': { command: 'playwright test', dependsOn: ['build'], cache: false },
       lhci: { command: 'lhci autorun', dependsOn: ['build'], cache: false },
-      deploy: { command: 'cf deploy', dependsOn: ['build'], cache: false },
+      deploy: { command: 'cf deploy dist', dependsOn: ['build'], cache: false },
     },
   },
   staged: {

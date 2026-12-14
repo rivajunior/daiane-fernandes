@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      # A shared virtual store gains little on a fresh runner and can slow down the install.
+      PNPM_CONFIG_VIRTUAL_STORE_TYPE: project
+    steps:
+      - uses: actions/checkout@v7
+      - uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version-file: .node-version
+          cache: true
+          # Pull requests reuse the cache, and only main writes it.
+          cache-save: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+      - run: pnpm audit --prod
+      - run: vp run typecheck
+      - run: vp check
+      - run: vp run test
+      - run: vp exec playwright install --with-deps chromium
+      - run: vp run test:e2e
+      # Reuses the build that test:e2e just made.
+      - run: vp run --ignore-depends-on lhci
