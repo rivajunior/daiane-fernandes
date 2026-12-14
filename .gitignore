@@ -1,0 +1,23 @@
+.DS_Store
+.env
+/node_modules/
+*.tsbuildinfo
+
+# Astro
+/.astro/
+/dist/
+
+# Cloudflare
+.mf
+.dev.vars*
+.cloudflare/
+.wrangler/
+
+# Test output
+/test-results/
+/playwright-report/
+/.lighthouseci/
+.vitest/
+
+# Plan progress notes
+.superpowers/

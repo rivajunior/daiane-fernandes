@@ -1,0 +1,44 @@
+{
+  "name": "daiane-fernandes-astro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "typecheck": "astro sync && tsrs -b --runExternalCode",
+    "preview": "vp run build && node scripts/serve-static.ts",
+    "test": "vp test run",
+    "test:all": "vpr test && vpr test:e2e",
+    "test:watch": "vp test",
+    "lint": "vp lint",
+    "format": "vp fmt",
+    "prepare": "vp config"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.1"
+  },
+  "devDependencies": {
+    "@astrojs/compiler-rs": "^0.6.0",
+    "@astrojs/ts-content-mapper": "0.2.1",
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.17.0",
+    "@playwright/test": "^1.66.0",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@types/node": "^26.6.12",
+    "cf": "^1.1.0",
+    "eslint-plugin-playwright": "^2.12.2",
+    "jsdom": "^31.2.0",
+    "sharp": "^0.35.6",
+    "tsrs": "7.1.0-rc.1",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.29.0",
+      "onFail": "download"
+    }
+  }
+}
