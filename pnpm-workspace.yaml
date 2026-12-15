@@ -6,4 +6,6 @@ catalog:
   vite-plus: 1.10.0
 overrides:
   vite@*: 'catalog:'
+  # Astro's SVG optimizer asks for 7.0.0, which has three advisories; 8.1.0 is the first fixed release.
+  css-what@<8.1.0: '>=8.1.0'
 virtualStoreType: global
