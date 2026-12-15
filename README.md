@@ -1,6 +1,6 @@
 # Daiane Fernandes — landing page, Astro copy
 
-> **This is a comparison copy.** It is the same page as the production site, rebuilt with [Astro](https://astro.build/) to see what changes next to the original React Router build. **The live site, [daianefernandes.ntr.br](https://daianefernandes.ntr.br/), is built from the other repository, `daiane-fernandes`.** Nothing here is deployed, and this copy is not meant for the live domain. What differs, with measurements, is in [docs/comparison.md](docs/comparison.md).
+> **This is a comparison copy.** It is the same page as the production site, rebuilt with [Astro](https://astro.build/) to see what changes next to the original React Router build. **The live site, [daianefernandes.ntr.br](https://daianefernandes.ntr.br/), is built from the other repository, `daiane-fernandes`.** It is published only as a preview, at [daiane-fernandes-astro.daiane-fernandes.workers.dev](https://daiane-fernandes-astro.daiane-fernandes.workers.dev), built without analytics; it is not meant for the live domain. What differs, with measurements, is in [docs/comparison.md](docs/comparison.md).
 
 The page belongs to Daiane Fernandes, a nutritionist who sees patients online across Brazil: a single page in Brazilian Portuguese that explains her work and sends visitors to WhatsApp to book.
 

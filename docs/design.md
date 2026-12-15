@@ -4,7 +4,7 @@ Why this copy is the way it is. For commands and configuration see the [README](
 
 ## Intent
 
-This repository is a comparison copy. The production site is a React Router build in the `daiane-fernandes` repository; this one rebuilds the same page in Astro, with the same text, art, behavior and tests, so the two can be compared on size, speed, security policy and day-to-day work. Nothing in it is deployed.
+This repository is a comparison copy. The production site is a React Router build in the `daiane-fernandes` repository; this one rebuilds the same page in Astro, with the same text, art, behavior and tests, so the two can be compared on size, speed, security policy and day-to-day work. It is published only as a preview on a `workers.dev` address, never on the live domain.
 
 The page is a single pt-BR landing page for Daiane Fernandes ("Nutricionista", CRN-11 20771), a nutritionist in Fortaleza, CE, who sees patients online across Brazil. It explains her work and sends people to WhatsApp to book a first consultation or ask questions. Her text decides the words and the sections. The design decides the look: logo, palette, fonts, line art, movement, speed and accessibility.
 
@@ -131,4 +131,4 @@ The beacon is requested only after the page has loaded and painted, because as a
 - The menu's current-section mark needs scroll-driven animation, and assistive technology is not told about it.
 - Without scroll-driven animation both booking buttons always show.
 - The scroll movement has not been checked on a real iPhone.
-- This copy has not been deployed, so nothing about it has been seen behind Cloudflare's edge.
+- The preview on `workers.dev` was checked behind Cloudflare's edge for headers, the 404 page and caching. The production domain was not involved, so nothing about HTTP-to-HTTPS redirects or a custom domain has been seen.

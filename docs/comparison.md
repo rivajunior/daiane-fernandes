@@ -106,6 +106,21 @@ Lines in tracked files, counted with `wc -l`, excluding images, fonts, SVG, the 
 | `e2e/*`                                                                                            | `e2e/*`, plus `security.spec.ts`                                                                                        |
 | `vite.config.ts`, `lint.config.ts`, CI, `tsconfig*`                                                | the same files, with Astro tasks and `tsconfig.astro.json` for `.astro` files                                           |
 
+## Published preview
+
+This copy is published as a preview at <https://daiane-fernandes-astro.daiane-fernandes.workers.dev>, built without analytics, and checked there on 2026-12-15 against the live site, `daianefernandes.ntr.br`. Lighthouse CI, `lhci autorun` with three runs per address, run twice: six runs each.
+
+|                          | Live site (React Router) | Preview (Astro)                                                                 |
+| ------------------------ | ------------------------ | ------------------------------------------------------------------------------- |
+| Lighthouse, 6 runs       | 100 in all four          | 100 in all four                                                                 |
+| LCP                      | 1.39 to 1.53 s           | 1.22 to 1.54 s (the slowest was the first run, 1.54 s; the rest 1.22 to 1.24 s) |
+| CLS                      | 0                        | 0                                                                               |
+| Total bytes (Lighthouse) | 127,358 to 127,415       | 118,712 to 120,284                                                              |
+
+Read these with care. The live site loads the analytics beacon and the preview does not, which probably accounts for much of the 7 KB difference in bytes (I did not measure the beacon's size) and for part of the difference in LCP. The two also sit on different hosts, so the network path differs, and I did not check which commit the live site was built from. The local comparison above, where both builds are served the same way and both load the beacon, is the like-for-like one.
+
+On the published preview, the response headers from `public/_headers` arrive on the page, on the 404 page and on a hashed asset (one-year `immutable` cache), and an unknown address answers `404` with the Portuguese page.
+
 ## What differs on purpose
 
 - The photo and font files have hashed names under `/_astro/`, cached for a year.

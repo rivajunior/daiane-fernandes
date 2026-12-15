@@ -1,6 +1,6 @@
 # Deploying to Cloudflare
 
-**This copy has not been deployed.** The live site, `daianefernandes.ntr.br`, is built and deployed from the `daiane-fernandes` repository. The settings here use a different worker name on purpose, so that deploying this copy can never replace the live site. Do not attach the live domain to this worker.
+**This copy is published as a preview, and only as that.** It runs at <https://daiane-fernandes-astro.daiane-fernandes.workers.dev>, built without analytics. The live site, `daianefernandes.ntr.br`, is built and deployed from the `daiane-fernandes` repository. The settings here use a different worker name on purpose, so that deploying this copy can never replace the live site. Do not attach the live domain to this worker.
 
 The page is static files. `astro build` writes them to `dist/`, and `cf deploy dist` uploads that directory as a Cloudflare Worker with static assets. There is no adapter, no Worker code and no `wrangler.jsonc`.
 
@@ -28,7 +28,14 @@ vp exec cf deploy dist --dry-run
 
 It reads the files in `dist/` and writes a build output under `.cloudflare/`, which Git ignores.
 
-Running `vp run deploy` for real needs a Cloudflare account and a login (`vp exec cf auth login`). Do that only on purpose.
+Deploying for real needs a Cloudflare account and a login (`vp exec cf auth login`). Do that only on purpose. The preview was published like this, without analytics because the token belongs to the live site and a preview's visits would otherwise count there:
+
+```bash
+CF_WEB_ANALYTICS_TOKEN= vp run build
+vp exec cf deploy dist
+```
+
+`vp run deploy` builds with the default token, so it is not what to use for the preview. A new address can take about half a minute to answer after the first deploy (it answered 404 as plain text until then).
 
 ## Analytics
 
