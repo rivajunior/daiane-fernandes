@@ -64,7 +64,7 @@ Before the first end-to-end run, install the browser with `vp exec playwright in
 
 The site address (`siteUrl`), WhatsApp number (`whatsappNumber`) and professional registration (`crn`) are in `src/content/site.ts` with the rest of the page content.
 
-The one build setting is `CF_WEB_ANALYTICS_TOKEN`, an environment variable read by `astro.config.ts` when the page is built. Setting it to an empty string builds the page without analytics and without the analytics entries in the security policy. These values are public and appear in the page HTML. The site has no secrets.
+The one build setting is `CF_WEB_ANALYTICS_TOKEN`, an environment variable read by `astro.config.ts` when the page is built. Setting it to an empty string in the shell builds the page without analytics and without the analytics entries in the security policy. Put it in the process environment, not in a `.env` file: Astro treats an empty value there as unset. These values are public and appear in the page HTML. The site has no secrets.
 
 ## Swapping assets
 

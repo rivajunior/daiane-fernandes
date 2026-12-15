@@ -1,13 +1,13 @@
 # Comparison with the React Router build
 
-The same page, built twice: `daiane-fernandes` (React Router 8, a Cloudflare Worker that serves prerendered files) and this repository (Astro 7, static files only). Everything below was measured on one machine, on the same day, from clean clones of both repositories: the original at its commit `aea69d3`, this copy at the commit that follows the one that adds this file. Nothing here is an estimate.
+The same page, built twice: `daiane-fernandes` (React Router 8, a Cloudflare Worker that serves prerendered files) and this repository (Astro 7, static files only). Everything below was measured on one machine, on the same day, from clean clones of both repositories: the original at its commit `aea69d3`, this copy at `60b63c1`. Later commits change only documentation, a dependency override, a CI check and some unused configuration, so the built page is the same. Nothing here is an estimate.
 
 ## Summary
 
 - The page is the same: same text, sections, look, movement and behaviour. Screenshots and computed styles match, apart from the differences listed under [What differs on purpose](#what-differs-on-purpose).
 - Lighthouse scores 100 in all four categories for both, with the same LCP and no layout shift.
-- The Astro build sends about 1.5 KB more HTML (compressed) and 0.1 KB less in total, because its photos are a little larger and its HTML carries more inline CSS.
-- The source is about 5% shorter in Astro (7,389 lines against 7,827). It has no Worker, header generator, photo script or React, but its components are longer because they carry their own styles.
+- By the byte counts of `scripts/measure.ts`, the Astro build sends about 2.3 KB more: 1.6 KB more HTML (its markup and inline CSS are larger) and 0.8 KB more image data. Lighthouse reports the opposite, 1.4 KB less in total. The two load the page differently (Lighthouse does not scroll, `measure.ts` does), and I did not establish which difference explains the gap.
+- The source is about 5% shorter in Astro (7,393 lines against 7,827). It has no Worker, header generator, photo script or React, but its components are longer because they carry their own styles.
 - A cold build takes longer in Astro (6 s against 2 s) because it encodes the photos during the build; the original encodes them once, by hand, with a separate script.
 
 ## Built page
@@ -33,7 +33,7 @@ Measured with `scripts/measure.ts` (a phone, Pixel 7, loads the page and scrolls
 Why the numbers differ:
 
 - **Markup is 6 KB larger.** Astro's scoped styles put an `astro-*` class on every element that a component styles, and its Picture component writes its own `srcset` markup.
-- **CSS is 5.7 KB larger.** Each component's styles are scoped with `:where(.astro-*)`, which repeats a class in every selector. Compressed, the difference is small, which is why the document grows by 1.5 KB and not by 11.
+- **CSS is 5.7 KB larger.** Each component's styles are scoped with `:where(.astro-*)`, which repeats a class in every selector. Compressed, the difference is small, which is why the document grows by 1.6 KB and not by 11.
 - **Images are 0.8 KB larger.** Astro encodes with sharp at quality settings set in `astro.config.ts` (AVIF 55, WebP 78, JPEG 78); the original used its own presets.
 - **Fonts are identical.** Both ship the same two subset files.
 - **Script is the same size.** Both pages carry the two small inline modules, the analytics loader and the campaign tagger.
@@ -55,18 +55,18 @@ The two builds do not do the same work. This copy encodes the photos (AVIF, WebP
 
 Lines in tracked files, counted with `wc -l`, excluding images, fonts, SVG, the lockfile, licences and the documentation (the two repositories document different things).
 
-| Kind                                                                                 | React Router | Astro |
-| ------------------------------------------------------------------------------------ | -----------: | ----: |
-| Components (`.tsx` / `.astro`, including scoped styles)                              |        1,069 | 2,014 |
-| Global CSS                                                                           |        2,574 | 1,534 |
-| Components plus CSS                                                                  |        3,643 | 3,548 |
-| Other TypeScript in the app (`lib`, `scripts`, routes, headers)                      |          258 |   137 |
-| Content (`site.ts`)                                                                  |          261 |   261 |
-| Unit tests                                                                           |          742 |   721 |
-| End-to-end tests                                                                     |        1,841 | 1,911 |
-| Build and tooling scripts                                                            |          217 |   165 |
-| Config (`package.json`, `tsconfig*`, `vite.config.ts`, CI, editor, framework config) |          865 |   646 |
-| Total                                                                                |        7,827 | 7,389 |
+| Kind                                                                                                                           | React Router | Astro |
+| ------------------------------------------------------------------------------------------------------------------------------ | -----------: | ----: |
+| Components (`.tsx` / `.astro`, including scoped styles)                                                                        |        1,069 | 2,014 |
+| Global CSS                                                                                                                     |        2,574 | 1,534 |
+| Components plus CSS                                                                                                            |        3,643 | 3,548 |
+| Other TypeScript in the app (`lib`, `scripts`, routes, headers)                                                                |          258 |   137 |
+| Content (`site.ts`)                                                                                                            |          261 |   261 |
+| Unit tests                                                                                                                     |          742 |   721 |
+| End-to-end tests                                                                                                               |        1,841 | 1,911 |
+| Build and tooling scripts                                                                                                      |          217 |   168 |
+| Config (every other tracked text file, such as `package.json`, `tsconfig*`, `vite.config.ts`, CI, editor and framework config) |          865 |   647 |
+| Total                                                                                                                          |        7,827 | 7,393 |
 
 - The styles of `sections.css`, `leaves.css` and `logo.css` moved into the components that use them, which is why `.astro` files are about twice the length of the `.tsx` files and the global CSS is 40% shorter. Taken together they are almost the same size.
 - The original's `app/headers.ts`, `app/inline-script-hashes.ts` and `scripts/generate-headers.ts` (and the unit tests for them) are replaced by Astro's `security.csp` and a 29-line `public/_headers`.

@@ -34,7 +34,7 @@ Running `vp run deploy` for real needs a Cloudflare account and a login (`vp exe
 
 The page loads Cloudflare Web Analytics only when it is built with a token. `astro.config.ts` reads it from the `CF_WEB_ANALYTICS_TOKEN` environment variable at build time and has a default; the page does not read it at run time, so rebuild after changing it. The token is public: it appears in the page HTML.
 
-- To build with another token: `CF_WEB_ANALYTICS_TOKEN=<token> vp run build`.
+- To build with another token: `CF_WEB_ANALYTICS_TOKEN=<token> vp run build`. Set it in the shell, not in a `.env` file: Astro treats an empty `.env` value as unset, and the security policy would then disagree with the page.
 - To build without analytics: set the variable to an empty string. The beacon loader and the analytics entries in the security policy are left out.
 - The dev server never loads analytics, and the test server removes the token from the HTML it serves unless `KEEP_ANALYTICS` is set.
 

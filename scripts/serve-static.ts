@@ -1,5 +1,8 @@
 // Serves the build with on-the-fly brotli, its `_headers` and its 404 page, approximating the
 // Cloudflare edge so the browser tests and Lighthouse CI see what visitors get. Not used in production.
+// It reads the subset of `_headers` this project uses: exact paths and trailing `*` patterns, one rule
+// per path. Cloudflare also joins repeated headers, allows comments and `!` removals, and does not
+// serve `_headers` itself; add those here before relying on them.
 import { readFileSync, existsSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { extname, join, normalize } from 'node:path'

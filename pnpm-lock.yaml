@@ -192,7 +192,7 @@ catalogs:
 
 overrides:
   vite@*: npm:@voidzero-dev/vite-plus-core@8.4.2000
-  css-what@<8.1.0: '>=8.1.0'
+  css-what@<8.1.0: ^8.1.0
 
 importers:
 

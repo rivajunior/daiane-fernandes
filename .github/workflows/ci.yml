@@ -30,3 +30,11 @@ jobs:
       - run: vp run test:e2e
       # Reuses the build that test:e2e just made.
       - run: vp run --ignore-depends-on lhci
+      # A build without a token must ship no analytics loader and no beacon host. It replaces dist/,
+      # so it comes last.
+      - run: |
+          CF_WEB_ANALYTICS_TOKEN= vp run build
+          if grep -rq cloudflareinsights dist --include='*.html'; then
+            echo 'The build without a token still mentions the analytics host' >&2
+            exit 1
+          fi

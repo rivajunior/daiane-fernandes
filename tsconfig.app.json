@@ -11,9 +11,6 @@
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "jsx": "preserve",
-    "resolveJsonModule": true,
-    "paths": {
-      "~/*": ["./src/*"]
-    }
+    "resolveJsonModule": true
   }
 }
