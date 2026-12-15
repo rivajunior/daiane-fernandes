@@ -1,6 +1,53 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Locator } from '@playwright/test'
+import sharp from 'sharp'
 
 import { gotoHome } from './support'
+
+// WCAG contrast between the colour an element mostly shows and the one furthest from it, which for
+// a logo is its artwork against what is behind it.
+async function inkContrast(element: Locator): Promise<number> {
+  await element.scrollIntoViewIfNeeded()
+  const { data, info } = await sharp(await element.screenshot())
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true })
+  const counts = new Map<number, number>()
+  for (let at = 0; at < data.length; at += info.channels) {
+    const linear = [data[at]!, data[at + 1]!, data[at + 2]!].map((value) => {
+      const channel = value / 255
+      return channel <= 0.040_45 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+    })
+    const luminance = 0.2126 * linear[0]! + 0.7152 * linear[1]! + 0.0722 * linear[2]!
+    counts.set(luminance, (counts.get(luminance) ?? 0) + 1)
+  }
+  let background = 0
+  let most = 0
+  for (const [luminance, count] of counts) {
+    if (count > most) {
+      background = luminance
+      most = count
+    }
+  }
+  return Math.max(
+    ...[...counts.keys()].map(
+      (ink) => (Math.max(ink, background) + 0.05) / (Math.min(ink, background) + 0.05),
+    ),
+  )
+}
+
+// The artwork has its own colours, which forced colors leaves alone while it replaces the background.
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`with forced colors the logos stand out in a ${colorScheme} theme`, async ({ page }) => {
+    await page.emulateMedia({ forcedColors: 'active', colorScheme, reducedMotion: 'reduce' })
+    await gotoHome(page)
+
+    for (const part of ['monogram', 'daiane', 'fernandes', 'subtitle']) {
+      const contrast = await inkContrast(page.locator(`.site-header .logo__${part}`))
+      expect(contrast, `header ${part}`).toBeGreaterThan(4.5)
+    }
+    expect(await inkContrast(page.locator('.footer .logo')), 'footer').toBeGreaterThan(4.5)
+  })
+}
 
 // Forced colors (Windows High Contrast) takes away backgrounds, gradients and shadows.
 test('with forced colors the booking buttons keep an edge', async ({ page }) => {
