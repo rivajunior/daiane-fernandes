@@ -78,13 +78,14 @@ test('footer shows her registration, services and the year from the loader', () 
   render(<HomePage {...props} year={2031} />)
   const footer = within(screen.getByRole('contentinfo'))
 
-  expect(footer.getByText('Nutricionista • CRN-11 20771')).toBeInTheDocument()
+  const [role, legal] = footer.getAllByText('CRN-11 20771')
+  expect(role).toHaveClass('crn')
+  expect(legal).toHaveClass('crn')
+  expect(role?.parentElement).toHaveTextContent('Nutricionista • CRN-11 20771')
   expect(footer.getByText('Atendimento nutricional online')).toBeInTheDocument()
-  expect(
-    footer.getByText(
-      '© 2031 Daiane Fernandes • Nutricionista CRN-11 20771. Todos os direitos reservados.',
-    ),
-  ).toBeInTheDocument()
+  expect(legal?.parentElement).toHaveTextContent(
+    '© 2031 Daiane Fernandes • Nutricionista CRN-11 20771. Todos os direitos reservados.',
+  )
   expect(footer.getByRole('link', { name: 'WhatsApp' })).toHaveAttribute(
     'href',
     expect.stringContaining('https://wa.me/5585900000000?text='),

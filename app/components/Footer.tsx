@@ -1,5 +1,6 @@
 import { content } from '~/content/site'
 
+import { Crn } from './Crn'
 import { Logo } from './Logo'
 import { WhatsappButton } from './WhatsappButton'
 
@@ -26,11 +27,11 @@ function InstagramIcon(): React.ReactElement {
 
 /** The small print: her registration, then who built the site and with what help. */
 function Legal({ year }: FooterProps): React.ReactElement {
-  const { name, role, crn, footer } = content
+  const { name, role, footer } = content
   return (
     <div className="footer__legal">
       <p>
-        © {year} {name} • {role} {crn}. {footer.rights}
+        © {year} {name} • {role} <Crn />. {footer.rights}
       </p>
       <p>
         {footer.developer.credit}{' '}
@@ -49,14 +50,14 @@ function Legal({ year }: FooterProps): React.ReactElement {
 }
 
 export function Footer({ year }: FooterProps): React.ReactElement {
-  const { role, crn, instagram, footer } = content
+  const { instagram, footer } = content
   return (
     <footer className="footer">
       <div className="container footer__inner">
         <div>
           <Logo variant="light" />
           <p className="footer__role">
-            {role} • {crn}
+            <Crn />
           </p>
         </div>
         <div className="footer__contact">

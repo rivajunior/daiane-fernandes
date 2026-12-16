@@ -85,3 +85,7 @@ a {
 strong {
   font-weight: 500;
 }
+
+.crn {
+  white-space: nowrap;
+}

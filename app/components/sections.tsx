@@ -7,6 +7,7 @@ import { OnlineCallArt } from './art/OnlineCallArt'
 import { PlateArt } from './art/PlateArt'
 import { StemsArt } from './art/StemsArt'
 import { type PlantStage, StepPlant } from './art/StepPlant'
+import { Crn } from './Crn'
 import { WhatsappButton } from './WhatsappButton'
 
 interface Photo {
@@ -41,13 +42,15 @@ function Sources({ photo }: { photo: Photo }): React.ReactElement {
 }
 
 export function Hero(): React.ReactElement {
-  const { hero } = content
+  const { hero, role } = content
   return (
     <section className="hero has-leaves" id="inicio" aria-labelledby="hero-title">
       <Leaves scene="hero" />
       <div className="container hero__inner">
         <div className="hero__copy">
-          <p className="eyebrow">{hero.eyebrow}</p>
+          <p className="eyebrow">
+            {role} • <Crn /> • {hero.eyebrowDetail}
+          </p>
           <h1 id="hero-title">{hero.title}</h1>
           <p className="lead">{hero.subtitle}</p>
           <a className="button" href="#contato">

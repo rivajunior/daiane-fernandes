@@ -21,7 +21,9 @@ test('hero button scrolls to the closing section', () => {
     'href',
     '#contato',
   )
-  expect(screen.getByText('Nutricionista • CRN-11 20771 • atendimento online')).toBeInTheDocument()
+  const crn = screen.getByText('CRN-11 20771')
+  expect(crn).toHaveClass('crn')
+  expect(crn.parentElement).toHaveTextContent('Nutricionista • CRN-11 20771 • atendimento online')
   expect(
     screen.getByText('Orientações que respeitam sua rotina e suas escolhas.'),
   ).toBeInTheDocument()
