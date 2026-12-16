@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "react-router dev",
-    "typecheck": "react-router typegen && tsc -b",
+    "typecheck": "react-router typegen && tsrs -b",
     "preview": "vp run build && vp preview",
     "test": "vp test run",
     "test:all": "vpr test && vpr test:e2e",
@@ -35,7 +35,7 @@
     "eslint-plugin-playwright": "^2.12.3",
     "jsdom": "^31.3.0",
     "sharp": "^0.35.6",
-    "typescript": "^7.0.2",
+    "tsrs": "7.1.0-rc.5",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   },
