@@ -101,14 +101,6 @@ const rules: Rules = {
   'require-await': 'off',
 }
 
-// The plugin's recommended rules, with its warnings raised to errors.
-const playwrightRules: Rules = Object.fromEntries(
-  Object.entries(playwright.configs['flat/recommended'].rules ?? {}).map(([name, level]) => [
-    name,
-    level === 'off' ? 'off' : 'error',
-  ]),
-)
-
 export const lintConfig: LintConfig = {
   env: {
     builtin: true,
@@ -164,7 +156,7 @@ export const lintConfig: LintConfig = {
       files: ['e2e/**'],
       jsPlugins: ['eslint-plugin-playwright'],
       rules: {
-        ...playwrightRules,
+        ...playwright.configs['flat/recommended'].rules,
         // Helpers that assert on a test's behalf.
         'playwright/expect-expect': ['error', { assertFunctionNames: ['expectBelowHeader'] }],
       },
@@ -179,5 +171,11 @@ export const lintConfig: LintConfig = {
       },
     },
   ],
-  options: { typeAware: true, typeCheck: true },
+  options: {
+    typeAware: true,
+    typeCheck: true,
+    // Some of the plugins' own rules only warn, so this is what makes them fail the check.
+    denyWarnings: true,
+    reportUnusedDisableDirectives: 'error',
+  },
 }
