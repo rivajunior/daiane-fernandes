@@ -1,8 +1,9 @@
 // Serves the build with on-the-fly brotli, its `_headers` and its 404 page, approximating the
 // Cloudflare edge so the browser tests and Lighthouse CI see what visitors get. Not used in production.
-// It reads the subset of `_headers` this project uses: exact paths and trailing `*` patterns, one rule
-// per path. Cloudflare also joins repeated headers, allows comments and `!` removals, and does not
-// serve `_headers` itself; add those here before relying on them.
+// It reads the subset of `_headers` this project uses: exact paths, trailing `*` patterns and
+// `https://` patterns with `:name` placeholders in the host, one rule per pattern, and `#` comments.
+// Cloudflare also joins repeated headers, allows `!` removals, and does not serve `_headers` itself;
+// add those here before relying on them.
 import { readFileSync, existsSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { extname, join, normalize } from 'node:path'
@@ -26,12 +27,24 @@ const types: Record<string, string> = {
 }
 const compressible = new Set(['.html', '.js', '.css', '.txt', '.xml'])
 
-function parseHeaders(path: string): Record<string, string> {
+// Whether a rule for another host, such as the preview's, covers this request.
+function matchesUrl(pattern: string, url: string): boolean {
+  const source = pattern
+    .replaceAll(/[.+?^${}()|[\]\\]/gu, '\\$&')
+    .replaceAll(/:[a-z]+/giu, '[^./]+')
+    .replaceAll('*', '.*')
+  return new RegExp(`^${source}$`, 'u').test(url)
+}
+
+function parseHeaders(host: string, path: string): Record<string, string> {
   const rules = new Map<string, Record<string, string>>()
   let current = ''
   const file = join(root, '_headers')
   for (const line of existsSync(file) ? readFileSync(file, 'utf8').split('\n') : []) {
-    if (line.startsWith('/')) {
+    if (line.startsWith('#')) {
+      continue
+    }
+    if (line.startsWith('/') || line.startsWith('https://')) {
       current = line.trim()
       rules.set(current, {})
     } else if (line.trim() && current) {
@@ -44,7 +57,10 @@ function parseHeaders(path: string): Record<string, string> {
   }
   const matched: Record<string, string> = { ...rules.get('/*') }
   for (const [pattern, headers] of rules) {
-    if (pattern !== '/*' && path.startsWith(pattern.replace('*', ''))) {
+    const covers = pattern.startsWith('/')
+      ? path.startsWith(pattern.replace('*', ''))
+      : matchesUrl(pattern, `https://${host}${path}`)
+    if (pattern !== '/*' && covers) {
       Object.assign(matched, headers)
     }
   }
@@ -86,7 +102,7 @@ createServer((request, response) => {
   }
   const headers: Record<string, string> = {
     'content-type': types[extension] ?? 'application/octet-stream',
-    ...parseHeaders(url.pathname),
+    ...parseHeaders(request.headers.host ?? '', url.pathname),
   }
   if (compressible.has(extension) && String(request.headers['accept-encoding']).includes('br')) {
     body =

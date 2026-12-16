@@ -102,13 +102,14 @@ const { hero, role } = content
     border-radius: 999px 999px var(--radius-card) var(--radius-card);
   }
 
-  /* Blur-up: a 172-byte placeholder shows only while the sharp photo is still downloading. */
+  /* Blur-up: a 172-byte placeholder shows while the sharp photo is still downloading. The build
+     writes a file this small into the CSS, so it needs no request of its own. */
   .hero__figure :global(picture) {
     position: relative;
     display: block;
     aspect-ratio: 4 / 5;
     border-radius: 999px 999px var(--radius-card) var(--radius-card);
-    background: var(--color-sage) url('/images/daiane-hero-blur.webp') center / cover no-repeat;
+    background: var(--color-sage) url('../../assets/photos/hero-blur.webp') center / cover no-repeat;
   }
 
   @media (min-width: 48rem) {

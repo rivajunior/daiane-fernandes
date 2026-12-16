@@ -51,6 +51,7 @@ In the Cloudflare dashboard, Web Analytics needs a site entry whose hostname mat
 
 `public/_headers` is copied into `dist/` and applies to every file, the 404 page included:
 
+- `X-Robots-Tag: noindex` on `workers.dev` addresses only, so the preview stays out of search results. A custom domain does not get it.
 - Security headers on every path (`frame-ancestors 'none'` as a header, HSTS, `nosniff`, `X-Frame-Options`, `Cross-Origin-Opener-Policy`, `Referrer-Policy`, `Permissions-Policy`). The rest of the Content Security Policy is a meta tag in each page; see [design.md](design.md#security-policy).
 - `/_astro/*` (hashed scripts, images and fonts): one year, `immutable`.
 - `/images/*`: one year. Rename a file when it changes.

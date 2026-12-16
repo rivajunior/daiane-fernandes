@@ -66,3 +66,22 @@ test('crawlers are pointed at a sitemap that lists only the home page', async ({
   const pages = await (await request.get('/sitemap-0.xml')).text()
   expect(pages.match(/<loc>[^<]*<\/loc>/gu)).toEqual(['<loc>https://daianefernandes.ntr.br/</loc>'])
 })
+
+test('only the workers.dev preview asks search engines to stay away', async ({ request }) => {
+  const preview = await request.get('/', {
+    headers: { host: 'daiane-fernandes-astro.daiane-fernandes.workers.dev' },
+  })
+
+  expect(preview.headers()['x-robots-tag']).toBe('noindex')
+  expect(preview.headers()['x-frame-options']).toBe('DENY')
+  expect((await request.get('/')).headers()['x-robots-tag']).toBeUndefined()
+})
+
+test('the photo placeholder comes with the page, not as another request', async ({ page }) => {
+  await page.goto('/')
+
+  await expect(page.locator('.hero__figure picture')).toHaveCSS(
+    'background-image',
+    /^url\("data:image\/webp;base64,/u,
+  )
+})
