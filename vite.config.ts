@@ -20,7 +20,6 @@ export default defineConfig({
     semi: false,
     singleQuote: true,
     sortImports: true,
-    astro: true,
   },
   lint: lintConfig,
 })

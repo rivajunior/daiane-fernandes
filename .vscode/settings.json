@@ -17,7 +17,7 @@
   "js/ts.experimental.useTsgo": true,
   "js/ts.tsdk.path": "./node_modules/tsrs/tsdk",
   "[astro]": {
-    "editor.defaultFormatter": "astro-build.astro-vscode"
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[javascriptreact]": {
     "editor.defaultFormatter": "oxc.oxc-vscode"
