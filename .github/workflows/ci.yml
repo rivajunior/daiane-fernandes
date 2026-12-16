@@ -16,7 +16,7 @@ jobs:
       PNPM_CONFIG_VIRTUAL_STORE_TYPE: project
     steps:
       - uses: actions/checkout@v7
-      - uses: voidzero-dev/setup-vp@v1.22.0
+      - uses: voidzero-dev/setup-vp@v1.23.1
         with:
           node-version-file: .node-version
           cache: true
