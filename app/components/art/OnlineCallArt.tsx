@@ -14,13 +14,12 @@ export function OnlineCallArt(): React.ReactElement {
       <rect className="art__paper" x="58" y="28" width="104" height="76" rx="6" />
       <rect x="64" y="34" width="92" height="64" rx="2" />
       <path d="M58 104l-12 12h128l-12-12M46 116v3c0 3 2 5 5 5h118c3 0 5-2 5-5v-3M98 111h24" />
-      {/* The person on the call, and the call buttons. */}
-      <path d="M97 71c-5-3-1-9-1-18 0-10 6-15 14-15s14 5 14 15c0 9 4 15-1 18" />
-      <circle cx="110" cy="55" r="9" />
-      <path d="M89 85c1-9 9-13 17-14l4 4 4-4c8 1 16 5 17 14" />
-      <circle cx="99" cy="91.5" r="3" />
-      <circle cx="110" cy="91.5" r="3" />
-      <circle className="art__dot" cx="121" cy="91.5" r="4" />
+      {/* The person on the call. */}
+      <g transform="translate(0 4.5)">
+        <path d="M97 71c-5-3-1-9-1-18 0-10 6-15 14-15s14 5 14 15c0 9 4 15-1 18" />
+        <circle cx="110" cy="55" r="9" />
+        <path d="M89 85c1-9 9-13 17-14l4 4 4-4c8 1 16 5 17 14" />
+      </g>
       {/* The mug. */}
       <path d="M18 104h20v13c0 4-3 7-7 7h-6c-4 0-7-3-7-7zM38 108c8 0 8 10 0 10M24 96c-3-4 3-6 0-10M32 96c-3-4 3-6 0-10" />
       {/* The plant. */}
