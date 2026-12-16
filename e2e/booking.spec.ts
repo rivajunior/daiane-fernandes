@@ -38,12 +38,16 @@ async function fillOf(page: Page) {
 }
 
 for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+  // With motion allowed, a phone's hero button turns into the bottom one rather than replacing it,
+  // which handoff.spec.ts follows.
+  const replaced = reducedMotion === 'reduce' ? IN_PAGE : IN_PAGE.slice(1)
+
   test(`on a phone with motion set to ${reducedMotion} only one booking button shows at a time`, async ({
     page,
   }) => {
     await open(page, 412, reducedMotion)
     const bar = page.locator('.mobile-cta')
-    for (const selector of IN_PAGE) {
+    for (const selector of replaced) {
       await center(page, ELSEWHERE)
       await expect(bar, `away from ${selector}`).toBeVisible()
       await center(page, selector)

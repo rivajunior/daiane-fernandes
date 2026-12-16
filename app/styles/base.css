@@ -9,6 +9,12 @@ html {
   scroll-padding-top: var(--header-height-stuck);
 }
 
+/* The header's own links sit inside that room, so a browser would take a focused one for hidden
+   and scroll the page, which cannot move a stuck header. This cancels the room for them. */
+.site-header a {
+  scroll-margin-top: calc(-1 * var(--header-height-stuck));
+}
+
 /* Movement is opted into where it is declared, here and in the other sheets, so nothing has to
    be overridden for people who ask for less of it. */
 @media (prefers-reduced-motion: no-preference) {

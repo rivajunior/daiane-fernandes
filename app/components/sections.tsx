@@ -53,9 +53,11 @@ export function Hero(): React.ReactElement {
           </p>
           <h1 id="hero-title">{hero.title}</h1>
           <p className="lead">{hero.subtitle}</p>
-          <a className="button" href="#contato">
-            {hero.cta}
-          </a>
+          <div className="booking-slot">
+            <a className="button" href="#contato">
+              {hero.cta}
+            </a>
+          </div>
           <p className="hero__note">{hero.note}</p>
         </div>
         <div className="hero__stage">
@@ -261,7 +263,9 @@ export function ClosingCta(): React.ReactElement {
         <div className="closing__art">
           <StemsArt />
         </div>
-        <WhatsappButton section="closing">{closing.cta}</WhatsappButton>
+        <div className="booking-slot">
+          <WhatsappButton section="closing">{closing.cta}</WhatsappButton>
+        </div>
         <p className="closing__line">{closing.line}</p>
       </div>
     </section>

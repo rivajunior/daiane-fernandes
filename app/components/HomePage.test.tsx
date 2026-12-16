@@ -58,9 +58,17 @@ test('the menu and in-page links all lead to a section', () => {
     ['Avaliações', '#avaliacoes'],
     ['Dúvidas', '#duvidas'],
   ])
-  for (const link of container.querySelectorAll('a[href^="#"]')) {
+  // "#top" is the one anchor with no element: browsers take it as the start of the page.
+  for (const link of container.querySelectorAll('a[href^="#"]:not([href="#top"])')) {
     expect(container.querySelector(link.getAttribute('href')!)).not.toBeNull()
   }
+})
+
+test('the header and footer logos lead back to the top of the page', () => {
+  render(<HomePage {...props} />)
+  const logos = screen.getAllByRole('link', { name: 'Daiane Fernandes, Nutricionista' })
+
+  expect(logos.map((link) => link.getAttribute('href'))).toEqual(['#top', '#top'])
 })
 
 test('the only contact text is the Instagram handle, and the old title is gone', () => {
@@ -81,7 +89,7 @@ test('footer shows her registration, services and the year from the loader', () 
   const [role, legal] = footer.getAllByText('CRN-11 20771')
   expect(role).toHaveClass('crn')
   expect(legal).toHaveClass('crn')
-  expect(role?.parentElement).toHaveTextContent('Nutricionista • CRN-11 20771')
+  expect(role?.parentElement?.textContent).toBe('CRN-11 20771')
   expect(footer.getByText('Atendimento nutricional online')).toBeInTheDocument()
   expect(legal?.parentElement).toHaveTextContent(
     '© 2031 Daiane Fernandes • Nutricionista CRN-11 20771. Todos os direitos reservados.',

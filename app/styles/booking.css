@@ -194,33 +194,120 @@
   }
 }
 
-/* On a phone the floating button and the hero and closing buttons are the same size, so they can
-   become one another. Opening the page, the hero button is the one on show. Scrolling away, the
-   floating button fades in on top of it, peels off and settles at the bottom. Scrolling toward the
-   closing button, it rises to meet it and fades out into it. Backwards, the same. The page's own
-   buttons never move, so each keeps its own wording, and carry the same shadow so the floating
-   button's lift is the page's too. The closing button is the last one on the page, so the floating
-   button does not peel off it: once it has left at the top, the floating button fades back in at
-   the bottom, where it can never stop half-way over the footer. Below 23rem the hero text no longer
-   fits on one line, so the buttons would differ in height: those screens, and reduced motion, keep
-   the plain swap above. */
+/* On a phone there only ever looks to be one booking button. The hero and closing buttons are the
+   floating button's size, so they can be one another. Opening the page, the hero button is the one
+   on show. On the first scroll a stand-in that looks and leads the same takes its exact place,
+   leaving a dashed outline behind, and glides to the bottom, turning into the floating button
+   halfway. Scrolling back reverses it. The closing button is never flown to: it replaces the
+   floating button when it reaches it, so the page can end anywhere and nothing is caught in flight.
+   The page's own buttons are clipped away rather than hidden, so they stay within reach of a
+   keyboard and a screen reader. Below 23rem the hero text no longer fits on one line, so the buttons
+   would differ in height: those screens, and reduced motion, keep the plain swap above. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) and (min-width: 23rem) and (max-width: 47.99rem) {
     :root {
       --bar-height: 3.3rem;
       /* From the bottom of the screen to the top of the floating button. */
       --bar-lift: calc(var(--space-4) + env(safe-area-inset-bottom) + var(--bar-height));
-      /* How far the floating button travels up while it follows a button that started at its top. */
+      /* How far the hero button can travel up from the floating button's place. */
       --dock-travel: calc(
         100dvh - var(--space-4) - env(safe-area-inset-bottom) - var(--header-height-stuck)
       );
-      /* The same for a button that starts at the bottom edge of the screen. */
-      --dock-reach: calc(100dvh - var(--header-height-stuck) + var(--bar-height));
     }
 
     body {
       timeline-scope:
         --book-hero, --book-process, --book-online, --book-closing, --dock-hero, --dock-closing;
+    }
+
+    /* 1 once the page has scrolled at all, and 1 while the hero button is above the floating
+       button's place. */
+    @property --scrolled {
+      syntax: '<number>';
+      inherits: true;
+      initial-value: 0;
+    }
+
+    @property --above {
+      syntax: '<number>';
+      inherits: true;
+      initial-value: 0;
+    }
+
+    /* How far the hero button has gone up the screen, and how far the one that left it has dropped
+       back down. */
+    @property --follow {
+      syntax: '<number>';
+      inherits: false;
+      initial-value: 0;
+    }
+
+    @property --drop {
+      syntax: '<number>';
+      inherits: false;
+      initial-value: 0;
+    }
+
+    /* 1 once the drop is half done. */
+    @property --half {
+      syntax: '<number>';
+      inherits: true;
+      initial-value: 0;
+    }
+
+    /* The switches step from 0 to 1. A ramp, however short, is a place a phone can rest, between
+       two pixels, with a button drawn half clipped. */
+    @keyframes to-half {
+      to {
+        --half: 1;
+      }
+    }
+
+    @keyframes to-scrolled {
+      to {
+        --scrolled: 1;
+      }
+    }
+
+    @keyframes to-above {
+      to {
+        --above: 1;
+      }
+    }
+
+    @keyframes to-follow {
+      to {
+        --follow: 1;
+      }
+    }
+
+    @keyframes to-drop {
+      to {
+        --drop: 1;
+      }
+    }
+
+    /* The empty place a button leaves or has yet to fill. */
+    .booking-slot {
+      position: relative;
+    }
+
+    .booking-slot::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px dashed var(--color-sage);
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .booking-slot > .button {
+      position: relative;
+    }
+
+    /* Shrinking under a finger would uncover the outline. */
+    .booking-slot > .button:active {
+      transform: none;
     }
 
     .hero__copy .button,
@@ -248,129 +335,173 @@
         var(--header-height-stuck) var(--bar-lift);
     }
 
-    /* Closing: the pass starts when the button's top meets the bottom edge of the screen. */
+    /* Closing: the same place. */
     .closing .button[data-section='closing'] {
       view-timeline:
         --book-closing block,
         --dock-closing block;
       view-timeline-inset:
         var(--header-height-stuck) 5.5rem,
-        var(--header-height-stuck) 0px;
+        var(--header-height-stuck) var(--bar-lift);
+    }
+
+    /* The hero's button is on show while the page is at rest at the top. --rest is that, as 0 or 1:
+       each side works it out from the same two numbers. A clip reaching outwards keeps the
+       shadow; one of half the box leaves nothing to see or tap. */
+    .hero__copy .booking-slot,
+    .mobile-dock {
+      animation:
+        to-scrolled step-end both,
+        to-above step-end both;
+      animation-timeline: scroll(), --dock-hero;
+      animation-range:
+        0px 1px,
+        cover 0% cover 0.1%;
+    }
+
+    .hero__copy .button {
+      --rest: calc((1 - var(--scrolled)) * var(--above));
+
+      clip-path: inset(calc((1 - var(--rest)) * (50% + 100px) - 100px));
+    }
+
+    .mobile-dock {
+      --rest: calc((1 - var(--scrolled)) * var(--above));
+
+      display: grid;
+      translate: 0 calc(var(--dock-travel) * var(--follow) * (var(--drop) - 1));
+      clip-path: inset(calc(var(--rest) * (50% + 100px) - 100px));
+      animation:
+        to-scrolled step-end both,
+        to-above step-end both,
+        to-follow linear both,
+        to-drop linear both,
+        to-half step-end both;
+      animation-timeline: scroll(), --dock-hero, --dock-hero, scroll(), scroll();
+      animation-range:
+        0px 1px,
+        cover 0% cover 0.1%,
+        cover,
+        0px 12rem,
+        0px 6rem;
+    }
+
+    .mobile-dock > * {
+      grid-area: 1 / 1;
+    }
+
+    /* The stand-in until halfway down, the booking button from there. */
+    .mobile-stand-in {
+      display: flex;
+      justify-content: center;
+      min-height: var(--bar-height);
+      padding-inline: var(--space-4);
+      box-shadow: var(--float-shadow);
+      clip-path: inset(calc(var(--half) * (50% + 100px) - 100px));
+      pointer-events: auto;
     }
 
     .mobile-cta {
-      animation-name: step-back-bottom, dock-hero, dock-closing;
-      animation-timeline: --book-online, --dock-hero, --dock-closing;
+      clip-path: inset(calc((1 - var(--half)) * (50% + 100px) - 100px));
+      animation-name: step-back-bottom, hand-to-closing;
+      animation-timeline: --book-online, --dock-closing;
       animation-range:
         cover -30% cover 105%,
-        cover,
-        cover 0% cover 103%;
+        cover 0% exit 50%;
     }
 
-    @keyframes dock-hero {
-      0% {
-        translate: 0 0;
-        opacity: 1;
-        box-shadow: var(--float-shadow);
-      }
+    /* A focused button is shown where it is, and is the only one while it is on screen: the floating
+       button falls back to the plain swap with it, and returns once it has been scrolled away. */
+    .hero__copy .button:focus-visible {
+      clip-path: none;
+    }
 
-      6% {
-        translate: 0 calc(var(--dock-travel) * -0.06);
-        opacity: 0;
-        visibility: hidden;
-      }
+    body:has(.booking-slot > .button:focus-visible) .mobile-dock {
+      --half: 1;
 
-      55% {
-        translate: 0 calc(var(--dock-travel) * -0.55);
-        opacity: 0;
-        visibility: hidden;
-      }
+      translate: none;
+      clip-path: none;
+      animation: none;
+    }
 
-      60.625% {
-        translate: 0 calc(var(--dock-travel) * -0.5694);
-      }
+    body:has(.hero__copy .button:focus-visible) .mobile-cta,
+    body:has(.closing .button:focus-visible) .mobile-cta {
+      clip-path: none;
+      animation: step-back-bottom linear;
+      animation-range: cover -30% cover 105%;
+    }
 
-      66.25% {
-        translate: 0 calc(var(--dock-travel) * -0.5273);
-      }
+    body:has(.hero__copy .button:focus-visible) .mobile-cta {
+      animation-timeline: --book-hero;
+    }
 
-      71.875% {
-        translate: 0 calc(var(--dock-travel) * -0.4419);
-        opacity: 1;
-      }
+    body:has(.closing .button:focus-visible) .mobile-cta {
+      animation-timeline: --book-closing;
+    }
 
-      77.5% {
-        translate: 0 calc(var(--dock-travel) * -0.3313);
-        box-shadow: var(--float-shadow-lifted);
-      }
+    .mobile-dock:has(.mobile-cta:focus-visible) {
+      --half: 1;
 
-      83.125% {
-        translate: 0 calc(var(--dock-travel) * -0.2136);
-      }
+      translate: none;
+      clip-path: none;
+      animation: none;
+    }
 
-      88.75% {
-        translate: 0 calc(var(--dock-travel) * -0.107);
-      }
+    .mobile-cta:focus-visible {
+      clip-path: none;
+    }
 
-      94.375% {
-        translate: 0 calc(var(--dock-travel) * -0.0298);
-      }
+    /* 1 once the closing button has come up to the floating button's place. */
+    @property --arrived {
+      syntax: '<number>';
+      inherits: true;
+      initial-value: 0;
+    }
 
-      100% {
-        translate: 0 0;
-        box-shadow: var(--float-shadow);
+    @keyframes to-arrived {
+      to {
+        --arrived: 1;
       }
     }
 
-    @keyframes dock-closing {
-      0% {
-        translate: 0 0;
-        opacity: 1;
-        box-shadow: var(--float-shadow);
-      }
-      3.6408% {
-        translate: 0 calc(var(--bar-lift) * 0.043 - var(--dock-reach) * 0.0088);
-      }
-      7.2815% {
-        translate: 0 calc(var(--bar-lift) * 0.1562 - var(--dock-reach) * 0.0328);
-      }
-      10.9224% {
-        translate: 0 calc(var(--bar-lift) * 0.3164 - var(--dock-reach) * 0.0686);
-      }
-      14.5631% {
-        translate: 0 calc(var(--bar-lift) * 0.5 - var(--dock-reach) * 0.1125);
-        box-shadow: var(--float-shadow-lifted);
-      }
-      18.2039% {
-        translate: 0 calc(var(--bar-lift) * 0.6836 - var(--dock-reach) * 0.1611);
-      }
-      21.8446% {
-        translate: 0 calc(var(--bar-lift) * 0.8438 - var(--dock-reach) * 0.2109);
-        opacity: 1;
-      }
-      25.4855% {
-        translate: 0 calc(var(--bar-lift) * 0.957 - var(--dock-reach) * 0.2584);
-      }
-      29.1262% {
-        translate: 0 calc(var(--bar-lift) * 1 - var(--dock-reach) * 0.3);
-        opacity: 0;
-        visibility: hidden;
-        box-shadow: var(--float-shadow);
-      }
-      94.1747% {
-        translate: 0 calc(var(--bar-lift) - var(--dock-reach) * 0.97);
-        opacity: 0;
-        visibility: hidden;
-      }
-      97.0874% {
-        translate: 0 0;
-        opacity: 0;
-        visibility: hidden;
-      }
+    /* 1 once the closing button is half under the header, when the floating one takes over again. */
+    @property --left {
+      syntax: '<number>';
+      inherits: true;
+      initial-value: 0;
+    }
 
-      100% {
-        translate: 0 0;
-        opacity: 1;
+    @keyframes to-left {
+      to {
+        --left: 1;
+      }
+    }
+
+    .closing .booking-slot {
+      animation:
+        to-arrived step-end both,
+        to-left step-end both;
+      animation-timeline: --dock-closing, --dock-closing;
+      animation-range:
+        cover 0% cover 0.1%,
+        exit 50% exit 50.1%;
+    }
+
+    .closing .button {
+      clip-path: inset(calc((1 - var(--arrived) * (1 - var(--left))) * (50% + 100px) - 100px));
+    }
+
+    .closing .button:focus-visible {
+      clip-path: none;
+    }
+
+    /* Gone while the closing button is there, and back once that is half under the header. In one
+       step, as the page can end at that very point. */
+    @keyframes hand-to-closing {
+      from,
+      to {
+        opacity: 0;
+        visibility: hidden;
       }
     }
   }

@@ -140,6 +140,8 @@ for (const width of [320, 412]) {
 
     await expect(page.locator('.site-nav')).toBeHidden()
     await expect(page.locator('.header-cta')).toBeHidden()
+    // At the top the hero button holds its place.
+    await scrollBy(page, 400)
     await expect(page.locator('.mobile-cta')).toBeInViewport({ ratio: 1 })
   })
 }
@@ -149,4 +151,77 @@ test('reduced motion keeps the header heights with the menu in place', async ({ 
   expect((await box(page, '.site-header')).height).toBeCloseTo(92, 0)
   await scrollBy(page, 200)
   expect((await box(page, '.site-header')).height).toBeLessThanOrEqual(57)
+})
+
+// Whether a click at this point of the screen would follow the header logo's link.
+async function hitsLogoLink(page: Page, x: number, y: number) {
+  return page.evaluate(
+    `Boolean(document.elementFromPoint(${x}, ${y})?.closest('.site-header .logo-link'))`,
+  )
+}
+
+for (const width of [320, 1280]) {
+  test(`at ${width}px either logo leads back to the very top`, async ({ page }) => {
+    await open(page, width, 'reduce')
+
+    for (const logo of ['.site-header .logo-link', '.footer .logo-link']) {
+      await page.evaluate('window.scrollTo(0, document.documentElement.scrollHeight)')
+      // Near the corner, which both the full and the compact logo cover.
+      await page.locator(logo).click({ position: { x: 20, y: 10 } })
+      await expect.poll(async () => page.evaluate('window.scrollY')).toBe(0)
+    }
+  })
+
+  test(`at ${width}px the compact logo is clickable where it is drawn, and no lower`, async ({
+    page,
+  }) => {
+    await open(page, width, 'no-preference')
+    await scrollBy(page, 400)
+    const { header, monogram, fernandes } = await logoParts(page)
+    const nameY = fernandes.y + fernandes.height / 2
+
+    expect(await hitsLogoLink(page, monogram.x + 4, nameY), 'monogram').toBe(true)
+    expect(await hitsLogoLink(page, fernandes.x + fernandes.width - 4, nameY), 'name').toBe(true)
+    expect(
+      await hitsLogoLink(page, monogram.x + 4, header.y + header.height + 4),
+      'below the header',
+    ).toBe(false)
+  })
+}
+
+// The header's controls are always on screen, so moving to one by keyboard has nothing to scroll to.
+for (const width of [320, 768, 1280]) {
+  test(`at ${width}px tabbing into the header leaves the page where it is`, async ({ page }) => {
+    await open(page, width, 'reduce')
+    await page.evaluate('window.scrollTo(0, 1500)')
+    // The skip link comes just before the header.
+    await page.evaluate('document.querySelector(".skip-link").focus({ preventScroll: true })')
+    const controls = await page.locator('.site-header a:visible').all()
+    expect(controls.length).toBeGreaterThan(0)
+
+    for (const control of controls) {
+      await page.keyboard.press('Tab')
+      await expect(control).toBeFocused()
+      expect(await page.evaluate('window.scrollY')).toBe(1500)
+    }
+  })
+}
+
+test('pressing the compact logo lights up what is drawn, not the full logo box', async ({
+  page,
+}) => {
+  await open(page, 412, 'reduce')
+  await scrollBy(page, 400)
+  const link = page.locator('.site-header .logo-link')
+  // The browser's own highlight covers the link's layout box, which stays the full logo's size.
+  await expect(link).toHaveCSS('-webkit-tap-highlight-color', 'rgba(0, 0, 0, 0)')
+
+  const tint = async () =>
+    page.evaluate<string>(
+      "getComputedStyle(document.querySelector('.site-header .logo-link'), '::after').backgroundColor",
+    )
+  expect(await tint()).toBe('rgba(0, 0, 0, 0)')
+  await link.hover({ position: { x: 20, y: 10 } })
+  await page.mouse.down()
+  expect(await tint()).not.toBe('rgba(0, 0, 0, 0)')
 })

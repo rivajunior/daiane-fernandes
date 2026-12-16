@@ -5,6 +5,18 @@
   overflow: visible;
 }
 
+.logo-link {
+  position: relative;
+  display: block;
+  width: fit-content;
+}
+
+/* The footer marks its links with the plant from the drawings, which the logo already carries. */
+.footer .logo-link::before,
+.footer .logo-link::after {
+  display: none;
+}
+
 /* The artwork's two greens. The pieces take them as currentColor, so they can be swapped here. */
 .logo__monogram {
   color: #3f6453;

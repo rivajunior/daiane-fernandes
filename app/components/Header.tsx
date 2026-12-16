@@ -1,6 +1,6 @@
 import { content } from '~/content/site'
 
-import { Logo } from './Logo'
+import { LogoLink } from './Logo'
 import { WhatsappButton } from './WhatsappButton'
 
 export function Header(): React.ReactElement {
@@ -8,7 +8,7 @@ export function Header(): React.ReactElement {
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <Logo />
+        <LogoLink />
         <nav className="site-nav" aria-label={header.menuLabel}>
           <ul>
             {header.links.map((link) => (
@@ -26,14 +26,22 @@ export function Header(): React.ReactElement {
   )
 }
 
-/** The booking button that stays at the bottom of narrow screens. */
+/**
+ * The booking button that stays at the bottom of narrow screens. The stand-in is what the hero button
+ * turns into on its way down: it looks and leads the same, and only the eye needs it.
+ */
 export function MobileCta(): React.ReactElement {
   const { cta } = content.header
   return (
     <aside className="mobile-bar" aria-label={cta}>
-      <WhatsappButton section="mobile-bar" className="button mobile-cta">
-        {cta}
-      </WhatsappButton>
+      <div className="mobile-dock">
+        <WhatsappButton section="mobile-bar" className="button mobile-cta">
+          {cta}
+        </WhatsappButton>
+        <a className="button mobile-stand-in" href="#contato" tabIndex={-1} aria-hidden="true">
+          {content.hero.cta}
+        </a>
+      </div>
     </aside>
   )
 }

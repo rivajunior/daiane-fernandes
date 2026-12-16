@@ -40,3 +40,14 @@ export function Logo({ variant = 'dark' }: LogoProps): React.ReactElement {
     </svg>
   )
 }
+
+/** The logo as the way back to the start of the page. */
+export function LogoLink(props: LogoProps): React.ReactElement {
+  // Browsers take "#top" as the very top. The hero's own anchor would stop short of it, by the room
+  // the page keeps for the sticky header.
+  return (
+    <a className="logo-link" href="#top">
+      <Logo {...props} />
+    </a>
+  )
+}

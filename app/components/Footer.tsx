@@ -1,7 +1,7 @@
 import { content } from '~/content/site'
 
 import { Crn } from './Crn'
-import { Logo } from './Logo'
+import { LogoLink } from './Logo'
 import { WhatsappButton } from './WhatsappButton'
 
 interface FooterProps {
@@ -55,7 +55,7 @@ export function Footer({ year }: FooterProps): React.ReactElement {
     <footer className="footer">
       <div className="container footer__inner">
         <div>
-          <Logo variant="light" />
+          <LogoLink variant="light" />
           <p className="footer__role">
             <Crn />
           </p>
