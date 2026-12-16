@@ -2,12 +2,18 @@
 import { content } from '../content/site.ts'
 import WhatsappButton from './WhatsappButton.astro'
 
-// The booking button that stays at the bottom of narrow screens.
+// The booking button that stays at the bottom of narrow screens. The stand-in is what the hero button
+// turns into on its way down: it looks and leads the same, and only the eye needs it.
 const { cta } = content.header
 ---
 
 <aside class="mobile-bar" aria-label={cta}>
-  <WhatsappButton section="mobile-bar" classes="button mobile-cta">
-    {cta}
-  </WhatsappButton>
+  <div class="mobile-dock">
+    <WhatsappButton section="mobile-bar" classes="button mobile-cta">
+      {cta}
+    </WhatsappButton>
+    <a class="button mobile-stand-in" href="#contato" tabindex="-1" aria-hidden="true">
+      {content.hero.cta}
+    </a>
+  </div>
 </aside>

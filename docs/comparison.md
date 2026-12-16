@@ -1,6 +1,6 @@
 # Comparison with the React Router build
 
-The same page, built twice: `daiane-fernandes` (React Router 8, a Cloudflare Worker that serves prerendered files) and this repository (Astro 7, static files only). Everything below was measured on one machine, on the same day, from clean clones of both repositories: the original at its commit `aea69d3`, this copy at `60b63c1`. Later commits change only documentation, a dependency override, a CI check and some unused configuration, so the built page is the same. Nothing here is an estimate.
+The same page, built twice: `daiane-fernandes` (React Router 8, a Cloudflare Worker that serves prerendered files) and this repository (Astro 7, static files only). Everything below was measured on one machine, on the same day, from clean clones of both repositories: the original at its commit `aea69d3`, this copy at `60b63c1`. Both repositories have changed since, and nothing here was measured again. Nothing here is an estimate.
 
 ## Summary
 

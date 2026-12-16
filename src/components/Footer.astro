@@ -1,6 +1,7 @@
 ---
 import { content } from '../content/site.ts'
-import Logo from './Logo.astro'
+import Crn from './Crn.astro'
+import LogoLink from './LogoLink.astro'
 import WhatsappButton from './WhatsappButton.astro'
 
 interface Props {
@@ -8,15 +9,15 @@ interface Props {
 }
 
 const { year } = Astro.props
-const { name, role, crn, instagram, footer } = content
+const { name, role, instagram, footer } = content
 ---
 
 <footer class="footer">
   <div class="container footer__inner">
     <div>
-      <Logo variant="light" />
+      <LogoLink variant="light" />
       <p class="footer__role">
-        {role} • {crn}
+        <Crn />
       </p>
     </div>
     <div class="footer__contact">
@@ -56,7 +57,7 @@ const { name, role, crn, instagram, footer } = content
     {/* The small print: her registration, then who built the site and with what help. */}
     <div class="footer__legal">
       <p>
-        © {year} {name} • {role} {crn}. {footer.rights}
+        © {year} {name} • {role} <Crn />. {footer.rights}
       </p>
       <p>
         {footer.developer.credit}{' '}

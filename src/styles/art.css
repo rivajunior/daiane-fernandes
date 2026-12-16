@@ -22,11 +22,6 @@ svg.art {
   fill: var(--color-cream);
 }
 
-.art__dot {
-  fill: var(--color-sage);
-  stroke: none;
-}
-
 /* Sections with loose leaves (leaves.css). `clip`, not `hidden`: `hidden` would make the section a
    scroller and the scroll-driven drift would stop. */
 .has-leaves {

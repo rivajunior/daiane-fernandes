@@ -36,7 +36,8 @@ export const content = {
     cta: 'Agendar consulta',
   },
   hero: {
-    eyebrow: `${role} • ${crn} • atendimento online`,
+    // Follows her role and registration number.
+    eyebrowDetail: 'atendimento online',
     title: 'Comer bem pode ser mais simples do que parece.',
     subtitle:
       'Acompanhamento nutricional para melhorar sua alimentação, cuidar da saúde e alcançar seus objetivos — com equilíbrio, flexibilidade e sem extremismos.',

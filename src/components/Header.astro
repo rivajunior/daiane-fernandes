@@ -1,6 +1,6 @@
 ---
 import { content } from '../content/site.ts'
-import Logo from './Logo.astro'
+import LogoLink from './LogoLink.astro'
 import WhatsappButton from './WhatsappButton.astro'
 
 const { header } = content
@@ -8,7 +8,7 @@ const { header } = content
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <Logo />
+    <LogoLink />
     <nav class="site-nav" aria-label={header.menuLabel}>
       <ul>
         {header.links.map((link) => (

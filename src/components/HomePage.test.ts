@@ -85,9 +85,16 @@ test('the menu and in-page links all lead to a section', () => {
     ['Avaliações', '#avaliacoes'],
     ['Dúvidas', '#duvidas'],
   ])
-  for (const link of body.querySelectorAll('a[href^="#"]')) {
+  // "#top" is the one anchor with no element: browsers take it as the start of the page.
+  for (const link of body.querySelectorAll('a[href^="#"]:not([href="#top"])')) {
     expect(body.querySelector(link.getAttribute('href')!)).not.toBeNull()
   }
+})
+
+test('the header and footer logos lead back to the top of the page', () => {
+  const logos = within(body).getAllByRole('link', { name: 'Daiane Fernandes, Nutricionista' })
+
+  expect(logos.map((link) => link.getAttribute('href'))).toEqual(['#top', '#top'])
 })
 
 test('the only contact text is the Instagram handle, and the old title is gone', () => {
@@ -110,11 +117,15 @@ test('footer shows her registration, services and the year it is given', async (
 
   expect(paragraphs).toEqual(
     expect.arrayContaining([
-      'Nutricionista • CRN-11 20771',
+      'CRN-11 20771',
       'Atendimento nutricional online',
       '© 2031 Daiane Fernandes • Nutricionista CRN-11 20771. Todos os direitos reservados.',
     ]),
   )
+  expect(Array.from(document.querySelectorAll('.crn'), flat)).toEqual([
+    'CRN-11 20771',
+    'CRN-11 20771',
+  ])
   expect(footer.getByRole('link', { name: 'WhatsApp' })).toHaveAttribute(
     'href',
     expect.stringContaining(`https://wa.me/${content.whatsappNumber}?text=`),

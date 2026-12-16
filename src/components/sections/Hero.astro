@@ -4,20 +4,25 @@ import { Picture } from 'astro:assets'
 import photo from '../../assets/photos/hero.jpg'
 import { content } from '../../content/site.ts'
 import Leaves from '../art/Leaves.astro'
+import Crn from '../Crn.astro'
 
-const { hero } = content
+const { hero, role } = content
 ---
 
 <section class="hero has-leaves" id="inicio" aria-labelledby="hero-title">
   <Leaves scene="hero" />
   <div class="container hero__inner">
     <div class="hero__copy">
-      <p class="eyebrow">{hero.eyebrow}</p>
+      <p class="eyebrow">
+        {role} • <Crn /> • {hero.eyebrowDetail}
+      </p>
       <h1 id="hero-title">{hero.title}</h1>
       <p class="lead">{hero.subtitle}</p>
-      <a class="button" href="#contato">
-        {hero.cta}
-      </a>
+      <div class="booking-slot">
+        <a class="button" href="#contato">
+          {hero.cta}
+        </a>
+      </div>
       <p class="hero__note">{hero.note}</p>
     </div>
     <div class="hero__stage">

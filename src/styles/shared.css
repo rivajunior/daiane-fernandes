@@ -219,6 +219,11 @@ h2 {
   z-index: 12;
 }
 
+/* Drawn only where the hero button travels (booking.css). */
+.mobile-stand-in {
+  display: none;
+}
+
 .mobile-cta {
   justify-content: center;
   width: 100%;

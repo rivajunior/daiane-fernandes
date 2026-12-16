@@ -279,7 +279,8 @@ test('hovering a menu link grows a stem without a leaf, and never a second line'
 test('keyboard focus grows the same stem as hovering', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await open(page, 1280)
-  // The skip link comes first, then the menu.
+  // The skip link comes first, then the logo, then the menu.
+  await page.keyboard.press('Tab')
   await page.keyboard.press('Tab')
   await page.keyboard.press('Tab')
   await expect(page.getByRole('link', { name: 'Sobre mim' })).toBeFocused()
