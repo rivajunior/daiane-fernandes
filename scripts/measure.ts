@@ -43,9 +43,7 @@ async function measure(url: string): Promise<void> {
   const html = await response!.text()
   // Scroll to the end, so that the lazy images load too.
   for (let y = 0; y < 14_000; y += 500) {
-    // oxlint-disable-next-line no-await-in-loop
     await page.mouse.wheel(0, 500)
-    // oxlint-disable-next-line no-await-in-loop
     await page.waitForTimeout(60)
   }
   await page.waitForTimeout(1500)
