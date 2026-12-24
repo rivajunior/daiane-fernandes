@@ -29,7 +29,7 @@ function visit(search: string): Record<string, string> {
 }
 
 test('a visitor from a tagged link adds its source and medium to every button', () => {
-  expect(visit('?utm_source=instagram&utm_medium=bio')).toEqual({
+  expect(visit('?utm_source=instagram&utm_medium=bio')).toStrictEqual({
     header: 'Olá, Daiane!\n\n(ref: header · instagram/bio)',
     closing: 'Olá, Daiane!\n\n(ref: closing · instagram/bio)',
   })
@@ -48,9 +48,9 @@ test('a visit without a source leaves the buttons as they were', () => {
     closing: 'Olá, Daiane!\n\n(ref: closing)',
   }
 
-  expect(visit('')).toEqual(plain)
-  expect(visit('?utm_medium=bio')).toEqual(plain)
-  expect(visit('?fbclid=abc123')).toEqual(plain)
+  expect(visit('')).toStrictEqual(plain)
+  expect(visit('?utm_medium=bio')).toStrictEqual(plain)
+  expect(visit('?fbclid=abc123')).toStrictEqual(plain)
 })
 
 test('only short, plain tags get through', () => {

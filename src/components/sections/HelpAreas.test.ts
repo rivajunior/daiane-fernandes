@@ -10,7 +10,7 @@ test('all six areas are in the markup with their own drawing, label, title and t
   const screen = within(container)
   const cards = container.querySelectorAll<HTMLElement>('.carousel__card')
 
-  expect(content.help.cards.map((card) => [card.label, card.title])).toEqual([
+  expect(content.help.cards.map((card) => [card.label, card.title])).toStrictEqual([
     ['01 / HÁBITOS', 'Alimentação saudável'],
     ['02 / OBJETIVOS', 'Emagrecimento e composição corporal'],
     ['03 / BEM-ESTAR', 'Saúde e qualidade de vida'],
@@ -37,7 +37,7 @@ test('all six areas are in the markup with their own drawing, label, title and t
   const row = screen.getByRole('list', { name: 'Como posso ajudar você?' })
   expect(row).toHaveAttribute('data-previous', 'Área anterior')
   expect(row).toHaveAttribute('data-next', 'Próxima área')
-  expect(Array.from(cards, (card) => card.dataset.dot)).toEqual(
+  expect(Array.from(cards, (card) => card.dataset.dot)).toStrictEqual(
     [1, 2, 3, 4, 5, 6].map((position) => `Áreas: ir para a posição ${position}`),
   )
 })

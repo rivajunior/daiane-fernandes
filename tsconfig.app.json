@@ -3,6 +3,8 @@
   "include": [".astro/types.d.ts", "src/**/*"],
   "compilerOptions": {
     "composite": true,
+    // Not in the base config: Astro's own config types do not hold up under it.
+    "exactOptionalPropertyTypes": true,
     "tsBuildInfoFile": "./node_modules/.cache/tsc/app.tsbuildinfo",
     "lib": ["DOM", "DOM.Iterable", "ES2022"],
     "types": ["astro/client", "node"],

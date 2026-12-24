@@ -21,7 +21,9 @@ test('home page is in pt-BR, with one h1 and the sections in her order', () => {
   expect(body.querySelector('h1')).toHaveTextContent(
     'Comer bem pode ser mais simples do que parece.',
   )
-  expect(Array.from(body.querySelectorAll('h2'), (heading) => heading.textContent.trim())).toEqual([
+  expect(
+    Array.from(body.querySelectorAll('h2'), (heading) => heading.textContent.trim()),
+  ).toStrictEqual([
     'Sou Daiane Fernandes, nutricionista.',
     'Como posso ajudar você?',
     'Uma nutrição que se adapta à sua vida.',
@@ -61,7 +63,7 @@ test('the structured data points at the built photo on the live address', () => 
 test('every WhatsApp link says where on the page it is', () => {
   const links = body.querySelectorAll<HTMLElement>('a[href^="https://wa.me/"]')
 
-  expect(Array.from(links, (link) => link.dataset.section)).toEqual([
+  expect(Array.from(links, (link) => link.dataset.section)).toStrictEqual([
     'header',
     'how-it-works',
     'online',
@@ -78,7 +80,7 @@ test('the menu and in-page links all lead to a section', () => {
     within(menu)
       .getAllByRole('link')
       .map((link) => [link.textContent.trim(), link.getAttribute('href')]),
-  ).toEqual([
+  ).toStrictEqual([
     ['Sobre mim', '#sobre'],
     ['Como posso ajudar', '#atendimento'],
     ['Acompanhamento', '#processo'],
@@ -94,7 +96,7 @@ test('the menu and in-page links all lead to a section', () => {
 test('the header and footer logos lead back to the top of the page', () => {
   const logos = within(body).getAllByRole('link', { name: 'Daiane Fernandes, Nutricionista' })
 
-  expect(logos.map((link) => link.getAttribute('href'))).toEqual(['#top', '#top'])
+  expect(logos.map((link) => link.getAttribute('href'))).toStrictEqual(['#top', '#top'])
 })
 
 test('the only contact text is the Instagram handle, and the old title is gone', () => {
@@ -115,14 +117,14 @@ test('footer shows her registration, services and the year it is given', async (
   const footer = within(document.body)
   const paragraphs = Array.from(document.querySelectorAll('footer p'), flat)
 
-  expect(paragraphs).toEqual(
+  expect(paragraphs).toStrictEqual(
     expect.arrayContaining([
       'CRN-11 20771',
       'Atendimento nutricional online',
       '© 2031 Daiane Fernandes • Nutricionista CRN-11 20771. Todos os direitos reservados.',
     ]),
   )
-  expect(Array.from(document.querySelectorAll('.crn'), flat)).toEqual([
+  expect(Array.from(document.querySelectorAll('.crn'), flat)).toStrictEqual([
     'CRN-11 20771',
     'CRN-11 20771',
   ])

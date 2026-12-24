@@ -59,7 +59,7 @@ test('approach shows her four values with their texts, nothing to open', async (
   const { container } = await renderSection(Approach)
   const values = container.querySelectorAll('.plate__values li')
 
-  expect(content.approach.items.map((item) => item.label)).toEqual([
+  expect(content.approach.items.map((item) => item.label)).toStrictEqual([
     'Individualidade',
     'Ciência',
     'Flexibilidade',
@@ -77,12 +77,14 @@ test('each step keeps its text and shows a plant with one more leaf', async () =
   const { container, screen } = await renderSection(HowItWorks)
   const steps = container.querySelectorAll('.steps li')
 
-  expect(Array.from(steps, (step) => step.querySelector('h3')?.textContent)).toEqual([
+  expect(Array.from(steps, (step) => step.querySelector('h3')?.textContent)).toStrictEqual([
     'Primeira consulta',
     'Planejamento alimentar',
     'Acompanhamento',
   ])
-  expect(Array.from(steps, (step) => step.querySelectorAll('.art__leaf').length)).toEqual([1, 2, 3])
+  expect(Array.from(steps, (step) => step.querySelectorAll('.art__leaf').length)).toStrictEqual([
+    1, 2, 3,
+  ])
   for (const [index, step] of content.howItWorks.steps.entries()) {
     expect(steps[index]).toHaveTextContent(step.text)
   }

@@ -40,7 +40,10 @@ async function measure(url: string): Promise<void> {
   })
 
   const response = await page.goto(url)
-  const html = await response!.text()
+  if (response === null) {
+    throw new Error(`No response from ${url}`)
+  }
+  const html = await response.text()
   // Scroll to the end, so that the lazy images load too.
   for (let y = 0; y < 14_000; y += 500) {
     await page.mouse.wheel(0, 500)
@@ -52,7 +55,8 @@ async function measure(url: string): Promise<void> {
 
   const transferred: Record<string, { requests: number; bytes: number }> = {}
   for (const { type, bytes } of downloads) {
-    const total = (transferred[type] ??= { requests: 0, bytes: 0 })
+    transferred[type] ??= { requests: 0, bytes: 0 }
+    const total = transferred[type]
     total.requests += 1
     total.bytes += bytes
   }

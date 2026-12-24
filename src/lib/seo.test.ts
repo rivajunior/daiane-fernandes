@@ -14,7 +14,7 @@ test('buildJsonLd describes a nutritionist in Fortaleza serving all of Brazil wi
   expect(practice.name).toBe('Daiane Fernandes')
   expect(practice.url).toBe('https://daianefernandes.ntr.br')
   expect(practice.areaServed).toBe('BR')
-  expect(practice.address).toEqual({
+  expect(practice.address).toStrictEqual({
     '@type': 'PostalAddress',
     addressLocality: 'Fortaleza',
     addressRegion: 'CE',
@@ -22,7 +22,7 @@ test('buildJsonLd describes a nutritionist in Fortaleza serving all of Brazil wi
   })
   expect(JSON.stringify(graph())).not.toMatch(/streetAddress|email|telephone/u)
   expect(practice.identifier).toBe('CRN-11 20771')
-  expect(practice.sameAs).toEqual(['https://instagram.com/daianefernandes.nutri'])
+  expect(practice.sameAs).toStrictEqual(['https://instagram.com/daianefernandes.nutri'])
   expect(practice.image).toBe(image)
 })
 
@@ -31,8 +31,8 @@ test('buildJsonLd also names Daiane as a nutritionist with her licence, linked t
   const person = graph().find((node) => node['@type'] === 'Person')!
 
   expect(person.jobTitle).toBe('Nutricionista')
-  expect(person.worksFor).toEqual({ '@id': practice['@id'] })
-  expect(practice.employee).toEqual({ '@id': person['@id'] })
+  expect(person.worksFor).toStrictEqual({ '@id': practice['@id'] })
+  expect(practice.employee).toStrictEqual({ '@id': person['@id'] })
   expect(person.hasCredential).toMatchObject({
     credentialCategory: 'license',
     identifier: 'CRN-11 20771',

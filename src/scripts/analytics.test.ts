@@ -31,9 +31,9 @@ test('the beacon is added only once the page has loaded and painted', () => {
   )
 
   loadBeaconAfterPaint('abc123')
-  expect(observed).toEqual([])
+  expect(observed).toStrictEqual([])
   globalThis.dispatchEvent(new Event('load'))
-  expect(observed).toEqual([{ type: 'paint', buffered: true }])
+  expect(observed).toStrictEqual([{ type: 'paint', buffered: true }])
 
   report({ getEntriesByName: () => [] }, { disconnect })
   expect(beacons()).toHaveLength(0)

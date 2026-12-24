@@ -9,7 +9,9 @@ test('Logo is an image named after Daiane and her role, built from separately mo
   const screen = within((await render(Logo)).body)
 
   const logo = screen.getByRole('img', { name: 'Daiane Fernandes, Nutricionista' })
-  expect(Array.from(logo.querySelectorAll('use'), (part) => part.getAttribute('href'))).toEqual([
+  expect(
+    Array.from(logo.querySelectorAll('use'), (part) => part.getAttribute('href')),
+  ).toStrictEqual([
     '/logo-parts.svg#monogram',
     '/logo-parts.svg#daiane',
     '/logo-parts.svg#fernandes',

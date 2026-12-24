@@ -6,7 +6,7 @@ interface Props {
   variant?: 'dark' | 'light'
 }
 
-const { variant } = Astro.props
+const { variant = 'dark' } = Astro.props
 ---
 
 {/* Browsers take "#top" as the very top. The hero's own anchor would stop short of it, by the room

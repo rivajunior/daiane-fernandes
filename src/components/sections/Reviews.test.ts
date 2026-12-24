@@ -15,7 +15,7 @@ test('the five reviews are quoted word for word with name, date and rating', asy
       card.querySelector('strong')?.textContent,
       card.querySelector('time')?.textContent,
     ]),
-  ).toEqual([
+  ).toStrictEqual([
     ['Muito atenciosa e tem clareza nas falas', 'Renata', '16 de outubro de 2026'],
     ['Uma ótima profissional, atenciosa, delicada. Amei ela', 'Emilly', '31 de agosto de 2026'],
     [
@@ -37,7 +37,7 @@ test('the five reviews are quoted word for word with name, date and rating', asy
   const row = screen.getByRole('list', { name: 'O que dizem as pessoas atendidas.' })
   expect(row).toHaveAttribute('data-previous', 'Avaliação anterior')
   expect(row).toHaveAttribute('data-next', 'Próxima avaliação')
-  expect(Array.from(cards, (card) => card.dataset.dot)).toEqual(
+  expect(Array.from(cards, (card) => card.dataset.dot)).toStrictEqual(
     [1, 2, 3, 4, 5].map((position) => `Avaliações: ir para a posição ${position}`),
   )
   expect(
@@ -56,5 +56,5 @@ test('the short quotes are marked, the long one is not', async () => {
     Array.from(container.querySelectorAll('.review'), (review) =>
       review.classList.contains('review--short'),
     ),
-  ).toEqual([true, true, false, true, true])
+  ).toStrictEqual([true, true, false, true, true])
 })
