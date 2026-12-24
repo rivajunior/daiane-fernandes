@@ -1,10 +1,10 @@
 # Design notes
 
-Why this copy is the way it is. For commands and configuration see the [README](../README.md); for hosting see [deploy.md](deploy.md); for what differs from the original, with measurements, see [comparison.md](comparison.md).
+Why the site is the way it is. For commands and configuration see the [README](../README.md); for hosting see [deploy.md](deploy.md); for how it differs from the React Router version, with measurements, see [comparison.md](comparison.md).
 
 ## Intent
 
-This repository is a comparison copy. The production site is a React Router build in the `daiane-fernandes` repository; this one rebuilds the same page in Astro, with the same text, art, behavior and tests, so the two can be compared on size, speed, security policy and day-to-day work. It is published only as a preview on a `workers.dev` address, never on the live domain.
+This is the main version of the site and the one that is live. It began as an Astro copy of the [React Router version](https://github.com/rivajunior/daiane-fernandes-react-router), with the same text, art, behavior and tests, to compare the two on size, speed, security policy and day-to-day work. It replaced that version on 2026-12-24 because it does the same job with less to maintain: no React, no Worker and no script to generate headers. The React Router version is kept as a backup.
 
 The page is a single pt-BR landing page for Daiane Fernandes ("Nutricionista", CRN-11 20771), a nutritionist in Fortaleza, CE, who sees patients online across Brazil. It explains her work and sends people to WhatsApp to book a first consultation or ask questions. Her text decides the words and the sections. The design decides the look: logo, palette, fonts, line art, movement, speed and accessibility.
 
@@ -38,7 +38,7 @@ One plant ties the page together: drifting leaves behind every section, sprouts 
 
 ## What Astro replaces
 
-| Original (React Router)                                                    | This copy (Astro)                                                                         |
+| React Router version                                                       | This one (Astro)                                                                          |
 | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | React components and prerendering                                          | `.astro` components rendered to static HTML; no framework runtime                         |
 | Routes and meta tags in `app/`, prerendered `sitemap.xml` and `robots.txt` | `src/pages/` (home, 404, `robots.txt`), `src/components/Seo.astro` and `@astrojs/sitemap` |
@@ -77,7 +77,7 @@ Processed files in `/_astro/` have content hashes in their names and are cached 
 - **Styles:** plain CSS with variables. Shared sheets are in `src/styles/`; each component keeps its own rules in a `<style>` block. `inlineStylesheets: 'always'` puts everything in the HTML, so the page asks for no stylesheet.
 - **Scoped styles:** `scopedStyleStrategy: 'where'` keeps component scoping from adding specificity. Astro then adds `astro-*` classes to elements, not `data-astro-cid-*` attributes.
 - **CSS target:** `vite.build.cssTarget` is set to Vite's "baseline widely available" browsers. Without it the minifier folds `animation-timeline` into the `animation` shorthand, which browsers reject, and the scroll-driven animation is lost. Nothing but the browser tests notices.
-- **Photos:** `src/assets/photos/hero.jpg` is cropped to 4:5 and stored without metadata; a better version can replace it. The hero is served at 400, 640, 880 and 1200px wide, with a small blur placeholder in `public/images/`. The About photo is a 640px copy; with the original, add wider sizes.
+- **Photos:** `src/assets/photos/hero.jpg` is cropped to 4:5 and stored without metadata; a better version can replace it. The hero is served at 400, 640, 880 and 1200px wide, with a small blur placeholder that the build writes into the CSS. The About photo is a 640px copy; with the original, add wider sizes.
 - **Fonts:** Fraunces and Jost, variable, Latin subsets limited to weights 400 to 500, self-hosted with `font-display: swap`, preloaded, with system fallbacks. Only open-license look-alikes are used because the brand fonts (Chan Romance, ITC Avant Garde Gothic) are commercial.
 - **Palette:** `#143F31` (dark green), `#698476` (sage), `#FFF7F3` (cream), `#FFFFFF`, `#000000`. Sage fails contrast for text; use it for decoration only.
 - **Browser support:** the most demanding features are CSS `color-mix()`, `aspect-ratio` and `backdrop-filter`. Scroll-driven animation (`animation-timeline`) is newer, so it sits behind `@supports` and the page is complete without it. Scroll markers and scroll buttons (Chrome and Edge 135) are not in Safari or Firefox as of late 2026, where the rows have no dots or arrows.
@@ -117,11 +117,11 @@ Cloudflare Web Analytics, chosen over Google Analytics because it stores nothing
 
 The beacon is requested only after the page has loaded and painted, because as a plain script tag it delayed the first paint in Lighthouse. A visitor who leaves before then is not counted. It reports visits, referrers, countries, devices and Core Web Vitals; it has no custom events and ignores query strings, so WhatsApp clicks and campaign tags are not measured. The reference line in the pre-filled WhatsApp message shows which chats started on the site, unless the visitor rewrites it.
 
-## Accepted differences from the original
+## Accepted differences from the React Router version
 
 - The security policy for scripts and styles is a meta tag in each page, not a header. The page itself carries the policy, and `frame-ancestors` comes from `_headers`.
 - No Worker: every file gets the same headers from `_headers`, and unknown paths get the static 404 page.
-- The sitemap is an index plus one file (`sitemap-index.xml`, `sitemap-0.xml`) rather than a single `sitemap.xml`.
+- The sitemap is an index plus one file (`sitemap-index.xml`, `sitemap-0.xml`) rather than a single `sitemap.xml`, which redirects to the index.
 - The analytics token is read at build time from `CF_WEB_ANALYTICS_TOKEN`, not from a Worker setting.
 - The type checker reads `.astro` files through a content mapper that is configured apart from the rest.
 
@@ -132,4 +132,4 @@ The beacon is requested only after the page has loaded and painted, because as a
 - The menu's current-section mark needs scroll-driven animation, and assistive technology is not told about it.
 - Without scroll-driven animation both booking buttons always show.
 - The scroll movement has not been checked on a real iPhone.
-- The preview on `workers.dev` was checked behind Cloudflare's edge for headers, the 404 page and caching. The production domain was not involved, so nothing about HTTP-to-HTTPS redirects or a custom domain has been seen.
+- The security policy for scripts and styles is a meta tag, so it cannot report violations and does not cover what comes before it in the page.

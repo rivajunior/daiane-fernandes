@@ -67,13 +67,20 @@ test('crawlers are pointed at a sitemap that lists only the home page', async ({
   expect(pages.match(/<loc>[^<]*<\/loc>/gu)).toEqual(['<loc>https://daianefernandes.ntr.br/</loc>'])
 })
 
-test('only the workers.dev preview asks search engines to stay away', async ({ request }) => {
-  const preview = await request.get('/', {
-    headers: { host: 'daiane-fernandes-astro.daiane-fernandes.workers.dev' },
+test('the old sitemap address leads to the new one', async ({ request }) => {
+  const response = await request.get('/sitemap.xml', { maxRedirects: 0 })
+
+  expect(response.status()).toBe(301)
+  expect(response.headers().location).toBe('/sitemap-index.xml')
+})
+
+test('only the workers.dev address asks search engines to stay away', async ({ request }) => {
+  const copy = await request.get('/', {
+    headers: { host: 'daiane-fernandes.daiane-fernandes.workers.dev' },
   })
 
-  expect(preview.headers()['x-robots-tag']).toBe('noindex')
-  expect(preview.headers()['x-frame-options']).toBe('DENY')
+  expect(copy.headers()['x-robots-tag']).toBe('noindex')
+  expect(copy.headers()['x-frame-options']).toBe('DENY')
   expect((await request.get('/')).headers()['x-robots-tag']).toBeUndefined()
 })
 

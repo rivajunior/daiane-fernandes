@@ -1,10 +1,18 @@
-# Daiane Fernandes — landing page, Astro copy
+# Daiane Fernandes — landing page
 
-> **This is a comparison copy.** It is the same page as the production site, rebuilt with [Astro](https://astro.build/) to see what changes next to the original React Router build. **The live site, [daianefernandes.ntr.br](https://daianefernandes.ntr.br/), is built from the other repository, `daiane-fernandes`.** It is published only as a preview, at [daiane-fernandes-astro.daiane-fernandes.workers.dev](https://daiane-fernandes-astro.daiane-fernandes.workers.dev), built without analytics; it is not meant for the live domain. What differs, with measurements, is in [docs/comparison.md](docs/comparison.md).
+[![CI](https://github.com/rivajunior/daiane-fernandes/actions/workflows/ci.yml/badge.svg)](https://github.com/rivajunior/daiane-fernandes/actions/workflows/ci.yml)
 
-The page belongs to Daiane Fernandes, a nutritionist who sees patients online across Brazil: a single page in Brazilian Portuguese that explains her work and sends visitors to WhatsApp to book.
+The production website of Daiane Fernandes, a nutritionist who sees patients online across Brazil: a single page in Brazilian Portuguese that explains her work and sends visitors to WhatsApp to book.
+
+**Live:** [daianefernandes.ntr.br](https://daianefernandes.ntr.br/)
+
+> **Built twice.** This is the main version, made with [Astro](https://astro.build/), and the live site is deployed from it. The site first ran on React Router; that version is kept as a backup in [`daiane-fernandes-react-router`](https://github.com/rivajunior/daiane-fernandes-react-router). [docs/comparison.md](docs/comparison.md) measures one against the other.
 
 ![The top of the page on a desktop screen: logo, menu, headline, booking button and portrait](docs/screenshot.jpg)
+
+## My role
+
+Daiane wrote the page's text. I made the product, design and technical decisions, and I build and run the site.
 
 ## Highlights
 
@@ -18,6 +26,18 @@ The page belongs to Daiane Fernandes, a nutritionist who sees patients online ac
 
 [Design notes](docs/design.md) record the goals, what Astro replaces, the trade-offs and the rules the page must keep.
 
+## Why Astro
+
+The page is static and needs almost no JavaScript, so React, a Worker and a script that generates headers were upkeep without a benefit. Astro replaces all three. Visitors get the same page at the same speed: both versions score 100 in Lighthouse.
+
+## Working with AI
+
+I built this site with Claude Code as a coding agent, and the page footer says it was made with AI support, as the nutritionists' ethics code asks.
+
+- **Decisions are mine.** For example: botanical line art over painted illustrations, a swipe row over tap-to-open cards, and Cloudflare Web Analytics over Google Analytics to drop the cookie banner.
+- **Design before code.** Larger changes started from a written design with goals, things that would count as failure, and how to verify the result.
+- **Automated checks hold the line.** Strict TypeScript and lint rules, tests in a real browser, accessibility scans and Lighthouse apply to every change, whoever wrote it.
+
 ## Run it
 
 Install the [Vite+](https://viteplus.dev/guide/) CLI (`vp`), which provides Node and pnpm, then:
@@ -29,36 +49,36 @@ vp run dev
 
 The dev server listens on `http://localhost:4321`. It never loads analytics and sends no security policy.
 
-| Command            | Does                                                                             |
-| ------------------ | -------------------------------------------------------------------------------- |
-| `vp run dev`       | Dev server (`astro dev`)                                                         |
-| `vp run build`     | Production build into `dist/`                                                    |
-| `vp run preview`   | Build, then serve `dist/` on port 4173 with its headers and 404 page             |
-| `vp check`         | Format and lint, `.astro` files included (does not type check them)              |
-| `vp run typecheck` | Generate Astro types, then type check, `.astro` files included                   |
-| `vp run test`      | Unit tests (Vitest)                                                              |
-| `vp run test:e2e`  | Build, then Playwright and axe                                                   |
-| `vp run lhci`      | Build, then Lighthouse CI                                                        |
-| `vp run deploy`    | Build, then `cf deploy dist`; read [docs/deploy.md](docs/deploy.md) before using |
+| Command            | Does                                                                 |
+| ------------------ | -------------------------------------------------------------------- |
+| `vp run dev`       | Dev server (`astro dev`)                                             |
+| `vp run build`     | Production build into `dist/`                                        |
+| `vp run preview`   | Build, then serve `dist/` on port 4173 with its headers and 404 page |
+| `vp check`         | Format and lint, `.astro` files included (does not type check them)  |
+| `vp run typecheck` | Generate Astro types, then type check, `.astro` files included       |
+| `vp run test`      | Unit tests (Vitest)                                                  |
+| `vp run test:e2e`  | Build, then Playwright and axe                                       |
+| `vp run lhci`      | Build, then Lighthouse CI                                            |
+| `vp run deploy`    | Build, then deploy to the live site ([guide](docs/deploy.md))        |
 
 Before the first end-to-end run, install the browser with `vp exec playwright install chromium`.
 
 ## Project layout
 
-| Path                   | Holds                                                           |
-| ---------------------- | --------------------------------------------------------------- |
-| `src/content/site.ts`  | All page text and contact details                               |
-| `src/pages/`           | The home page, the 404 page and `robots.txt`                    |
-| `src/layouts/`         | The document shell: head, fonts and style sheets                |
-| `src/components/`      | Page sections, swipe rows and the SVG art, with their tests     |
-| `src/scripts/`         | The two browser scripts: analytics loader and campaign tagging  |
-| `src/styles/`          | Plain CSS with design tokens                                    |
-| `src/assets/`          | Photos and fonts that Astro processes                           |
-| `public/`              | Files served as they are: logos, icons, social card, `_headers` |
-| `scripts/`             | The static test server and the download measurement script      |
-| `e2e/`                 | Browser tests                                                   |
-| `astro.config.ts`      | Security policy, fonts, image service, sitemap and CSS targets  |
-| `cloudflare.config.ts` | Cloudflare deployment settings                                  |
+| Path                   | Holds                                                                         |
+| ---------------------- | ----------------------------------------------------------------------------- |
+| `src/content/site.ts`  | All page text and contact details                                             |
+| `src/pages/`           | The home page, the 404 page and `robots.txt`                                  |
+| `src/layouts/`         | The document shell: head, fonts and style sheets                              |
+| `src/components/`      | Page sections, swipe rows and the SVG art, with their tests                   |
+| `src/scripts/`         | The two browser scripts: analytics loader and campaign tagging                |
+| `src/styles/`          | Plain CSS with design tokens                                                  |
+| `src/assets/`          | Photos and fonts that Astro processes                                         |
+| `public/`              | Files served as they are: logos, icons, social card, `_headers`, `_redirects` |
+| `scripts/`             | The static test server and the download measurement script                    |
+| `e2e/`                 | Browser tests                                                                 |
+| `astro.config.ts`      | Security policy, fonts, image service, sitemap and CSS targets                |
+| `cloudflare.config.ts` | Cloudflare deployment settings                                                |
 
 ## Configuration
 
@@ -69,12 +89,18 @@ The one build setting is `CF_WEB_ANALYTICS_TOKEN`, an environment variable read 
 ## Swapping assets
 
 - **Logo:** the artwork is in `public/logo.svg` (green), `public/logo-light.svg` (cream, for the footer) and `public/logo-parts.svg` (the green artwork split into the pieces the header animates; keep its shapes in step with `logo.svg`, with `currentColor` fills: the colors are in `src/components/Logo.astro`). These files and the icons are cached for a day. `public/favicon.svg`, `public/apple-touch-icon.png` and the social card `public/images/og-image-v3.jpg` derive from the logo. The social card is cached for a year: rename it when it changes.
-- **Photos:** `src/assets/photos/hero.jpg` and `about.jpg`. The hero photo is cropped to 4:5 and has no metadata; a better version can replace it. Astro makes the AVIF, WebP and JPEG sizes at build time, and their file names carry a content hash, so they can be cached for a year. `public/images/daiane-hero-blur.webp` is the small blur placeholder for the hero.
+- **Photos:** `src/assets/photos/hero.jpg` and `about.jpg`. The hero photo is cropped to 4:5 and has no metadata; a better version can replace it. Astro makes the AVIF, WebP and JPEG sizes at build time, and their file names carry a content hash, so they can be cached for a year. `src/assets/photos/hero-blur.webp` is the small blur placeholder for the hero, which the build writes into the CSS.
 - **Fonts:** see [`src/assets/fonts/LICENSES.md`](src/assets/fonts/LICENSES.md) for how the fonts were subset.
 
 ## Knowing where clients come from
 
 Every WhatsApp button ends the pre-filled message with a line saying which button it was, such as `(ref: closing)`; the buttons are `header`, `mobile-bar`, `how-it-works`, `online`, `closing` and `footer`. When the visitor arrived through a link tagged with `utm_source` (and optionally `utm_medium` and `utm_campaign`), a small inline script in the page adds it: `(ref: closing · instagram/bio)`. Nothing is stored in the browser, so there is still no cookie banner. The tags are cut to 24 plain characters, so a crafted link cannot put its own wording in her chat.
+
+Put tagged links wherever she shares the site, for example:
+
+- Instagram bio: `https://daianefernandes.ntr.br/?utm_source=instagram&utm_medium=bio`
+- Google Business Profile: `https://daianefernandes.ntr.br/?utm_source=google&utm_medium=perfil`
+- A partner: `https://daianefernandes.ntr.br/?utm_source=parceiro&utm_medium=academia-x`
 
 Cloudflare Web Analytics has no events, so it cannot count clicks on the buttons themselves; the reference line in the WhatsApp messages is the record.
 

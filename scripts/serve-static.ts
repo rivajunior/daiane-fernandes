@@ -1,9 +1,9 @@
-// Serves the build with on-the-fly brotli, its `_headers` and its 404 page, approximating the
+// Serves the build with on-the-fly brotli, its `_headers`, `_redirects` and 404 page, approximating the
 // Cloudflare edge so the browser tests and Lighthouse CI see what visitors get. Not used in production.
 // It reads the subset of `_headers` this project uses: exact paths, trailing `*` patterns and
 // `https://` patterns with `:name` placeholders in the host, one rule per pattern, and `#` comments.
 // Cloudflare also joins repeated headers, allows `!` removals, and does not serve `_headers` itself;
-// add those here before relying on them.
+// add those here before relying on them. Of `_redirects` it reads plain paths with a status code.
 import { readFileSync, existsSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { extname, join, normalize } from 'node:path'
@@ -67,6 +67,17 @@ function parseHeaders(host: string, path: string): Record<string, string> {
   return matched
 }
 
+function findRedirect(path: string): { location: string; status: number } | undefined {
+  const file = join(root, '_redirects')
+  for (const line of existsSync(file) ? readFileSync(file, 'utf8').split('\n') : []) {
+    const [from, location, status] = line.trim().split(/\s+/u)
+    if (from === path && location !== undefined) {
+      return { location, status: Number(status ?? 302) }
+    }
+  }
+  return undefined
+}
+
 const cache = new Map<string, Buffer>()
 
 // Cloudflare rejects analytics from localhost, and the logged error would fail Lighthouse for a
@@ -77,6 +88,11 @@ const keepAnalytics = process.env.KEEP_ANALYTICS !== undefined
 
 createServer((request, response) => {
   const url = new URL(request.url ?? '/', 'http://localhost')
+  const redirect = findRedirect(url.pathname)
+  if (redirect !== undefined) {
+    response.writeHead(redirect.status, { location: redirect.location }).end()
+    return
+  }
   let file = normalize(join(root, url.pathname))
   if (!file.startsWith(root)) {
     response.writeHead(403).end()
